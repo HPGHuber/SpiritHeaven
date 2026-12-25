@@ -187,12 +187,11 @@ Strukturierte JSON-API: https://spiritheaven.vercel.app/events.json
   - Do., 07. – So., 10. Okt 2027 · Autumn Oneness Edition
 
 
-## 3. Chronologischer Kalender (48 kommende Termine & 22 Spirituelle Festivals 2027)
+## 3. Chronologischer Kalender (47 kommende Termine & 22 Spirituelle Festivals 2027)
 
-- **FR, 25. DEZ** [HEUTE] (15:30 Uhr) · **Weihnachtliches Singen, Sauna & Agnihotra** · Wolfetsried 14 · Seeshaupt (Fünfseenland / Oberbayern) · 15 € / 15 NECO · Kategorie: Singkreis & Ritual · [SpiritHeaven](https://spiritheaven.vercel.app/?event=seesingkreis)
-- **SA, 26. DEZ** [MORGEN] (17:30 Uhr) · **re:tribe Weihnachtsfeier (Cacao, Singkreis & Rauhnacht)** · re:tribe studio · Alt-Schwabing (München) · 25 € / 25 NECO · Kategorie: Cacao & Ritual · [SpiritHeaven](https://spiritheaven.vercel.app/?event=liebe-tanzen)
-- **SA, 26. DEZ** [MORGEN] (18:30 – 21:15 Uhr) · **Ecstatic Dance Munich · OSHIBOBO – Rauhnacht Special (2. Feiertag)** · Clemensstr. 100 · Schwabing (München) · 20 € / 20 NECO (Roh-Kakao vor Ort +5 €) · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=ecstatic-munich) · [Website](https://www.ecstatic-dance-munich.de/)
-- **SO, 27. DEZ** (19:00 – 22:00 Uhr) · **SpiritWave mit DJ OSKABYA + avaCao Circle** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave) · [Website](https://www.spiritwave.de/)
+- **SA, 26. DEZ** [HEUTE] (17:30 Uhr) · **re:tribe Weihnachtsfeier (Cacao, Singkreis & Rauhnacht)** · re:tribe studio · Alt-Schwabing (München) · 25 € / 25 NECO · Kategorie: Cacao & Ritual · [SpiritHeaven](https://spiritheaven.vercel.app/?event=liebe-tanzen)
+- **SA, 26. DEZ** [HEUTE] (18:30 – 21:15 Uhr) · **Ecstatic Dance Munich · OSHIBOBO – Rauhnacht Special (2. Feiertag)** · Clemensstr. 100 · Schwabing (München) · 20 € / 20 NECO (Roh-Kakao vor Ort +5 €) · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=ecstatic-munich) · [Website](https://www.ecstatic-dance-munich.de/)
+- **SO, 27. DEZ** [MORGEN] (19:00 – 22:00 Uhr) · **SpiritWave mit DJ OSKABYA + avaCao Circle** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave) · [Website](https://www.spiritwave.de/)
 - **DI, 29. DEZ** (19:00 Uhr) · **Soul Diving (Rauhnächte)** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO (Richtwert) · Kategorie: Tanz & Klang · [SpiritHeaven](https://spiritheaven.vercel.app/?event=rote-fabrik)
 - **DO, 31. DEZ** [SILVESTER] (18:00 – 05:00 Uhr) · **Silvester @ H•OM•E 2026 (Alkoholfrei)** · H'OM'E · Resonance Hall (München) · 48 € / 48 NECO · Kategorie: Silvester · [SpiritHeaven](https://spiritheaven.vercel.app/?event=home-muenchen) · [Website](https://h-om-e.eu/events/silvester-h-om-e-2026-983b835c)
 - **DO, 31. DEZ** [SILVESTER] (18:00 – ca. 03:00 Uhr) · **Together We Grow – New Year Celebration 2026/2027** · Rote Fabrik · Rauhsna & VISH (München) · 88 € / 88 NECO · Kategorie: Silvester · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave) · [Website](https://www.spiritwave.de/)

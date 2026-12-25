@@ -313,7 +313,7 @@
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-terracotta text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1">
-                  ✦ LAUNCH · MORGEN SA., 26. DEZ 2026 (2. FEIERTAG)
+                  ✦ LAUNCH HEUTE ABEND · SA., 26. DEZ 2026 (2. FEIERTAG)
                 </span>
                 <span class="inline-flex items-center gap-1 rounded-full bg-neco/40 border border-necoPale/40 text-necoPale text-[10px] font-bold px-2.5 py-0.5">
                   💧 NECO Bridge &amp; DANCE.OS live
@@ -330,7 +330,7 @@
             </div>
           </div>
           <div class="pt-3 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <span class="text-linen/85"><strong class="text-ochre">Heute &amp; Weihnachten:</strong> Fr., 25.12. <strong>Singen &amp; Sauna (See)</strong> · Sa., 26.12. <strong>OSHIBOBO &amp; re:tribe</strong> · So., 27.12. <strong>SpiritWave</strong> · Do., 31.12. <strong>Silvester</strong></span>
+            <span class="text-linen/85"><strong class="text-ochre">Heute &amp; Silvester:</strong> Sa., 26.12. <strong>OSHIBOBO &amp; re:tribe</strong> · So., 27.12. <strong>SpiritWave</strong> · Di., 29.12. <strong>Soul Diving</strong> · Do., 31.12. <strong>Silvester</strong></span>
             <button type="button" onclick="setCalendarFilter('festivals'); document.getElementById('calendar-section').scrollIntoView({behavior:'smooth'});" class="text-ochre hover:text-white font-bold underline cursor-pointer self-start sm:self-center shrink-0">🎪 22 Festivals 2027 (Komod, Nektar, Herzflug…) →</button>
           </div>
         </div>
@@ -414,13 +414,13 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-neco">💧 Direkt mit NECO oder in € buchbar · Stand 25.12.2026</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-neco">💧 Direkt mit NECO oder in € buchbar · Stand 26.12.2026</span>
             <h2 class="font-editorial text-3xl sm:text-4xl text-forest mt-1">Aktuelle Events &amp; Spirituelle Festivals 2027</h2>
             <p class="text-xs sm:text-sm text-muted mt-1">Die schönsten Tanz-, Kakao-, Singkreis- &amp; Silvester-Termine sowie 22 handverlesene spirituelle Festivals im Herzen Europas (Komod, Nektar, Herzflug &amp; mehr).</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5" id="calendar-filter-bar">
             <button type="button" data-cal="all" onclick="setCalendarFilter('all')" class="cal-pill rounded-full bg-forest text-linen px-3.5 py-1.5 text-xs font-bold cursor-pointer">Alle</button>
-            <button type="button" data-cal="weekend" onclick="setCalendarFilter('weekend')" class="cal-pill rounded-full bg-white border border-stoneSoft text-charcoal hover:border-forest px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Weihnachten (25.–27.12.)</button>
+            <button type="button" data-cal="weekend" onclick="setCalendarFilter('weekend')" class="cal-pill rounded-full bg-white border border-stoneSoft text-charcoal hover:border-forest px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Weihnachten (26.–27.12.)</button>
             <button type="button" data-cal="silvester" onclick="setCalendarFilter('silvester')" class="cal-pill rounded-full bg-white border border-stoneSoft text-charcoal hover:border-forest px-3.5 py-1.5 text-xs font-semibold cursor-pointer">✨ Silvester 2026/27</button>
             <button type="button" data-cal="jan" onclick="setCalendarFilter('jan')" class="cal-pill rounded-full bg-white border border-stoneSoft text-charcoal hover:border-forest px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Jan &amp; Feb 2027</button>
             <button type="button" data-cal="festivals" onclick="setCalendarFilter('festivals')" class="cal-pill rounded-full bg-white border border-ochre text-terracotta hover:bg-ochrePale px-3.5 py-1.5 text-xs font-bold cursor-pointer">🎪 Festivals 2027 (22)</button>
@@ -1754,13 +1754,12 @@
       }
     ];
 
-    // 1b. CHRONOLOGICAL UPCOMING EVENTS & 22 SPIRITUAL FESTIVALS 2027 (Stand: Fr., 25. Dez 2026)
+    // 1b. CHRONOLOGICAL UPCOMING EVENTS & 22 SPIRITUAL FESTIVALS 2027 (Stand: Sa., 26. Dez 2026)
     const UPCOMING_CALENDAR = [
-      // WEIHNACHTSWOCHE: 25.–27. Dez 2026
-      { id: 'c12', day: '25', mon: 'DEZ', dow: 'FR', bucket: 'weekend', badge: 'HEUTE', title: 'Weihnachtliches Singen, Sauna & Agnihotra', time: '15:30 Uhr', venue: 'Wolfetsried 14 · Seeshaupt', region: 'Fünfseenland / Oberbayern', price: 15, eventId: 'seesingkreis', dateLabel: 'Fr., 25. Dez 2026 · 15:30 Uhr · Weihnachtliches Singen, Sauna & Agnihotra (Seeshaupt · 15 €)', cat: 'Singkreis & Ritual' },
-      { id: 'c13', day: '26', mon: 'DEZ', dow: 'SA', bucket: 'weekend', badge: 'MORGEN', title: 're:tribe Weihnachtsfeier (Cacao, Singkreis & Rauhnacht)', time: '17:30 Uhr', venue: 're:tribe studio · Alt-Schwabing', region: 'München', price: 25, eventId: 'liebe-tanzen', dateLabel: 'Sa., 26. Dez 2026 · 17:30 Uhr · re:tribe Weihnachtsfeier (Cacao, Singkreis & Rauhnacht · 25 €)', cat: 'Cacao & Ritual' },
-      { id: 'c14', day: '26', mon: 'DEZ', dow: 'SA', bucket: 'weekend', badge: 'MORGEN', title: 'Ecstatic Dance Munich · OSHIBOBO – Rauhnacht Special (2. Feiertag)', time: '18:30 – 21:15 Uhr', venue: 'Clemensstr. 100 · Schwabing', region: 'München', price: 20, priceNote: 'Roh-Kakao vor Ort +5 €', eventId: 'ecstatic-munich', dateLabel: 'Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO – Rauhnacht Special (2. Weihnachtsfeiertag)', cat: 'Ecstatic Dance', url: 'https://www.ecstatic-dance-munich.de/' },
-      { id: 'c15', day: '27', mon: 'DEZ', dow: 'SO', bucket: 'weekend', title: 'SpiritWave mit DJ OSKABYA + avaCao Circle', time: '19:00 – 22:00 Uhr', venue: 'Rote Fabrik · Neuaubing', region: 'München', price: 20, eventId: 'spiritwave', dateLabel: 'So., 27. Dez 2026 · 19:00 – 22:00 Uhr · SpiritWave mit DJ OSKABYA + avaCao Circle', cat: 'Ecstatic Dance', url: 'https://www.spiritwave.de/' },
+      // WEIHNACHTSWOCHE: 26.–27. Dez 2026
+      { id: 'c13', day: '26', mon: 'DEZ', dow: 'SA', bucket: 'weekend', badge: 'HEUTE', title: 're:tribe Weihnachtsfeier (Cacao, Singkreis & Rauhnacht)', time: '17:30 Uhr', venue: 're:tribe studio · Alt-Schwabing', region: 'München', price: 25, eventId: 'liebe-tanzen', dateLabel: 'Sa., 26. Dez 2026 · 17:30 Uhr · re:tribe Weihnachtsfeier (Cacao, Singkreis & Rauhnacht · 25 €)', cat: 'Cacao & Ritual' },
+      { id: 'c14', day: '26', mon: 'DEZ', dow: 'SA', bucket: 'weekend', badge: 'HEUTE', title: 'Ecstatic Dance Munich · OSHIBOBO – Rauhnacht Special (2. Feiertag)', time: '18:30 – 21:15 Uhr', venue: 'Clemensstr. 100 · Schwabing', region: 'München', price: 20, priceNote: 'Roh-Kakao vor Ort +5 €', eventId: 'ecstatic-munich', dateLabel: 'Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO – Rauhnacht Special (2. Weihnachtsfeiertag)', cat: 'Ecstatic Dance', url: 'https://www.ecstatic-dance-munich.de/' },
+      { id: 'c15', day: '27', mon: 'DEZ', dow: 'SO', bucket: 'weekend', badge: 'MORGEN', title: 'SpiritWave mit DJ OSKABYA + avaCao Circle', time: '19:00 – 22:00 Uhr', venue: 'Rote Fabrik · Neuaubing', region: 'München', price: 20, eventId: 'spiritwave', dateLabel: 'So., 27. Dez 2026 · 19:00 – 22:00 Uhr · SpiritWave mit DJ OSKABYA + avaCao Circle', cat: 'Ecstatic Dance', url: 'https://www.spiritwave.de/' },
 
       // RAUHNÄCHTE & SILVESTER 2026/2027
       { id: 'c16', day: '29', mon: 'DEZ', dow: 'DI', bucket: 'silvester', title: 'Soul Diving (Rauhnächte)', time: '19:00 Uhr', venue: 'Rote Fabrik · Neuaubing', region: 'München', price: 20, priceNote: 'Richtwert', eventId: 'rote-fabrik', dateLabel: 'Di., 29. Dez 2026 · 19:00 Uhr · Soul Diving', cat: 'Tanz & Klang' },
