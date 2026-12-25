@@ -307,30 +307,30 @@
           </p>
         </div>
 
-        <!-- Next Highlight Spotlight Banner (Fr., 25. Dez 2026 -> Morgen: Ecstatic Dance Munich · OSHIBOBO) -->
+        <!-- Next Highlight Spotlight Banner (Launch: Ecstatic Dance Munich × DANCE.OS × NECO) -->
         <div class="mt-8 max-w-5xl mx-auto rounded-3xl bg-forest text-linen p-5 sm:p-6 shadow-editorial border border-ochre/45 space-y-4">
           <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-terracotta text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1">
-                  ✦ MORGEN ABEND · SA., 26. DEZ 2026 (2. FEIERTAG)
+                  ✦ LAUNCH · MORGEN SA., 26. DEZ 2026 (2. FEIERTAG)
                 </span>
                 <span class="inline-flex items-center gap-1 rounded-full bg-neco/40 border border-necoPale/40 text-necoPale text-[10px] font-bold px-2.5 py-0.5">
-                  💧 NECO Pay 1:1 aktiv
+                  💧 NECO Bridge &amp; DANCE.OS live
                 </span>
-                <span class="text-xs font-semibold text-ochre">Clemensstr. 100 · Schwabing · 18:30 – 21:15 Uhr</span>
+                <span class="text-xs font-semibold text-ochre">Clemensstr. 100 · Schwabing · Einlass 18:00 · Tanz 18:30–21:15</span>
               </div>
-              <h2 class="font-editorial text-2xl sm:text-3xl text-white">Ecstatic Dance Munich · OSHIBOBO (2. Weihnachtsfeiertag)</h2>
-              <p class="text-xs text-linen/80">100 % substanzfrei &amp; handyfrei · Warm-up, 2h Live-DJ-Reise &amp; Abschlusskreis (Roh-Kakao vor Ort +5 €) · Am selben Abend auch re:tribe Weihnachtsfeier &amp; am So., 27.12. SpiritWave</p>
+              <h2 class="font-editorial text-2xl sm:text-3xl text-white">Ecstatic Dance Munich · OSHIBOBO – Rauhnacht Special</h2>
+              <p class="text-xs text-linen/80">100 % substanzfrei &amp; handyfrei · Park-Eingang (Halle 100 m rechts) · 2h Live-DJ-Reise &amp; Abschlusskreis · Roh-Kakao (+5 €) vor Ort · Wasserflasche mitbringen</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2.5 shrink-0 w-full md:w-auto">
-              <button type="button" onclick="switchMainTab('dancematch')" class="flex-1 md:flex-initial rounded-xl border border-linen/30 hover:bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-linen transition-colors cursor-pointer">♥ Menschen treffen</button>
+            <div class="flex flex-wrap items-center gap-2 shrink-0 w-full md:w-auto">
+              <a href="https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich" target="_blank" rel="noopener" class="flex-1 md:flex-initial text-center rounded-xl border border-ochre/45 hover:bg-white/10 px-3 py-2.5 text-xs font-semibold text-ochre transition-colors">◈ DANCE.OS ↗</a>
               <button type="button" onclick="openCalendarBooking('c14', true)" class="flex-1 md:flex-initial rounded-xl bg-necoMid hover:bg-neco text-white px-4 py-2.5 text-xs font-bold shadow-sm transition-colors cursor-pointer">💧 20 NECO zahlen</button>
-              <button type="button" onclick="openCalendarBooking('c14', false)" class="flex-1 md:flex-initial rounded-xl bg-ochre hover:bg-ochre/90 text-forest px-4 py-2.5 text-xs font-bold shadow-sm transition-colors cursor-pointer">Reservieren (20 €)</button>
+              <button type="button" onclick="openCalendarBooking('c14', false)" class="flex-1 md:flex-initial rounded-xl bg-ochre hover:bg-ochre/90 text-forest px-4 py-2.5 text-xs font-bold shadow-sm transition-colors cursor-pointer">Ticket (20 €)</button>
             </div>
           </div>
           <div class="pt-3 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <span class="text-linen/85"><strong class="text-ochre">Heute &amp; Weihnachten:</strong> Fr., 25.12. <strong>Singen &amp; Sauna (See)</strong> · Sa., 26.12. <strong>re:tribe &amp; Ecstatic Dance</strong> · So., 27.12. <strong>SpiritWave</strong> · Do., 31.12. <strong>Silvester</strong></span>
+            <span class="text-linen/85"><strong class="text-ochre">Heute &amp; Weihnachten:</strong> Fr., 25.12. <strong>Singen &amp; Sauna (See)</strong> · Sa., 26.12. <strong>OSHIBOBO &amp; re:tribe</strong> · So., 27.12. <strong>SpiritWave</strong> · Do., 31.12. <strong>Silvester</strong></span>
             <button type="button" onclick="setCalendarFilter('festivals'); document.getElementById('calendar-section').scrollIntoView({behavior:'smooth'});" class="text-ochre hover:text-white font-bold underline cursor-pointer self-start sm:self-center shrink-0">🎪 22 Festivals 2027 (Komod, Nektar, Herzflug…) →</button>
           </div>
         </div>
@@ -1158,13 +1158,17 @@
           </div>
         </div>
 
-        <label class="flex items-center justify-between rounded-xl border border-stoneSoft bg-white p-3.5 cursor-pointer hover:border-forest/40 transition-colors">
+        <label id="book-kakao-row" class="flex items-center justify-between rounded-xl border border-stoneSoft bg-white p-3.5 cursor-pointer hover:border-forest/40 transition-colors">
           <div>
             <span class="text-xs font-bold text-charcoal block">Zeremonieller Bio-Rohkakao dazu buchen</span>
             <span class="text-[11px] text-muted">Frisch zubereitete Herz-Dosis vor Ort (+5,00 € · im Hybrid-Modus als +5 NECO Community)</span>
           </div>
           <input id="book-kakao-check" type="checkbox" onchange="updateBookingPrice()" class="w-5 h-5 accent-forest" />
         </label>
+        <div id="book-kakao-onsite-note" class="hidden rounded-xl border border-ochre/45 bg-ochrePale/60 p-3.5 text-xs text-forest">
+          <strong class="block">☕ Roh-Kakao (+5,00 €) gibt es direkt vor Ort</strong>
+          <span class="text-[11px] text-muted">Bei diesem Event ist der Roh-Kakao bewusst nicht online buchbar, sondern direkt an der Bar vor Ort erhältlich. Gerne Wasserflasche mitbringen!</span>
+        </div>
 
         <!-- Gast-Angaben für signiertes Einlass-Ticket -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1467,7 +1471,8 @@
         tuvPassed: true,
         tuvNumber: 'SH-HOME-2026-07',
         price: 20,
-        necoHandle: 'spiritheaven',
+        necoHandle: 'home-muenchen',
+        danceOsUrl: 'https://dance-os-delta.vercel.app/?org=home-muenchen',
         datePrices: {
           "Do., 31. Dez 2026 · 18:00 – 05:00 Uhr · Silvester @ H•OM•E 2026 (Stufe 2 Normal · 48 €)": 48
         },
@@ -1492,33 +1497,35 @@
         subtitle: 'München-Schwabing · Clemensstraße 100 · Jeden Samstag',
         region: 'München',
         format: 'Ecstatic Dance',
-        stars: 3,
-        starText: '★★★',
+        stars: 4,
+        starText: '★★★★',
         superior: true,
         gradeTitle: 'Heart & Ritual Superior',
-        totalPoints: 685,
-        score10: '6.85',
-        awardBadge: 'Münchner Original · Seit 2016',
+        totalPoints: 760,
+        score10: '7.60',
+        awardBadge: 'Münchner Original · Live mit DANCE.OS & NECO',
         tuvPassed: true,
         tuvNumber: 'SH-EDM-2026-02',
         price: 20,
-        necoHandle: 'spiritheaven',
+        necoHandle: 'ecstatic-dance-munich',
+        danceOsUrl: 'https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich',
+        kakaoOnSiteOnly: true,
         dates: [
-          'Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO (2. Weihnachtsfeiertag)',
+          'Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO – Rauhnacht Special (2. Weihnachtsfeiertag)',
           'Sa., 02. Jan 2027 · 18:30 – 21:15 Uhr · SHAYAN (Göttingen)',
           'Sa., 09. Jan 2027 · 18:30 – 21:15 Uhr · Daniel Goldbach (München)',
           'Sa., 16. Jan 2027 · 18:30 – 21:15 Uhr · TAYPHOON (World)',
           'Sa., 23. Jan 2027 · 18:30 – 21:15 Uhr · Spacedeer (Korfu)',
           'Sa., 30. Jan 2027 · 18:30 – 21:15 Uhr · JULI (Resident)'
         ],
-        tagline: 'Das Original seit 2016 jeden Samstagabend in Schwabing: 2h Live-DJ-Reise, 100 % substanzfrei & handyfrei. Tickets 20 € (Roh-Kakao vor Ort +5 €).',
-        review: 'Verlässlicher wöchentlicher Ankerpunkt in Schwabing (Clemensstraße 100, Einlass ab 18:00 Uhr) mit eingespieltem Ablauf aus aktivierendem Warm-up (18:30), zweistündiger DJ-Welle (19:00–21:00) und Chill-out/Abschlusskreis. Auch am 2. Weihnachtsfeiertag (26.12. mit OSHIBOBO) wird getanzt!',
-        scores: { akustik: 175, space: 210, location: 130, kakao: 95, community: 75 },
+        tagline: 'Das Original seit 10 Jahren jeden Samstag in Schwabing (Clemensstr. 100): 2h Live-DJ-Reise, 100 % substanz- & handyfrei. Tickets 20 € / 20 NECO (Roh-Kakao vor Ort +5 €).',
+        review: 'Every Saturday in the Heart of the City: Verlässlicher Ankerpunkt in München-Schwabing (Clemensstraße 100, 80796 München — Eingang zum Park nehmen, Halle nach 100 m rechts). Fester Ablauf: 18:00 Einlass · 18:30 Eröffnungskreis & Warm-up · 19:00–21:00 Live-DJ-Welle · 21:00–21:15 Chill-Out & Abschlusskreis. Am 2. Weihnachtsfeiertag (26.12.) legt OSHIBOBO sein Rauhnacht Special auf! Live verbunden mit DANCE.OS & NECO.WORLD.',
+        scores: { akustik: 190, space: 225, location: 145, kakao: 110, community: 90 },
         tuv: {
-          music: 'Wöchentliche Live-DJ-Reisen · Warm-up, 2h Wave & Abschlusskreis',
+          music: 'Jeden Samstag Live-DJ-Reise · 18:30 Warm-up · 19:00–21:00 Wave · 21:00–21:15 Chill-Out & Kreis',
           db: 'Druckvoller Tanz-Sound · Kostenlose Ohrstöpsel am Eingang',
-          safety: 'Zentral in München-Schwabing (U2 Hohenzollernplatz) · Regelmäßige Frischluft',
-          awareness: 'Space-Holder durchgehend präsent · 100 % substanz- & handyfrei'
+          safety: 'Clemensstraße 100, 80796 München (Eingang zum Park, 100 m rechts) · U2 Hohenzollernplatz · Wasserflasche mitbringen',
+          awareness: '100 % substanzfrei (auch kein Micro-Dosing) & analog ohne Handy · Roh-Kakao (+5 €) nur direkt vor Ort · Telegram: t.me/ecstaticdancemunich'
         },
         url: 'https://www.ecstatic-dance-munich.de/',
         gradient: 'from-stone-900 via-forest to-emerald-950'
@@ -1752,7 +1759,7 @@
       // WEIHNACHTSWOCHE: 25.–27. Dez 2026
       { id: 'c12', day: '25', mon: 'DEZ', dow: 'FR', bucket: 'weekend', badge: 'HEUTE', title: 'Weihnachtliches Singen, Sauna & Agnihotra', time: '15:30 Uhr', venue: 'Wolfetsried 14 · Seeshaupt', region: 'Fünfseenland / Oberbayern', price: 15, eventId: 'seesingkreis', dateLabel: 'Fr., 25. Dez 2026 · 15:30 Uhr · Weihnachtliches Singen, Sauna & Agnihotra (Seeshaupt · 15 €)', cat: 'Singkreis & Ritual' },
       { id: 'c13', day: '26', mon: 'DEZ', dow: 'SA', bucket: 'weekend', badge: 'MORGEN', title: 're:tribe Weihnachtsfeier (Cacao, Singkreis & Rauhnacht)', time: '17:30 Uhr', venue: 're:tribe studio · Alt-Schwabing', region: 'München', price: 25, eventId: 'liebe-tanzen', dateLabel: 'Sa., 26. Dez 2026 · 17:30 Uhr · re:tribe Weihnachtsfeier (Cacao, Singkreis & Rauhnacht · 25 €)', cat: 'Cacao & Ritual' },
-      { id: 'c14', day: '26', mon: 'DEZ', dow: 'SA', bucket: 'weekend', badge: 'MORGEN', title: 'Ecstatic Dance Munich · OSHIBOBO (2. Feiertag)', time: '18:30 – 21:15 Uhr', venue: 'Clemensstr. 100 · Schwabing', region: 'München', price: 20, eventId: 'ecstatic-munich', dateLabel: 'Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO (2. Weihnachtsfeiertag)', cat: 'Ecstatic Dance', url: 'https://www.ecstatic-dance-munich.de/' },
+      { id: 'c14', day: '26', mon: 'DEZ', dow: 'SA', bucket: 'weekend', badge: 'MORGEN', title: 'Ecstatic Dance Munich · OSHIBOBO – Rauhnacht Special (2. Feiertag)', time: '18:30 – 21:15 Uhr', venue: 'Clemensstr. 100 · Schwabing', region: 'München', price: 20, priceNote: 'Roh-Kakao vor Ort +5 €', eventId: 'ecstatic-munich', dateLabel: 'Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO – Rauhnacht Special (2. Weihnachtsfeiertag)', cat: 'Ecstatic Dance', url: 'https://www.ecstatic-dance-munich.de/' },
       { id: 'c15', day: '27', mon: 'DEZ', dow: 'SO', bucket: 'weekend', title: 'SpiritWave mit DJ OSKABYA + avaCao Circle', time: '19:00 – 22:00 Uhr', venue: 'Rote Fabrik · Neuaubing', region: 'München', price: 20, eventId: 'spiritwave', dateLabel: 'So., 27. Dez 2026 · 19:00 – 22:00 Uhr · SpiritWave mit DJ OSKABYA + avaCao Circle', cat: 'Ecstatic Dance', url: 'https://www.spiritwave.de/' },
 
       // RAUHNÄCHTE & SILVESTER 2026/2027
@@ -2839,6 +2846,13 @@
       }
 
       document.getElementById('book-kakao-check').checked = false;
+      const kakaoRow = document.getElementById('book-kakao-row');
+      const kakaoNote = document.getElementById('book-kakao-onsite-note');
+      if (kakaoRow && kakaoNote) {
+        const onSiteOnly = Boolean(ev && ev.kakaoOnSiteOnly);
+        kakaoRow.classList.toggle('hidden', onSiteOnly);
+        kakaoNote.classList.toggle('hidden', !onSiteOnly);
+      }
       populateBookingOrganizers(ev.necoHandle || DEFAULT_NECO_RECIPIENT);
       if (!bridgeState.loaded) {
         loadBridgeState(false);
@@ -4403,6 +4417,44 @@
       renderUpcomingCalendar();
       renderEvents();
       loadBridgeState(false);
+
+      // HEAVEN Organismus Live-Sync: DANCE.OS Veranstalter-Events (/events.json) automatisch einbinden
+      (async function syncDanceOsFeed() {
+        try {
+          const res = await fetch('https://dance-os-delta.vercel.app/events.json', { cache: 'no-store' });
+          if (!res.ok) return;
+          const feed = await res.json();
+          if (!feed || !Array.isArray(feed.calendar)) return;
+          const existingKeys = new Set(UPCOMING_CALENDAR.map(c => `${c.eventId}|${c.day}|${c.month}`));
+          let added = 0;
+          feed.calendar.forEach(item => {
+            const key = `${item.spaceId}|${item.day}|${item.month}`;
+            if (!existingKeys.has(key) && item.spaceId && item.title) {
+              UPCOMING_CALENDAR.push({
+                id: 'dos-' + item.id,
+                day: item.day,
+                mon: item.month,
+                dow: item.weekday || 'SA',
+                bucket: item.bucket || 'jan',
+                badge: item.badge || undefined,
+                title: item.title,
+                time: item.time || '',
+                venue: item.venue || '',
+                region: item.region || 'München',
+                price: Number(item.priceEur) || 20,
+                priceNote: item.priceNote || undefined,
+                eventId: item.spaceId,
+                dateLabel: item.dateLabel || item.title,
+                cat: item.category || 'Ecstatic Dance',
+                url: item.officialUrl || undefined
+              });
+              existingKeys.add(key);
+              added++;
+            }
+          });
+          if (added > 0) renderUpcomingCalendar();
+        } catch (_) {}
+      })();
 
       if (appState.neco && appState.neco.handle) {
         syncNecoWallet(appState.neco.handle, true);

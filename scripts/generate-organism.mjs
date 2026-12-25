@@ -251,9 +251,16 @@ function buildOrganismManifest(updatedAt, festivalsCount) {
         name: 'DANCE.OS',
         layer: 'Organizer Operations (Less Admin. More Dance.)',
         description:
-          'Open-Source Betriebssystem für Ecstatic Dance & Conscious Event Communities – Pilot Ecstatic Dance Munich & H•OM•E.',
-        liveUrl: 'https://dance-os-delta.vercel.app',
+          'Open-Source Betriebssystem für Ecstatic Dance & Conscious Event Communities – live gekoppelt mit SpiritHeaven & NECO Bridge für Ecstatic Dance Munich (@ecstatic-dance-munich) & H•OM•E (@home-muenchen).',
+        liveUrl: 'https://dance-os-delta.vercel.app/',
         repository: 'https://github.com/HPGHuber/DANCE.OS',
+        interfaces: {
+          wellKnownManifest: 'https://dance-os-delta.vercel.app/.well-known/heaven-organism.json',
+          eventsJson: 'https://dance-os-delta.vercel.app/events.json',
+          llmsTxt: 'https://dance-os-delta.vercel.app/llms.txt',
+          ecstaticDanceMunich: 'https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich',
+          homeMuenchen: 'https://dance-os-delta.vercel.app/?org=home-muenchen',
+        },
         status: 'live',
       },
       {

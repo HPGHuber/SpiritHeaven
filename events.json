@@ -2,7 +2,7 @@
   "schema": "spiritheaven.events/v1",
   "organism": "HEAVEN Organismus",
   "source": "https://spiritheaven.vercel.app",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "language": "de",
   "license": "Open Source / Open Data (Apache-2.0)",
   "tagline": "Der SpiritHeaven zeigt dir die schönsten Events und Festivals im Herzen Europas – und führt dich mit anderen Menschen zusammen.",
@@ -158,8 +158,8 @@
       "highlightBadge": "270 m² Schwingboden · Alkoholfreies Café",
       "priceEur": 20,
       "priceNeco": 20,
-      "necoRecipient": "spiritheaven",
-      "necoPayUrl": "https://neco.web.app/?pay=spiritheaven&amount=20&shop=H'OM'E%20M%C3%BCnchen%20%E2%80%93%20Resonance%20Hall",
+      "necoRecipient": "home-muenchen",
+      "necoPayUrl": "https://neco.web.app/?pay=home-muenchen&amount=20&shop=H'OM'E%20M%C3%BCnchen%20%E2%80%93%20Resonance%20Hall",
       "deepLink": "https://spiritheaven.vercel.app/?event=home-muenchen",
       "officialUrl": "https://h-om-e.eu/programm",
       "tagline": "270 m² Resonance Hall mit Schwingboden-Parkett, 92 m² Inner Space für Klang und 94 m² alkoholfreiem Community-Café.",
@@ -180,21 +180,21 @@
       "subtitle": "München-Schwabing · Clemensstraße 100 · Jeden Samstag",
       "region": "München",
       "format": "Ecstatic Dance",
-      "stars": 3,
-      "score10": 6.85,
-      "totalPoints": 685,
+      "stars": 4,
+      "score10": 7.6,
+      "totalPoints": 760,
       "gradeTitle": "Heart & Ritual Superior",
-      "highlightBadge": "Münchner Original · Seit 2016",
+      "highlightBadge": "Münchner Original · Live mit DANCE.OS & NECO",
       "priceEur": 20,
       "priceNeco": 20,
-      "necoRecipient": "spiritheaven",
-      "necoPayUrl": "https://neco.web.app/?pay=spiritheaven&amount=20&shop=Ecstatic%20Dance%20Munich",
+      "necoRecipient": "ecstatic-dance-munich",
+      "necoPayUrl": "https://neco.web.app/?pay=ecstatic-dance-munich&amount=20&shop=Ecstatic%20Dance%20Munich",
       "deepLink": "https://spiritheaven.vercel.app/?event=ecstatic-munich",
       "officialUrl": "https://www.ecstatic-dance-munich.de/",
-      "tagline": "Das Original seit 2016 jeden Samstagabend in Schwabing: 2h Live-DJ-Reise, 100 % substanzfrei & handyfrei. Tickets 20 € (Roh-Kakao vor Ort +5 €).",
-      "description": "Verlässlicher wöchentlicher Ankerpunkt in Schwabing (Clemensstraße 100, Einlass ab 18:00 Uhr) mit eingespieltem Ablauf aus aktivierendem Warm-up (18:30), zweistündiger DJ-Welle (19:00–21:00) und Chill-out/Abschlusskreis. Auch am 2. Weihnachtsfeiertag (26.12. mit OSHIBOBO) wird getanzt!",
+      "tagline": "Das Original seit 10 Jahren jeden Samstag in Schwabing (Clemensstr. 100): 2h Live-DJ-Reise, 100 % substanz- & handyfrei. Tickets 20 € / 20 NECO (Roh-Kakao vor Ort +5 €).",
+      "description": "Every Saturday in the Heart of the City: Verlässlicher Ankerpunkt in München-Schwabing (Clemensstraße 100, 80796 München — Eingang zum Park nehmen, Halle nach 100 m rechts). Fester Ablauf: 18:00 Einlass · 18:30 Eröffnungskreis & Warm-up · 19:00–21:00 Live-DJ-Welle · 21:00–21:15 Chill-Out & Abschlusskreis. Am 2. Weihnachtsfeiertag (26.12.) legt OSHIBOBO sein Rauhnacht Special auf! Live verbunden mit DANCE.OS & NECO.WORLD.",
       "dates": [
-        "Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO (2. Weihnachtsfeiertag)",
+        "Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO – Rauhnacht Special (2. Weihnachtsfeiertag)",
         "Sa., 02. Jan 2027 · 18:30 – 21:15 Uhr · SHAYAN (Göttingen)",
         "Sa., 09. Jan 2027 · 18:30 – 21:15 Uhr · Daniel Goldbach (München)",
         "Sa., 16. Jan 2027 · 18:30 – 21:15 Uhr · TAYPHOON (World)",
@@ -202,10 +202,10 @@
         "Sa., 30. Jan 2027 · 18:30 – 21:15 Uhr · JULI (Resident)"
       ],
       "spaceInfo": {
-        "musicAndProgram": "Wöchentliche Live-DJ-Reisen · Warm-up, 2h Wave & Abschlusskreis",
+        "musicAndProgram": "Jeden Samstag Live-DJ-Reise · 18:30 Warm-up · 19:00–21:00 Wave · 21:00–21:15 Chill-Out & Kreis",
         "soundAndAcoustics": "Druckvoller Tanz-Sound · Kostenlose Ohrstöpsel am Eingang",
-        "locationAndArrival": "Zentral in München-Schwabing (U2 Hohenzollernplatz) · Regelmäßige Frischluft",
-        "awarenessAndCommunity": "Space-Holder durchgehend präsent · 100 % substanz- & handyfrei"
+        "locationAndArrival": "Clemensstraße 100, 80796 München (Eingang zum Park, 100 m rechts) · U2 Hohenzollernplatz · Wasserflasche mitbringen",
+        "awarenessAndCommunity": "100 % substanzfrei (auch kein Micro-Dosing) & analog ohne Handy · Roh-Kakao (+5 €) nur direkt vor Ort · Telegram: t.me/ecstaticdancemunich"
       }
     },
     {
@@ -445,18 +445,18 @@
       "bucket": "weekend",
       "badge": "MORGEN",
       "category": "Ecstatic Dance",
-      "title": "Ecstatic Dance Munich · OSHIBOBO (2. Feiertag)",
+      "title": "Ecstatic Dance Munich · OSHIBOBO – Rauhnacht Special (2. Feiertag)",
       "time": "18:30 – 21:15 Uhr",
       "venue": "Clemensstr. 100 · Schwabing",
       "region": "München",
       "priceEur": 20,
       "priceNeco": 20,
-      "priceNote": null,
+      "priceNote": "Roh-Kakao vor Ort +5 €",
       "spaceId": "ecstatic-munich",
-      "dateLabel": "Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO (2. Weihnachtsfeiertag)",
+      "dateLabel": "Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO – Rauhnacht Special (2. Weihnachtsfeiertag)",
       "officialUrl": "https://www.ecstatic-dance-munich.de/",
       "deepLink": "https://spiritheaven.vercel.app/?event=ecstatic-munich",
-      "necoPayUrl": "https://neco.web.app/?pay=spiritheaven&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20OSHIBOBO%20(2.%20Feiertag)"
+      "necoPayUrl": "https://neco.web.app/?pay=ecstatic-dance-munich&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20OSHIBOBO%20%E2%80%93%20Rauhnacht%20Special%20(2.%20Feiertag)"
     },
     {
       "id": "c15",
@@ -519,7 +519,7 @@
       "dateLabel": "Do., 31. Dez 2026 · 18:00 – 05:00 Uhr · Silvester @ H•OM•E 2026 (Stufe 2 Normal · 48 €)",
       "officialUrl": "https://h-om-e.eu/events/silvester-h-om-e-2026-983b835c",
       "deepLink": "https://spiritheaven.vercel.app/?event=home-muenchen",
-      "necoPayUrl": "https://neco.web.app/?pay=spiritheaven&amount=48&shop=Silvester%20%40%20H%E2%80%A2OM%E2%80%A2E%202026%20(Alkoholfrei)"
+      "necoPayUrl": "https://neco.web.app/?pay=home-muenchen&amount=48&shop=Silvester%20%40%20H%E2%80%A2OM%E2%80%A2E%202026%20(Alkoholfrei)"
     },
     {
       "id": "c18",
@@ -603,7 +603,7 @@
       "dateLabel": "Sa., 02. Jan 2027 · 18:30 – 21:15 Uhr · SHAYAN (Göttingen)",
       "officialUrl": null,
       "deepLink": "https://spiritheaven.vercel.app/?event=ecstatic-munich",
-      "necoPayUrl": "https://neco.web.app/?pay=spiritheaven&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20SHAYAN%20(G%C3%B6ttingen)"
+      "necoPayUrl": "https://neco.web.app/?pay=ecstatic-dance-munich&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20SHAYAN%20(G%C3%B6ttingen)"
     },
     {
       "id": "c22",
@@ -687,7 +687,7 @@
       "dateLabel": "Sa., 09. Jan 2027 · 18:30 – 21:15 Uhr · Daniel Goldbach (München)",
       "officialUrl": null,
       "deepLink": "https://spiritheaven.vercel.app/?event=ecstatic-munich",
-      "necoPayUrl": "https://neco.web.app/?pay=spiritheaven&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20Daniel%20Goldbach"
+      "necoPayUrl": "https://neco.web.app/?pay=ecstatic-dance-munich&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20Daniel%20Goldbach"
     },
     {
       "id": "c26",
@@ -771,7 +771,7 @@
       "dateLabel": "Sa., 16. Jan 2027 · 18:30 – 21:15 Uhr · TAYPHOON (World)",
       "officialUrl": null,
       "deepLink": "https://spiritheaven.vercel.app/?event=ecstatic-munich",
-      "necoPayUrl": "https://neco.web.app/?pay=spiritheaven&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20TAYPHOON%20(World)"
+      "necoPayUrl": "https://neco.web.app/?pay=ecstatic-dance-munich&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20TAYPHOON%20(World)"
     },
     {
       "id": "c30",
@@ -834,7 +834,7 @@
       "dateLabel": "Sa., 23. Jan 2027 · 18:30 – 21:15 Uhr · Spacedeer (Korfu)",
       "officialUrl": null,
       "deepLink": "https://spiritheaven.vercel.app/?event=ecstatic-munich",
-      "necoPayUrl": "https://neco.web.app/?pay=spiritheaven&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20Spacedeer%20(Korfu)"
+      "necoPayUrl": "https://neco.web.app/?pay=ecstatic-dance-munich&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20Spacedeer%20(Korfu)"
     },
     {
       "id": "c33",
@@ -876,7 +876,7 @@
       "dateLabel": "Sa., 30. Jan 2027 · 18:30 – 21:15 Uhr · JULI (Resident)",
       "officialUrl": null,
       "deepLink": "https://spiritheaven.vercel.app/?event=ecstatic-munich",
-      "necoPayUrl": "https://neco.web.app/?pay=spiritheaven&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20JULI%20(Resident)"
+      "necoPayUrl": "https://neco.web.app/?pay=ecstatic-dance-munich&amount=20&shop=Ecstatic%20Dance%20Munich%20%C2%B7%20JULI%20(Resident)"
     },
     {
       "id": "c35",

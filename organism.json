@@ -2,7 +2,7 @@
   "schema": "heaven-organism/v1",
   "name": "HEAVEN Organismus",
   "motto": "All is Sacred. All is Unique. All is Connected.",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "node": {
     "id": "spiritheaven.heart",
     "name": "SpiritHeaven – Your Guide at your Side",
@@ -76,9 +76,16 @@
       "id": "dance.os",
       "name": "DANCE.OS",
       "layer": "Organizer Operations (Less Admin. More Dance.)",
-      "description": "Open-Source Betriebssystem für Ecstatic Dance & Conscious Event Communities – Pilot Ecstatic Dance Munich & H•OM•E.",
-      "liveUrl": "https://dance-os-delta.vercel.app",
+      "description": "Open-Source Betriebssystem für Ecstatic Dance & Conscious Event Communities – live gekoppelt mit SpiritHeaven & NECO Bridge für Ecstatic Dance Munich (@ecstatic-dance-munich) & H•OM•E (@home-muenchen).",
+      "liveUrl": "https://dance-os-delta.vercel.app/",
       "repository": "https://github.com/HPGHuber/DANCE.OS",
+      "interfaces": {
+        "wellKnownManifest": "https://dance-os-delta.vercel.app/.well-known/heaven-organism.json",
+        "eventsJson": "https://dance-os-delta.vercel.app/events.json",
+        "llmsTxt": "https://dance-os-delta.vercel.app/llms.txt",
+        "ecstaticDanceMunich": "https://dance-os-delta.vercel.app/?org=ecstatic-dance-munich",
+        "homeMuenchen": "https://dance-os-delta.vercel.app/?org=home-muenchen"
+      },
       "status": "live"
     },
     {

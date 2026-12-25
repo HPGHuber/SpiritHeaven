@@ -5,7 +5,7 @@
 SpiritHeaven ist das Herz- und Begegnungs-Organ des offenen **HEAVEN Organismus** und verbindet bewusste Events & Festivals direkt mit **NECO.WORLD** (1:1 Gemeinwohl-Zahlung, 0 % Gebühren), **AYA°DID** (selbstbestimmte digitale Identität nach W3C DID / GlobalHumanStack) und **DANCE.OS** (Open-Source Veranstalter-OS).
 
 - **Live Website:** https://spiritheaven.vercel.app/
-- **Stand der Daten:** 2026-12-25
+- **Stand der Daten:** 2026-12-26
 - **Umfang:** 12 kuratierte Spaces & Festivals · 48 kommende Termine · 22 Spirituelle Festivals 2027 im Herzen Europas
 - **Sprache:** Deutsch (de)
 - **Lizenz / Offenheit:** Open Source (Apache-2.0) & KI-lesbar (CORS `*` aktiv)

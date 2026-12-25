@@ -1,6 +1,6 @@
 # SpiritHeaven – Vollständiger KI- & HEAVEN-Organismus Datensatz
 
-Stand: 2026-12-25
+Stand: 2026-12-26
 Quelle: https://spiritheaven.vercel.app/
 Organismus-Manifest: https://spiritheaven.vercel.app/organism.json
 Well-Known Manifest: https://spiritheaven.vercel.app/.well-known/heaven-organism.json
@@ -77,7 +77,7 @@ Strukturierte JSON-API: https://spiritheaven.vercel.app/events.json
 ### H'OM'E München – Resonance Hall (`home-muenchen`)
 - **Ort / Region:** Hofmannstr. 7b · München-Obersendling (München)
 - **Format:** Ecstatic Dance & Gathering · **Wertung:** 8.6/10 (Oneness Sanctuary)
-- **Beitrag:** ab 20 € / 20 NECO (Empfänger `@spiritheaven`)
+- **Beitrag:** ab 20 € / 20 NECO (Empfänger `@home-muenchen`)
 - **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=home-muenchen
 - **Offizielle Website:** https://h-om-e.eu/programm
 - **Kurzbeschreibung:** 270 m² Resonance Hall mit Schwingboden-Parkett, 92 m² Inner Space für Klang und 94 m² alkoholfreiem Community-Café.
@@ -88,15 +88,15 @@ Strukturierte JSON-API: https://spiritheaven.vercel.app/events.json
 
 ### Ecstatic Dance Munich (`ecstatic-munich`)
 - **Ort / Region:** München-Schwabing · Clemensstraße 100 · Jeden Samstag (München)
-- **Format:** Ecstatic Dance · **Wertung:** 6.85/10 (Heart & Ritual Superior)
-- **Beitrag:** ab 20 € / 20 NECO (Empfänger `@spiritheaven`)
+- **Format:** Ecstatic Dance · **Wertung:** 7.6/10 (Heart & Ritual Superior)
+- **Beitrag:** ab 20 € / 20 NECO (Empfänger `@ecstatic-dance-munich`)
 - **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=ecstatic-munich
 - **Offizielle Website:** https://www.ecstatic-dance-munich.de/
-- **Kurzbeschreibung:** Das Original seit 2016 jeden Samstagabend in Schwabing: 2h Live-DJ-Reise, 100 % substanzfrei & handyfrei. Tickets 20 € (Roh-Kakao vor Ort +5 €).
-- **Porträt:** Verlässlicher wöchentlicher Ankerpunkt in Schwabing (Clemensstraße 100, Einlass ab 18:00 Uhr) mit eingespieltem Ablauf aus aktivierendem Warm-up (18:30), zweistündiger DJ-Welle (19:00–21:00) und Chill-out/Abschlusskreis. Auch am 2. Weihnachtsfeiertag (26.12. mit OSHIBOBO) wird getanzt!
-- **Raum- & Wohlfühl-Infos:** Musik: Wöchentliche Live-DJ-Reisen · Warm-up, 2h Wave & Abschlusskreis | Klang: Druckvoller Tanz-Sound · Kostenlose Ohrstöpsel am Eingang | Ort: Zentral in München-Schwabing (U2 Hohenzollernplatz) · Regelmäßige Frischluft | Awareness: Space-Holder durchgehend präsent · 100 % substanz- & handyfrei
+- **Kurzbeschreibung:** Das Original seit 10 Jahren jeden Samstag in Schwabing (Clemensstr. 100): 2h Live-DJ-Reise, 100 % substanz- & handyfrei. Tickets 20 € / 20 NECO (Roh-Kakao vor Ort +5 €).
+- **Porträt:** Every Saturday in the Heart of the City: Verlässlicher Ankerpunkt in München-Schwabing (Clemensstraße 100, 80796 München — Eingang zum Park nehmen, Halle nach 100 m rechts). Fester Ablauf: 18:00 Einlass · 18:30 Eröffnungskreis & Warm-up · 19:00–21:00 Live-DJ-Welle · 21:00–21:15 Chill-Out & Abschlusskreis. Am 2. Weihnachtsfeiertag (26.12.) legt OSHIBOBO sein Rauhnacht Special auf! Live verbunden mit DANCE.OS & NECO.WORLD.
+- **Raum- & Wohlfühl-Infos:** Musik: Jeden Samstag Live-DJ-Reise · 18:30 Warm-up · 19:00–21:00 Wave · 21:00–21:15 Chill-Out & Kreis | Klang: Druckvoller Tanz-Sound · Kostenlose Ohrstöpsel am Eingang | Ort: Clemensstraße 100, 80796 München (Eingang zum Park, 100 m rechts) · U2 Hohenzollernplatz · Wasserflasche mitbringen | Awareness: 100 % substanzfrei (auch kein Micro-Dosing) & analog ohne Handy · Roh-Kakao (+5 €) nur direkt vor Ort · Telegram: t.me/ecstaticdancemunich
 - **Termine:**
-  - Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO (2. Weihnachtsfeiertag)
+  - Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO – Rauhnacht Special (2. Weihnachtsfeiertag)
   - Sa., 02. Jan 2027 · 18:30 – 21:15 Uhr · SHAYAN (Göttingen)
   - Sa., 09. Jan 2027 · 18:30 – 21:15 Uhr · Daniel Goldbach (München)
   - Sa., 16. Jan 2027 · 18:30 – 21:15 Uhr · TAYPHOON (World)
@@ -191,7 +191,7 @@ Strukturierte JSON-API: https://spiritheaven.vercel.app/events.json
 
 - **FR, 25. DEZ** [HEUTE] (15:30 Uhr) · **Weihnachtliches Singen, Sauna & Agnihotra** · Wolfetsried 14 · Seeshaupt (Fünfseenland / Oberbayern) · 15 € / 15 NECO · Kategorie: Singkreis & Ritual · [SpiritHeaven](https://spiritheaven.vercel.app/?event=seesingkreis)
 - **SA, 26. DEZ** [MORGEN] (17:30 Uhr) · **re:tribe Weihnachtsfeier (Cacao, Singkreis & Rauhnacht)** · re:tribe studio · Alt-Schwabing (München) · 25 € / 25 NECO · Kategorie: Cacao & Ritual · [SpiritHeaven](https://spiritheaven.vercel.app/?event=liebe-tanzen)
-- **SA, 26. DEZ** [MORGEN] (18:30 – 21:15 Uhr) · **Ecstatic Dance Munich · OSHIBOBO (2. Feiertag)** · Clemensstr. 100 · Schwabing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=ecstatic-munich) · [Website](https://www.ecstatic-dance-munich.de/)
+- **SA, 26. DEZ** [MORGEN] (18:30 – 21:15 Uhr) · **Ecstatic Dance Munich · OSHIBOBO – Rauhnacht Special (2. Feiertag)** · Clemensstr. 100 · Schwabing (München) · 20 € / 20 NECO (Roh-Kakao vor Ort +5 €) · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=ecstatic-munich) · [Website](https://www.ecstatic-dance-munich.de/)
 - **SO, 27. DEZ** (19:00 – 22:00 Uhr) · **SpiritWave mit DJ OSKABYA + avaCao Circle** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave) · [Website](https://www.spiritwave.de/)
 - **DI, 29. DEZ** (19:00 Uhr) · **Soul Diving (Rauhnächte)** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO (Richtwert) · Kategorie: Tanz & Klang · [SpiritHeaven](https://spiritheaven.vercel.app/?event=rote-fabrik)
 - **DO, 31. DEZ** [SILVESTER] (18:00 – 05:00 Uhr) · **Silvester @ H•OM•E 2026 (Alkoholfrei)** · H'OM'E · Resonance Hall (München) · 48 € / 48 NECO · Kategorie: Silvester · [SpiritHeaven](https://spiritheaven.vercel.app/?event=home-muenchen) · [Website](https://h-om-e.eu/events/silvester-h-om-e-2026-983b835c)
