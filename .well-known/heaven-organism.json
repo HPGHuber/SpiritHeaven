@@ -1,0 +1,121 @@
+{
+  "schema": "heaven-organism/v1",
+  "name": "HEAVEN Organismus",
+  "motto": "All is Sacred. All is Unique. All is Connected.",
+  "updatedAt": "2026-12-25",
+  "node": {
+    "id": "spiritheaven.heart",
+    "name": "SpiritHeaven – Your Guide at your Side",
+    "role": "Heart & Gathering Layer · Events, Festivals & Conscious Connection in the Heart of Europe",
+    "liveUrl": "https://spiritheaven.vercel.app/",
+    "repository": "https://github.com/HPGHuber/SpiritHeaven",
+    "license": "Apache-2.0",
+    "aiReadable": true,
+    "corsEnabled": true
+  },
+  "endpoints": {
+    "web": "https://spiritheaven.vercel.app/",
+    "llmsTxt": "https://spiritheaven.vercel.app/llms.txt",
+    "llmsFullTxt": "https://spiritheaven.vercel.app/llms-full.txt",
+    "organismManifest": "https://spiritheaven.vercel.app/organism.json",
+    "wellKnownManifest": "https://spiritheaven.vercel.app/.well-known/heaven-organism.json",
+    "eventsJson": "https://spiritheaven.vercel.app/events.json",
+    "deepLinks": {
+      "spaceDetail": "https://spiritheaven.vercel.app/?event={spaceId}",
+      "festivals2027": "https://spiritheaven.vercel.app/?filter=festivals",
+      "dancematch": "https://spiritheaven.vercel.app/?tab=dancematch",
+      "spiritpass": "https://spiritheaven.vercel.app/?tab=spiritpass",
+      "account": "https://spiritheaven.vercel.app/?tab=account"
+    }
+  },
+  "organs": [
+    {
+      "id": "spiritheaven.heart",
+      "name": "SpiritHeaven",
+      "layer": "Events, Festivals & Community",
+      "description": "Zeigt die schönsten Tanz-Events, Kakao-Zeremonien, Singkreise und 22 spirituelle Festivals im Herzen Europas und verbindet Menschen über DanceMatch, Fahrgemeinschaften und SpiritPass.",
+      "liveUrl": "https://spiritheaven.vercel.app/",
+      "repository": "https://github.com/HPGHuber/SpiritHeaven",
+      "status": "live"
+    },
+    {
+      "id": "neco.flow",
+      "name": "NECO.WORLD & SpiritHeaven Bridge",
+      "layer": "Direct Organizer Payouts & Common-Good Payment Flow",
+      "description": "Direkte Veranstalter-Auszahlung (SEPA/Wero GiroCode 0 % & Stripe Connect Express) sowie automatisch verifizierter NECO Community-Flow (1:1, ohne manuelle Transaktions-ID).",
+      "liveUrl": "https://neco.web.app/",
+      "bridgeUrl": "https://neco.web.app/spiritheaven",
+      "repository": "https://github.com/HPGHuber/neco.world",
+      "interfaces": {
+        "connectSdk": "https://neco.web.app/spiritheaven-connect.js",
+        "bridgeApi": "https://neco.web.app/api/spiritheaven-bridge",
+        "payDeepLink": "https://neco.web.app/?pay={handle}&amount={eur}&shop={name}",
+        "syncApi": "https://neco.web.app/api/neco-flow?action=sync&handle={handle}"
+      },
+      "status": "live"
+    },
+    {
+      "id": "aya.did",
+      "name": "AYA°DID / GlobalHumanStack / BAYERNPASS",
+      "layer": "Self-Sovereign Identity & Verifiable Trust",
+      "description": "Selbstbestimmte digitale Identität für Menschen und Lebewesen (did:aya, did:iota, W3C Verifiable Credentials, SD-JWT, EUDI / ARF v3.0.0) – Zero-Tracking, selektive Offenlegung.",
+      "liveUrl": "https://world-pass-electronica.vercel.app",
+      "repositories": [
+        "https://github.com/HPGHuber/GlobalHumanStack",
+        "https://github.com/HPGHuber/eudi-bavaria"
+      ],
+      "credentials": [
+        "LivingBeingCredential",
+        "SpiritPassCredential",
+        "DanceMatchConsentCredential",
+        "OrganizerSpaceCredential"
+      ],
+      "status": "connected-preview"
+    },
+    {
+      "id": "dance.os",
+      "name": "DANCE.OS",
+      "layer": "Organizer Operations (Less Admin. More Dance.)",
+      "description": "Open-Source Betriebssystem für Ecstatic Dance & Conscious Event Communities – Pilot Ecstatic Dance Munich & H•OM•E.",
+      "liveUrl": "https://dance-os-delta.vercel.app",
+      "repository": "https://github.com/HPGHuber/DANCE.OS",
+      "status": "live"
+    },
+    {
+      "id": "aya.union",
+      "name": "AYA UNION Partner Engine",
+      "layer": "Global Partnerships & Stewardship",
+      "description": "Globales Partner- & Förder-Netzwerk mit KI-Copilot und menschlicher Freigabe.",
+      "liveUrl": "https://aya-union-partner-engine.vercel.app",
+      "repository": "https://github.com/HPGHuber/ayanet",
+      "status": "live"
+    },
+    {
+      "id": "aya.ocean",
+      "name": "AYAOCEAN",
+      "layer": "Ecological Regeneration",
+      "description": "Offene Infrastruktur zum Schutz und zur Regeneration von Ozeanen und Ökosystemen.",
+      "repository": "https://github.com/HPGHuber/AYAOCEAN",
+      "status": "genesis"
+    },
+    {
+      "id": "heavenlink.audio",
+      "name": "HEAVENLINK",
+      "layer": "Universal Open-Source Audio Connection",
+      "description": "Local-first Open-Source Audio-Begleiter für bewusste Musik- und Tanz-Setups.",
+      "repository": "https://github.com/HPGHuber/heavenlink",
+      "status": "preview"
+    }
+  ],
+  "protocols": {
+    "aiDiscovery": [
+      "llms.txt",
+      "llms-full.txt",
+      "Schema.org JSON-LD",
+      "CORS-enabled JSON API"
+    ],
+    "payment": "SpiritHeaven Connect SDK (SEPA/Wero EPC069-12 GiroCode, Stripe Connect Express, Hybrid EUR+NECO & auto-verified NECO without manual TX-ID)",
+    "identity": "W3C DID (did:aya / did:iota) + Verifiable Credentials (SD-JWT / OID4VC)",
+    "communityConsent": "DanceMatch explicit opt-in resonance matching (zero dark patterns)"
+  }
+}

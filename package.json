@@ -1,0 +1,11 @@
+{
+  "name": "spiritheaven",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SpiritHeaven – Herz- & Begegnungs-Organ des offenen HEAVEN Organismus",
+  "license": "Apache-2.0",
+  "scripts": {
+    "generate": "node scripts/generate-organism.mjs"
+  }
+}

@@ -1,0 +1,246 @@
+# SpiritHeaven – Vollständiger KI- & HEAVEN-Organismus Datensatz
+
+Stand: 2026-12-25
+Quelle: https://spiritheaven.vercel.app/
+Organismus-Manifest: https://spiritheaven.vercel.app/organism.json
+Well-Known Manifest: https://spiritheaven.vercel.app/.well-known/heaven-organism.json
+Strukturierte JSON-API: https://spiritheaven.vercel.app/events.json
+
+> Der SpiritHeaven zeigt dir die schönsten Tanz-Events, Kakao-Zeremonien, Singkreise und spirituellen Festivals im Herzen Europas – und führt dich mit anderen Menschen zusammen.
+
+## 1. HEAVEN Organismus Architektur
+- **SpiritHeaven (Herz & Begegnung):** https://spiritheaven.vercel.app/ — Kuratierte Spaces, Event-Kalender, 22 Spirituelle Festivals 2027, DanceMatch & SpiritPass.
+- **NECO.WORLD (Wertfluss):** https://neco.web.app/ — 1:1 Bezahlung (`1 NECO = 1,00 € · 0 % Gebühren`), Deep-Link `https://neco.web.app/?pay=<handle>&amount=<betrag>&shop=<name>`, Live-Sync `https://neco.web.app/api/neco-flow?action=sync&handle=<handle>`, SpiritHeaven Bridge `https://neco.web.app/api/spiritheaven-bridge`.
+- **AYA°DID (Identität & Vertrauen):** https://world-pass-electronica.vercel.app (GlobalHumanStack) & https://github.com/HPGHuber/eudi-bavaria — Dezentrale Identitäten (`did:aya`, `did:iota`, W3C Verifiable Credentials, SD-JWT, Zero-Tracking). Motto: *All is Sacred. All is Unique. All is Connected.*
+- **DANCE.OS (Veranstalter-OS):** https://dance-os-delta.vercel.app — Open-Source Event-Betriebssystem (*Less Admin. More Dance.*).
+- **AYA UNION, AYAOCEAN, HEAVENLINK:** Verbundene offene Projekte im Ökosystem von HPGHuber.
+
+## 2. Alle 12 kuratierten Spaces & Festival-Highlights
+
+### SpiritWave.de (`spiritwave`)
+- **Ort / Region:** München · Rote Fabrik (Brunhamstr. 19A) · Jeden Sonntag (München)
+- **Format:** Ecstatic Dance · **Wertung:** 8.1/10 (Sacred Experience Superior)
+- **Beitrag:** ab 20 € / 20 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=spiritwave
+- **Offizielle Website:** https://www.spiritwave.de/
+- **Kurzbeschreibung:** Jeden Sonntag in der Roten Fabrik (19–22 Uhr): schamanische Grooves, ekstatische Rhythmen & Hafer-Chai. Tageskasse 20 € · Ermäßigt 18 € · 10er-Karte 180 €.
+- **Porträt:** SpiritWave.de verbindet die rohe Kraft eines modernen Ecstatic Dance mit der Geborgenheit eines achtsamen Ritual-Raums. Jeden Sonntag ab 19:00 Uhr (Einlass 18:30 Uhr) entsteht eine lebendige Welle – mit warmem Hafer-Chai und Begegnung danach. Am 27. Dez legt DJ OSKABYA gemeinsam mit dem avaCao Circle auf, und am 31. Dez 2026 laden Rauhsna, VISH & Friends zur alkoholfreien Silvesterfeier „Together We Grow“ ein.
+- **Raum- & Wohlfühl-Infos:** Musik: Ecstatic Dance, schamanische Grooves & Live-DJ-Wellen | Klang: Warmer, klarer Club-Sound mit sanftem Landing & Hafer-Chai | Ort: Rote Fabrik (1. OG) · 150 m zur S-Bahn Neuaubing · Barfuß-Eichenparkett | Awareness: 2 herzliche Angels sichtbar im Raum
+- **Termine:**
+  - So., 27. Dez 2026 · 19:00 – 22:00 Uhr · SpiritWave mit DJ OSKABYA + avaCao Circle
+  - Do., 31. Dez 2026 · 18:00 – ca. 03:00 Uhr · Together We Grow – New Year Celebration (Grow Easy · 88 €)
+  - So., 03. Jan 2027 · 19:00 – 22:00 Uhr · SpiritWave mit DJ VISH
+  - So., 10. Jan 2027 · 19:00 – 22:00 Uhr · SpiritWave mit DJ VISH
+  - So., 17. Jan 2027 · 19:00 – 22:00 Uhr · SpiritWave mit DJ VISH
+  - So., 24. Jan 2027 · 19:00 – 22:00 Uhr · SpiritWave Sunday Ecstatic Wave
+  - So., 31. Jan 2027 · 19:00 – 22:00 Uhr · SpiritWave Sunday Ecstatic Wave
+
+### Komod Festival 2027 (`komod-festival`)
+- **Ort / Region:** Weilheim i. OB · Fünfseenland / Oberbayern (8. Ausgabe) (Fünfseenland / Oberbayern)
+- **Format:** Conscious Musik-, Kunst- & Workshop-Festival · **Wertung:** 8.95/10 (Oneness Festival Superior)
+- **Beitrag:** ab 165 € / 165 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=komod-festival
+- **Offizielle Website:** https://komod-festival.de/
+- **Kurzbeschreibung:** 4 Tage handgemachte Holzbauten, 5 einzigartige Floors (Waldbühne, Flöörchen, Arche, Drip Drop, Wummerweiler), Live-Musik & Workshops in Weilheim i. OB.
+- **Porträt:** Das Komod Festival in Weilheim i. OB (8. Ausgabe vom 08.–11. Juli 2027) zählt zu den liebevollsten Boutique-Festivals in Oberbayern. Mit selbstgebauten Holz-Soundsystemen, fünf kreativen Floors, Workshops, kostenlosem Eintritt für Kinder bis 14 Jahre, inkludiertem Zelt-Camping und einem klaren Awareness-Team & Code of Conduct verbindet es Feierkultur mit Achtsamkeit. Hinweis: Auto-/Camper-Stellplätze gibt es ausschließlich im Vorverkauf.
+- **Raum- & Wohlfühl-Infos:** Musik: 5 Floors (Waldbühne, Flöörchen, Arche, Drip Drop, Wummerweiler) · Live-Bands & DJs | Klang: Handgebaute Holz-Soundsysteme mit organischem Open-Air-Klang | Ort: Zelt-Camping inkl. · Glasfreies Gelände · Kinder bis 14 J. frei · Camper-Ticket im VVK | Awareness: Dediziertes Awareness-Team & liebevoller Code of Conduct
+- **Termine:**
+  - Do., 08. – So., 11. Jul 2027 · Komod Festival Weilheim i. OB (4 Tage inkl. Zelt-Camping · VVK aktiv)
+  - Do., 08. Jul 2027 · 14:00 Uhr · Camping-Öffnung & Check-in (bis Mo., 12.07. 12:00 Uhr)
+
+### Nektar Festival 2027 (`nektar-festival`)
+- **Ort / Region:** Handloh 1 · 84339 Unterdietfurt (90 Min. östl. von München) (Bayern & DACH Festivals)
+- **Format:** 4 Tage gel(i)ebte Utopie · Community-Festival · **Wertung:** 9.1/10 (Oneness Festival Superior)
+- **Beitrag:** ab 185 € / 185 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=nektar-festival
+- **Offizielle Website:** https://netzwerk-events.com/Nektar-Festival
+- **Kurzbeschreibung:** „4 Tage gel(i)ebte Utopie“ von NETZWERK Events München: 3 liebevolle Floors, riesiges Workshop-Programm (witzig bis deep), Wellness im Maisfeld & Live-Acts.
+- **Porträt:** Aus einer Hochzeit hervorgegangen, pflegt das Nektar Festival am Seminarhaus Handloh (Unterdietfurt) eine außergewöhnlich herzliche Community-Kultur. Drei kontrastreiche Floors, klare Musik- und Ruhepausen zum Auftanken, jeder 3. Act ein Live-Act oder eine Band, Soli- & Supporter-Tickets sowie Zelt-Camping inklusive. Zugangscode für den VVK (Start 05.01.2027 um 15:15 Uhr) gibt es über den Newsletter oder per Mail.
+- **Raum- & Wohlfühl-Infos:** Musik: 3 kontrastreiche Floors, Workshops (witzig bis deep) & jeder 3. Act eine Live-Band | Klang: Kristallklare PA mit bewussten Musik- & Ruhepausen zum Auftanken | Ort: Zelt-Camping inkl. · Separates Camper-Ticket · Kinder <12 gratis · Wellness im Maisfeld | Awareness: Herzliche Zugangscode-Community · Aktives Volunteer- & Care-Team
+- **Termine:**
+  - Do., 22. – So., 25. Jul 2027 · Nektar Festival 2027 (Handloh / Unterdietfurt · Einlass Do. 12:00 Uhr)
+  - Di., 05. Jan 2027 · 15:15 Uhr · Vorverkaufs- & Volunteer-Start (Zugangscode via Newsletter/Anfrage)
+
+### Herzflug Festival 2027 (`herzflug-festival`)
+- **Ort / Region:** Schloss Blumenthal · Aichach (nahe München / Augsburg) (Bayern & DACH Festivals)
+- **Format:** Spirituelles Bewusstseins- & Tanz-Festival · **Wertung:** 9.2/10 (Oneness Sanctuary Superior)
+- **Beitrag:** ab 150 € / 150 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=herzflug-festival
+- **Offizielle Website:** https://herzflugfestival.de/
+- **Kurzbeschreibung:** Musik, Conscious Dance, Ecstatic Live-Musik, mystischer Gesang, Cacao-Zeremonien, Yoga, Workshops, Feuer & Stille im mystischen Park von Schloss Blumenthal.
+- **Porträt:** Kuratiert von Julia Baus & dem DJ VISH Team (SpiritWave) verwandelt das Herzflug Festival die große Schlosswiese unter alten Bäumen in eine barfüßige „Spielwiese für Bewusstsein“. Dich erwarten Conscious Dance, Live-Musiker (u. a. Mitsch Kohn), Prayers, Kakao-Zeremonien und frische vegetarisch-vegane Küche – mit flexibler Übernachtung im Zelt, Camper, Gruppenraum (10 €/Nacht) oder im Hotel Schloss Blumenthal.
+- **Raum- & Wohlfühl-Infos:** Musik: Conscious Dance, Live-Musik (u. a. Mitsch Kohn), Prayers, Yoga & Cacao-Zeremonien | Klang: Harmonische Natur-Wiesen-Akustik · Sanfte Nachtruhe ab 22 Uhr | Ort: Schlosspark unter alten Bäumen · Außenduschen · Bio-Gasthaus & Hotel vor Ort | Awareness: Herzliches Space-Holding durch Julia Baus, DJ VISH & Team
+- **Termine:**
+  - Fr., 13. – So., 15. Aug 2027 · Herzflug Festival 2027 (Schloss Blumenthal, Aichach · Fr 14:30 – So 20:00 Uhr)
+  - Übernachtung: Zelten / Camper / Gruppenraum 10 €/Nacht (Reservierung vish@gmx.de) oder Schlosshotel
+
+### H'OM'E München – Resonance Hall (`home-muenchen`)
+- **Ort / Region:** Hofmannstr. 7b · München-Obersendling (München)
+- **Format:** Ecstatic Dance & Gathering · **Wertung:** 8.6/10 (Oneness Sanctuary)
+- **Beitrag:** ab 20 € / 20 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=home-muenchen
+- **Offizielle Website:** https://h-om-e.eu/programm
+- **Kurzbeschreibung:** 270 m² Resonance Hall mit Schwingboden-Parkett, 92 m² Inner Space für Klang und 94 m² alkoholfreiem Community-Café.
+- **Porträt:** Das H'OM'E in der Hofmannstraße 7b setzt architektonische Maßstäbe in München: Auf 270 m² gelenkschonendem Schwingboden-Parkett mit 4 Metern Deckenhöhe entfaltet sich ein außergewöhnliches Raumgefühl, ergänzt durch den 92 m² großen Inner Space und ein eigenes alkoholfreies Community-Café. Zum Jahreswechsel steigt hier die große alkoholfreie Silvester-Feier bis 05:00 Uhr morgens.
+- **Raum- & Wohlfühl-Infos:** Musik: Ecstatic Dance, Gatherings, Sound Journeys & alkoholfreie Silvester-Nacht | Klang: Raumfüllende Studio-B7-Klangqualität auf 270 m² Resonance Hall | Ort: Gelenkschonendes Schwingboden-Parkett · 4 m Deckenhöhe · U3 Aidenbachstraße | Awareness: Alkoholfreies Community-Café & herzliches Host-Team
+- **Termine:**
+  - Do., 31. Dez 2026 · 18:00 – 05:00 Uhr · Silvester @ H•OM•E 2026 (Stufe 2 Normal · 48 €)
+
+### Ecstatic Dance Munich (`ecstatic-munich`)
+- **Ort / Region:** München-Schwabing · Clemensstraße 100 · Jeden Samstag (München)
+- **Format:** Ecstatic Dance · **Wertung:** 6.85/10 (Heart & Ritual Superior)
+- **Beitrag:** ab 20 € / 20 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=ecstatic-munich
+- **Offizielle Website:** https://www.ecstatic-dance-munich.de/
+- **Kurzbeschreibung:** Das Original seit 2016 jeden Samstagabend in Schwabing: 2h Live-DJ-Reise, 100 % substanzfrei & handyfrei. Tickets 20 € (Roh-Kakao vor Ort +5 €).
+- **Porträt:** Verlässlicher wöchentlicher Ankerpunkt in Schwabing (Clemensstraße 100, Einlass ab 18:00 Uhr) mit eingespieltem Ablauf aus aktivierendem Warm-up (18:30), zweistündiger DJ-Welle (19:00–21:00) und Chill-out/Abschlusskreis. Auch am 2. Weihnachtsfeiertag (26.12. mit OSHIBOBO) wird getanzt!
+- **Raum- & Wohlfühl-Infos:** Musik: Wöchentliche Live-DJ-Reisen · Warm-up, 2h Wave & Abschlusskreis | Klang: Druckvoller Tanz-Sound · Kostenlose Ohrstöpsel am Eingang | Ort: Zentral in München-Schwabing (U2 Hohenzollernplatz) · Regelmäßige Frischluft | Awareness: Space-Holder durchgehend präsent · 100 % substanz- & handyfrei
+- **Termine:**
+  - Sa., 26. Dez 2026 · 18:30 – 21:15 Uhr · OSHIBOBO (2. Weihnachtsfeiertag)
+  - Sa., 02. Jan 2027 · 18:30 – 21:15 Uhr · SHAYAN (Göttingen)
+  - Sa., 09. Jan 2027 · 18:30 – 21:15 Uhr · Daniel Goldbach (München)
+  - Sa., 16. Jan 2027 · 18:30 – 21:15 Uhr · TAYPHOON (World)
+  - Sa., 23. Jan 2027 · 18:30 – 21:15 Uhr · Spacedeer (Korfu)
+  - Sa., 30. Jan 2027 · 18:30 – 21:15 Uhr · JULI (Resident)
+
+### AvaCao.love · cacaoHaus (`avacao-haus`)
+- **Ort / Region:** Weßling bei München · Fünfseenland (Fünfseenland / Oberbayern)
+- **Format:** Kakao-Zeremonie & Singing Circle · **Wertung:** 9.05/10 (Oneness Sanctuary Superior)
+- **Beitrag:** ab 30 € / 30 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=avacao-haus
+- **Offizielle Website:** https://avacao.love/
+- **Kurzbeschreibung:** Intimes, herzöffnendes Sanctuary in Weßling (Fünfseenland): Hochschwingender Ritual-Cacao, Singing Circles, CacaoDance und warme Wohnzimmer-Atmosphäre.
+- **Porträt:** Ava's cacaoHaus in Weßling ist ein echtes Juwel für alle, die Tiefe statt Massenbetrieb suchen. Nach der Rauhnachtspause öffnet das cacaoHaus ab 09. Jan 2027 wieder jeden Samstag seine Türen; am 15. Jan 2027 folgt der gemeinsame Cacao Dance mit Ava, Svenja & Vish in der Roten Fabrik.
+- **Raum- & Wohlfühl-Infos:** Musik: Ritual-Cacao-Zeremonien, Singing Circles, Live-Musik & CacaoDance | Klang: Warme, intime Akustik mit sanften Natur- & Klangschalen-Tönen | Ort: Gemütliche Wohnzimmer-Atmosphäre in Weßling (S8) · Kerzenschein & Tee | Awareness: Persönliches, liebevolles Space-Holding durch Ava & Team
+- **Termine:**
+  - Fr., 15. Jan 2027 · 19:00 Uhr · Cacao Dance mit Ava, Svenja & Vish (Rote Fabrik München)
+  - Ab Sa., 09. Jan 2027 · jeden Sa. 12:00 – 17:00 Uhr · Offenes cacaoHaus Weßling (Rauhnachtspause 22.12.–04.01.)
+
+### Rote Fabrik München (`rote-fabrik`)
+- **Ort / Region:** Brunhamstr. 19A · München-Neuaubing (Leitung: Pritam) (München)
+- **Format:** Tanz- & Seminar-Sanctuary · **Wertung:** 8.35/10 (Sacred Experience Superior)
+- **Beitrag:** ab 20 € / 20 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=rote-fabrik
+- **Offizielle Website:** https://www.rote-fabrik.de/aktuelles
+- **Kurzbeschreibung:** Historischer Charme von 1913: 200 m² Eichenparkett-Schwingboden mit Fußbodenheizung, Lehmputz, Kaminofen und 70 m² Sonnendachterrasse.
+- **Porträt:** Die Rote Fabrik München (geleitet von Pritam) ist das pulsierende Zentrum der Münchner Tanzszene – mit vollem Winterprogramm von SpiritWave und den Rauhnächten über Silvester bis zum DanceFUL Thursday (5Rhythms, Azul, Body & Soul). Wichtige Hinweise: Zugang im 1. Stock über Treppe (kein Lift), S-Bahn Neuaubing (150 m) – bitte nicht auf dem elektronisch überwachten Lidl-Parkplatz nebenan parken.
+- **Raum- & Wohlfühl-Infos:** Musik: 5Rhythms, Azul, Body & Soul, SpiritWave, Kakao- & Mantra-Abende | Klang: Satter Raumklang auf 200 m² Eichenparkett mit Lehmputz-Akustik | Ort: Zugang im 1. Stock (ohne Lift) · S-Bahn Neuaubing 150 m · Bitte nicht bei Lidl parken | Awareness: Erfahrenes Münchner Veranstalter- & Community-Netzwerk
+- **Termine:**
+  - Di., 29. Dez 2026 · 19:00 Uhr · Soul Diving
+  - Do., 31. Dez 2026 · 18:00 Uhr · Together We Grow – New Year Celebration 2026/2027 (88 €)
+  - Do., 07. Jan 2027 · 19:30 Uhr · 5Rhythms XDance Journey mit Oliver5R (20 €)
+  - Do., 14. Jan 2027 · 19:30 Uhr · Azul Conscious Dance mit Marta Bockowska (20 €)
+  - Do., 21. Jan 2027 · 19:30 Uhr · Body & Soul Dance mit Anja Martina (25 €)
+  - Do., 18. Feb 2027 · 19:30 Uhr · Body & Soul Dance
+
+### Liebe Tanzen & re:tribe (`liebe-tanzen`)
+- **Ort / Region:** München (Rote Fabrik / Alt-Schwabing) & FestWEwell (München)
+- **Format:** Somatischer Impuls-Tanz & Retreats · **Wertung:** 7.65/10 (Sacred Experience)
+- **Beitrag:** ab 25 € / 25 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=liebe-tanzen
+- **Offizielle Website:** https://retribe.de/retreats/
+- **Kurzbeschreibung:** Somatische Selbstannahme, feiner Impuls-Tanz und eine herausragende Kultur für achtsame Begegnung.
+- **Porträt:** Liebe Tanzen stellt das Lauschen auf den eigenen Körperimpuls in den Mittelpunkt – mal mikrobewegt, mal wild und befreiend. Zum Jahreswechsel findet das 4-tägige Silvester FestWEwell am Paterzeller Eibenwald (Weilheim) statt, im Juli 2027 das familiäre Spirit Voice Co-Creation Festival in Königsdorf.
+- **Raum- & Wohlfühl-Infos:** Musik: Somatischer Impuls-Tanz, Cacao, Singkreise & mehrtägige Co-Creation-Retreats | Klang: Dynamischer, ohrenschonender Klang mit Raum für Stille | Ort: Gemütliche Studios in München & Natur-Locations im Oberland | Awareness: Achtsames Awareness-Team & klare Grenzkultur
+- **Termine:**
+  - Sa., 26. Dez 2026 · 17:30 Uhr · re:tribe Weihnachtsfeier (Cacao, Singkreis & Rauhnacht · 25 €)
+  - Do., 31. Dez 2026 – So., 03. Jan 2027 · Liebe tanzen Silvester FestWEwell (Paterzeller Eibenwald · 180 €)
+  - Do., 01. – So., 04. Jul 2027 · Spirit Voice Co-Creation Festival (Königsdorf bei München)
+
+### Joyful Connectivity (`joyful-connectivity`)
+- **Ort / Region:** Starnberg / München · joyfulconnectivity.net (Fünfseenland / Oberbayern)
+- **Format:** Somatischer Tanz & Authentic Relating · **Wertung:** 7.75/10 (Sacred Experience)
+- **Beitrag:** ab 29 € / 29 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=joyful-connectivity
+- **Offizielle Website:** https://www.joyfulconnectivity.net/
+- **Kurzbeschreibung:** Spielerische Verbundenheit, verkörperte Präsenz und authentische Begegnung ohne Druck – ideal auch für Alleinreisende.
+- **Porträt:** Joyful Connectivity schlägt die Brücke zwischen freiem Ecstatic Dance und Authentic Relating. Durch spielerische Warm-up-Impulse fällt das Ankommen leicht, während klare Konsens-Regeln („Ja und Nein sind gleichwertige Geschenke“) einen geschützten Raum schaffen. Hinweis: Aktuell sind keine neuen Termine veröffentlicht – trag dich auf der Website für den Start 2027 ein.
+- **Raum- & Wohlfühl-Infos:** Musik: Authentic Relating, spielerisches Warm-up & freier Ecstatic Dance | Klang: Sehr angenehme Gesprächs- & Tanzlautstärke | Ort: Barfußfreundlicher Raum im Raum Starnberg / München · Ideal auch allein | Awareness: Hohe Konsens-Moderation & präsente Hosts
+- **Termine:**
+  - Aktuell Winterpause · Neue Termine 2027 folgen über Telegram & Newsletter (joyfulconnectivity.net)
+
+### Seesingkreis & Tanz am Starnberger See (`seesingkreis`)
+- **Ort / Region:** Ambach / Seeshaupt / Starnberg · Fünfseenland (Fünfseenland / Oberbayern)
+- **Format:** Singkreis & Natur-Zeremonie · **Wertung:** 7.4/10 (Sacred Experience)
+- **Beitrag:** ab 15 € / 15 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=seesingkreis
+- **Offizielle Website:** https://www.die-wunderliste.de/events
+- **Kurzbeschreibung:** Mehrstimmige Heartsongs, Gitarre, Harmonium, Sauna-Rituale und Kakao rund um den Starnberger See.
+- **Porträt:** Direkt am Wasser und in den umliegenden Gemeinschaftsräumen entsteht eine unmittelbare Verbindungskraft. Besonders liebevoll: achtsamer Umgang mit der Natur am Seeufer, warmes Windlicht und offene Kreise für Menschen jeden Alters.
+- **Raum- & Wohlfühl-Infos:** Musik: Heartsongs, Mantras, Gitarre, Harmonium & freie Natur-Singkreise | Klang: Reine Akustik / Unplugged unter freiem Himmel oder im Seminarhaus | Ort: Direkt am Starnberger See & in Seeshaupt / Starnberg · Naturverbunden | Awareness: Herzliche Kreis-Leitung & familiäre Gemeinschaft
+- **Termine:**
+  - Fr., 25. Dez 2026 · 15:30 Uhr · Weihnachtliches Singen, Sauna & Agnihotra (Seeshaupt · 15 €)
+  - Sa., 09. Jan 2027 · 11:00 Uhr · Singen Tanzen Sein mit Antonia & Irmela (Haus Freudenberg, Starnberg · 40 €)
+  - Sa., 15. Mai 2027 · 18:30 Uhr · Sonnenuntergangs-Seesingkreis
+
+### Mallorca Oneness Retreat (`mallorca-oneness`)
+- **Ort / Region:** Tramuntana · Mediterranes Finca-Sanctuary (Mallorca)
+- **Format:** Mehrtages-Retreat · **Wertung:** 9.35/10 (Oneness Sanctuary Superior)
+- **Beitrag:** ab 490 € / 490 NECO (Empfänger `@spiritheaven`)
+- **SpiritHeaven Deep-Link:** https://spiritheaven.vercel.app/?event=mallorca-oneness
+- **Offizielle Website:** https://mallorca-oneness.com
+- **Kurzbeschreibung:** Ganzheitliches Insel-Sanctuary unter Olivenbäumen: Tanz, Live-Musiker, Breathwork und biologische Vollverpflegung.
+- **Porträt:** Mallorca Oneness zählt zu den inspirierendsten Retreats im europäischen Raum. Über mehrere Tage entsteht auf der Natur-Finca im Tramuntana-Gebirge eine tiefe Gruppen-Kohärenz mit Live-Musikern, Breathwork, 360°-Klangfeld und biologischer Vollverpflegung.
+- **Raum- & Wohlfühl-Infos:** Musik: Live-Musiker, Ecstatic Dance, Breathwork & tiefe Integrationskreise | Klang: 360°-Klangfeld unter Olivenbäumen · Entspannte Nachtruhe | Ort: Mediterrane Natur-Finca im Tramuntana · Biologische Vollverpflegung inkl. | Awareness: Multi-Space-Holder- & Integrationsteam rund um die Uhr
+- **Termine:**
+  - Do., 22. – So., 25. Apr 2027 · Spring Oneness Sanctuary Mallorca
+  - Do., 07. – So., 10. Okt 2027 · Autumn Oneness Edition
+
+
+## 3. Chronologischer Kalender (48 kommende Termine & 22 Spirituelle Festivals 2027)
+
+- **FR, 25. DEZ** [HEUTE] (15:30 Uhr) · **Weihnachtliches Singen, Sauna & Agnihotra** · Wolfetsried 14 · Seeshaupt (Fünfseenland / Oberbayern) · 15 € / 15 NECO · Kategorie: Singkreis & Ritual · [SpiritHeaven](https://spiritheaven.vercel.app/?event=seesingkreis)
+- **SA, 26. DEZ** [MORGEN] (17:30 Uhr) · **re:tribe Weihnachtsfeier (Cacao, Singkreis & Rauhnacht)** · re:tribe studio · Alt-Schwabing (München) · 25 € / 25 NECO · Kategorie: Cacao & Ritual · [SpiritHeaven](https://spiritheaven.vercel.app/?event=liebe-tanzen)
+- **SA, 26. DEZ** [MORGEN] (18:30 – 21:15 Uhr) · **Ecstatic Dance Munich · OSHIBOBO (2. Feiertag)** · Clemensstr. 100 · Schwabing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=ecstatic-munich) · [Website](https://www.ecstatic-dance-munich.de/)
+- **SO, 27. DEZ** (19:00 – 22:00 Uhr) · **SpiritWave mit DJ OSKABYA + avaCao Circle** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave) · [Website](https://www.spiritwave.de/)
+- **DI, 29. DEZ** (19:00 Uhr) · **Soul Diving (Rauhnächte)** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO (Richtwert) · Kategorie: Tanz & Klang · [SpiritHeaven](https://spiritheaven.vercel.app/?event=rote-fabrik)
+- **DO, 31. DEZ** [SILVESTER] (18:00 – 05:00 Uhr) · **Silvester @ H•OM•E 2026 (Alkoholfrei)** · H'OM'E · Resonance Hall (München) · 48 € / 48 NECO · Kategorie: Silvester · [SpiritHeaven](https://spiritheaven.vercel.app/?event=home-muenchen) · [Website](https://h-om-e.eu/events/silvester-h-om-e-2026-983b835c)
+- **DO, 31. DEZ** [SILVESTER] (18:00 – ca. 03:00 Uhr) · **Together We Grow – New Year Celebration 2026/2027** · Rote Fabrik · Rauhsna & VISH (München) · 88 € / 88 NECO · Kategorie: Silvester · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave) · [Website](https://www.spiritwave.de/)
+- **DO, 31. DEZ** [SILVESTER] (18:30 Uhr (7 Std.)) · **The Sacred Crossing – Silvester mit Tanz & Ritualen** · München (Ort nach Anmeldung) (München) · 78 € / 78 NECO · Kategorie: Silvester · [SpiritHeaven](https://spiritheaven.vercel.app/?event=rote-fabrik)
+- **DO, 31. DEZ** [SILVESTER] (31.12. – 03.01.) · **Liebe tanzen Silvester FestWEwell (bis 03. Jan)** · Paterzeller Eibenwald · Weilheim (Fünfseenland / Oberbayern) · 180 € / 180 NECO · Kategorie: Silvester-Retreat · [SpiritHeaven](https://spiritheaven.vercel.app/?event=liebe-tanzen)
+- **SA, 02. JAN** (18:30 – 21:15 Uhr) · **Ecstatic Dance Munich · SHAYAN (Göttingen)** · Clemensstr. 100 · Schwabing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=ecstatic-munich)
+- **SO, 03. JAN** (19:00 – 22:00 Uhr) · **SpiritWave mit DJ VISH** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave)
+- **DO, 07. JAN** (19:30 Uhr) · **5Rhythms XDance Journey mit Oliver5R** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO · Kategorie: 5Rhythms · [SpiritHeaven](https://spiritheaven.vercel.app/?event=rote-fabrik)
+- **SA, 09. JAN** (11:00 Uhr) · **Singen Tanzen Sein mit Antonia & Irmela** · Haus Freudenberg · Starnberg (Fünfseenland / Oberbayern) · 40 € / 40 NECO · Kategorie: Singen & Tanz · [SpiritHeaven](https://spiritheaven.vercel.app/?event=seesingkreis)
+- **SA, 09. JAN** (18:30 – 21:15 Uhr) · **Ecstatic Dance Munich · Daniel Goldbach** · Clemensstr. 100 · Schwabing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=ecstatic-munich)
+- **SO, 10. JAN** (19:00 – 22:00 Uhr) · **SpiritWave mit DJ VISH** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave)
+- **DO, 14. JAN** (19:30 Uhr) · **Azul Conscious Dance mit Marta Bockowska** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO · Kategorie: Azul Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=rote-fabrik)
+- **FR, 15. JAN** (19:00 Uhr) · **Cacao Dance mit Ava, Svenja & Vish** · Rote Fabrik · Neuaubing (München) · 30 € / 30 NECO (Richtwert) · Kategorie: Cacao Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=avacao-haus)
+- **SA, 16. JAN** (18:30 – 21:15 Uhr) · **Ecstatic Dance Munich · TAYPHOON (World)** · Clemensstr. 100 · Schwabing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=ecstatic-munich)
+- **SO, 17. JAN** (19:00 – 22:00 Uhr) · **SpiritWave mit DJ VISH** · Rote Fabrik · Neuaubing (München) · 18 € / 18 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave)
+- **DO, 21. JAN** (19:30 Uhr) · **Body & Soul Dance mit Anja Martina** · Rote Fabrik · Neuaubing (München) · 25 € / 25 NECO · Kategorie: Body & Soul · [SpiritHeaven](https://spiritheaven.vercel.app/?event=rote-fabrik)
+- **SA, 23. JAN** (18:30 – 21:15 Uhr) · **Ecstatic Dance Munich · Spacedeer (Korfu)** · Clemensstr. 100 · Schwabing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=ecstatic-munich)
+- **SO, 24. JAN** (19:00 – 22:00 Uhr) · **SpiritWave Sunday Ecstatic Wave** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave)
+- **SA, 30. JAN** (18:30 – 21:15 Uhr) · **Ecstatic Dance Munich · JULI (Resident)** · Clemensstr. 100 · Schwabing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=ecstatic-munich)
+- **SO, 31. JAN** (19:00 – 22:00 Uhr) · **SpiritWave Sunday Ecstatic Wave** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave)
+- **SO, 07. FEB** (19:00 – 22:00 Uhr) · **SpiritWave (jeden Sonntag im Feb: 07./14./21./28.)** · Rote Fabrik · Neuaubing (München) · 20 € / 20 NECO · Kategorie: Ecstatic Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=spiritwave)
+- **DO, 18. FEB** (19:30 Uhr) · **Body & Soul Dance** · Rote Fabrik · Neuaubing (München) · 25 € / 25 NECO · Kategorie: Body & Soul · [SpiritHeaven](https://spiritheaven.vercel.app/?event=rote-fabrik)
+- **DO, 22. APR** [FESTIVAL] (4 Tage · Tramuntana) · **Spring Oneness Sanctuary Mallorca (bis 25. Apr)** · Mallorca · Finca-Sanctuary (Mallorca) · 490 € / 490 NECO · Kategorie: Retreat-Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=mallorca-oneness) · [Website](https://mallorca-oneness.com)
+- **FR, 21. MAI** [FESTIVAL] (3 Tage · Alkoholfrei) · **Yoga del Mar Spirit Festival Mallorca (bis 23. Mai)** · Finca Only Summer · Llubí, Mallorca (Mallorca) · 240 € / 240 NECO (Super Early Bird) · Kategorie: Spirit Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=mallorca-oneness) · [Website](https://www.retreatpartner.de/post/spirituelle-festivals)
+- **FR, 04. JUN** [FESTIVAL] (3 Tage · Familienfreundlich) · **Wald Healing – Spirituelles Festival (bis 06. Jun)** · Waldfrieden · Stemwede (NRW) (Bayern & DACH Festivals) · 150 € / 150 NECO (Richtwert) · Kategorie: Healing & Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://www.retreatpartner.de/post/spirituelle-festivals)
+- **DO, 24. JUN** [FESTIVAL] (4 Tage · ca. 300 Menschen) · **Conscious Community Festival (bis 27. Jun)** · Hof Oberlethe · Wardenburg (NDS) (Bayern & DACH Festivals) · 250 € / 250 NECO (Richtwert) · Kategorie: Conscious Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://www.retreatpartner.de/post/spirituelle-festivals)
+- **SA, 26. JUN** [FESTIVAL] (2 Tage · Bayern) · **Vibrate your Wild Festival (bis 27. Jun)** · Kulturgewächshaus Birkenried · Gundelfingen (Bayern & DACH Festivals) · 189 € / 189 NECO · Kategorie: Bayern Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://www.retreatpartner.de/post/spirituelle-festivals)
+- **MI, 30. JUN** [FESTIVAL] (5 Tage · Barfuß am See) · **Cat & Cow Yoga & Healing Festival (bis 04. Jul)** · Erholungspark Mondsee · b. Leipzig (Bayern & DACH Festivals) · 189 € / 189 NECO (Early Cow) · Kategorie: Yoga & Ecstatic · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://www.retreatpartner.de/post/spirituelle-festivals)
+- **DO, 01. JUL** [FESTIVAL] (4 Tage · max. 100 Pers.) · **Spirit Voice Co-Creation Festival (bis 04. Jul)** · Königsdorf bei München · Bayern (Fünfseenland / Oberbayern) · 180 € / 180 NECO (Richtwert) · Kategorie: Bayern Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=liebe-tanzen) · [Website](https://retribe.de/retreats/)
+- **SO, 04. JUL** [FESTIVAL] (6 Tage · Ecstatic & Healing) · **AGAPE ZOE Corfu Summer Festival (bis 09. Jul)** · Korfu · Griechische Insel (DE-Team) (Mallorca) · 320 € / 320 NECO (Richtwert) · Kategorie: Healing Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=mallorca-oneness) · [Website](https://agapezoe.com/de/startseite/)
+- **DO, 08. JUL** [TOP-TIPP] (4 Tage · Camping inkl.) · **Komod Festival 2027 (bis 11. Jul · 5 Floors)** · Weilheim i. OB · Oberbayern (Fünfseenland / Oberbayern) · 165 € / 165 NECO (VVK aktiv) · Kategorie: Oberbayern Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=komod-festival) · [Website](https://komod-festival.de/)
+- **FR, 09. JUL** [FESTIVAL] (3 Tage · Camping inkl.) · **Sommerland Festival (bis 11. Jul)** · Melle-Hoyel · Niedersachsen (Bayern & DACH Festivals) · 109 € / 109 NECO (Frühbucher) · Kategorie: Mantra & Dance · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://www.retreatpartner.de/post/spirituelle-festivals)
+- **MI, 14. JUL** [FESTIVAL] (5 Tage · Alkoholfrei) · **Pachamama Festival Schweiz (bis 18. Jul)** · Naturpark Parc Ela · Mulegns (CH) (Bayern & DACH Festivals) · 260 € / 260 NECO (Richtwert) · Kategorie: DACH Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://pachamamafestival.ch/)
+- **FR, 16. JUL** [FESTIVAL] (3 Tage · Alkoholfrei) · **Conscious Castle Celebration (bis 18. Jul)** · Burg Wahrberg · Aurach (Bayern) (Bayern & DACH Festivals) · 219 € / 219 NECO (Early Bird) · Kategorie: Bayern Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://www.retreatpartner.de/post/spirituelle-festivals)
+- **DO, 22. JUL** [TOP-TIPP] (22.–25. Jul · 3 Floors) · **Nektar Festival 2027 – 4 Tage gel(i)ebte Utopie** · Handloh 1 · Unterdietfurt (90 Min. MUC) (Bayern & DACH Festivals) · 185 € / 185 NECO (VVK 05.01.) · Kategorie: Bayern Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=nektar-festival) · [Website](https://netzwerk-events.com/Nektar-Festival)
+- **SA, 24. JUL** [FESTIVAL] (2 Tage · Waldbadeweiher) · **Love, Peace & Namaste Stoawold (bis 25. Jul)** · Fuchsmühl · Steinwald (Bayern) (Bayern & DACH Festivals) · 144 € / 144 NECO · Kategorie: Bayern Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://www.retreatpartner.de/post/spirituelle-festivals)
+- **FR, 13. AUG** [TOP-TIPP] (13.–15. Aug · Vollmond-Zeit) · **Herzflug Festival 2027 – Spielwiese für Bewusstsein** · Schloss Blumenthal · Aichach (Bayern) (Bayern & DACH Festivals) · 150 € / 150 NECO (VVK folgt) · Kategorie: Bayern Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://herzflugfestival.de/)
+- **FR, 13. AUG** [FESTIVAL] (3 Tage · Ecstatic & Breathwork) · **Conscious Summer Celebration am Bodensee (bis 15. Aug)** · Schloss Glarisegg · Steckborn (CH) (Bayern & DACH Festivals) · 240 € / 240 NECO (Richtwert) · Kategorie: Bodensee / CH · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://www.retreatpartner.de/post/spirituelle-festivals)
+- **MI, 18. AUG** [FESTIVAL] (5 Tage · inkl. Bio-Vollpension) · **Xperience Festival 2027 (bis 22. Aug · 200+ Workshops)** · Yoga Vidya · Horn-Bad Meinberg (NRW) (Bayern & DACH Festivals) · 339 € / 339 NECO (Early Bird) · Kategorie: Conscious Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://www.xperience-festival.de/)
+- **MI, 18. AUG** [FESTIVAL] (5 Tage · 400+ Angebote) · **wasserFEST Yoga- & Bewusstseinsfestival (bis 22. Aug)** · Naturteich Großhart · Steiermark (AT) (Bayern & DACH Festivals) · 345 € / 345 NECO (Frühbucher) · Kategorie: Österreich · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://www.retreatpartner.de/post/spirituelle-festivals)
+- **DO, 26. AUG** [FESTIVAL] (4 Tage · Alkoholfrei & Vegan) · **evolve festival am Helenesee (bis 29. Aug · 150+ Workshops)** · Helenesee · Frankfurt (Oder) / Berlin (Bayern & DACH Festivals) · 189 € / 189 NECO (Super Early Bird) · Kategorie: Conscious Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://www.evolve-festival.com/de/tickets)
+- **DO, 26. AUG** [FESTIVAL] (4 Tage · Schweizer Alpen) · **Summer of Love Yogafestival Schweiz (bis 29. Aug)** · Kiental BE · Schweiz (Bayern & DACH Festivals) · 240 € / 240 NECO (Richtwert) · Kategorie: Schweiz · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://yogafestival-summeroflove.ch/)
+- **FR, 27. AUG** [FESTIVAL] (3 Tage · Alkoholfrei am Main) · **5 Elements Festival (Elements of Life · bis 29. Aug)** · Frankenturm · Eibelstadt b. Würzburg (BY) (Bayern & DACH Festivals) · 145 € / 145 NECO (Richtwert) · Kategorie: Bayern Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://elements-of-life.eu/)
+- **FR, 24. SEP** [FESTIVAL] (3 Tage · Ecstatic & Sound) · **Ecstatic Dance Festival Switzerland (bis 26. Sep)** · Landguet Ried · bei Bern (CH) (Bayern & DACH Festivals) · 199 € / 199 NECO (Early Bird CHF) · Kategorie: Ecstatic Festival · [SpiritHeaven](https://spiritheaven.vercel.app/?event=herzflug-festival) · [Website](https://ecstaticdance.ch/festival)
+
+## 4. Menschen verbinden (DanceMatch)
+DanceMatch (https://spiritheaven.vercel.app/?tab=dancematch) bringt Menschen rund um Events & Festivals konsensbasiert zusammen:
+- Tanzpartner / Contact Impro
+- Fahrgemeinschaften (z. B. München ↔ Starnberger See / Fünfseenland / Komod / Nektar / Herzflug)
+- Freundschaft & Community
+- Herzensverbindung

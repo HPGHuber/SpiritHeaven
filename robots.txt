@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# SpiritHeaven – Teil des offenen HEAVEN Organismus
+# KI-lesbare Schnittstellen & Offene Daten (CORS aktiv):
+# https://spiritheaven.vercel.app/llms.txt
+# https://spiritheaven.vercel.app/llms-full.txt
+# https://spiritheaven.vercel.app/organism.json
+# https://spiritheaven.vercel.app/.well-known/heaven-organism.json
+# https://spiritheaven.vercel.app/events.json

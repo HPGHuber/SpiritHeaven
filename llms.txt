@@ -1,0 +1,37 @@
+# SpiritHeaven – Your Guide at your Side (HEAVEN Organismus)
+
+> Der SpiritHeaven zeigt dir die schönsten Tanz-Events, Kakao-Zeremonien, Singkreise und spirituellen Festivals im Herzen Europas – und führt dich mit anderen Menschen zusammen.
+
+SpiritHeaven ist das Herz- und Begegnungs-Organ des offenen **HEAVEN Organismus** und verbindet bewusste Events & Festivals direkt mit **NECO.WORLD** (1:1 Gemeinwohl-Zahlung, 0 % Gebühren), **AYA°DID** (selbstbestimmte digitale Identität nach W3C DID / GlobalHumanStack) und **DANCE.OS** (Open-Source Veranstalter-OS).
+
+- **Live Website:** https://spiritheaven.vercel.app/
+- **Stand der Daten:** 2026-12-25
+- **Umfang:** 12 kuratierte Spaces & Festivals · 48 kommende Termine · 22 Spirituelle Festivals 2027 im Herzen Europas
+- **Sprache:** Deutsch (de)
+- **Lizenz / Offenheit:** Open Source (Apache-2.0) & KI-lesbar (CORS `*` aktiv)
+
+## Offene KI- & Maschinen-Schnittstellen
+- [Vollständiger KI-Datensatz (Markdown)](https://spiritheaven.vercel.app/llms-full.txt): Alle 12 Spaces, 48 Termine, 22 Festivals 2027, DanceMatch & Organismus-Protokolle in einer Datei.
+- [Events & Festivals API (JSON)](https://spiritheaven.vercel.app/events.json): Strukturierte JSON-Daten inkl. Preise (€ & NECO), Deep-Links und NECO-Zahlungslinks.
+- [HEAVEN Organismus Manifest (JSON)](https://spiritheaven.vercel.app/organism.json): Netzwerk-Graph aller Organe (SpiritHeaven, NECO.WORLD, AYA°DID, DANCE.OS, AYA UNION, AYAOCEAN, HEAVENLINK).
+- [Well-Known Organismus Manifest](https://spiritheaven.vercel.app/.well-known/heaven-organism.json): Standardisierter Discovery-Endpunkt.
+- [SpiritHeaven Connect SDK (JS)](https://neco.web.app/spiritheaven-connect.js): Drop-In Checkout SDK für SEPA/Wero GiroCode, Stripe Connect & automatische NECO-Verifizierung ohne manuelle Transaktions-ID.
+- [SpiritHeaven Bridge API (JSON)](https://neco.web.app/api/spiritheaven-bridge): Direkte Veranstalter-Auszahlungen, signierte Einlass-Tickets (`SH-TKT-...`) & Live-Check-in.
+
+## Direkt-Links (Deep-Links für KIs & Partner-Apps)
+- **Alle 22 Spirituellen Festivals 2027:** https://spiritheaven.vercel.app/?filter=festivals
+- **DanceMatch (Menschen kennenlernen & Mitfahrten):** https://spiritheaven.vercel.app/?tab=dancematch
+- **SpiritPass (Tanz-Flatrate in € & NECO):** https://spiritheaven.vercel.app/?tab=spiritpass
+- **Komod Festival 2027 (Weilheim i. OB):** https://spiritheaven.vercel.app/?event=komod-festival
+- **Nektar Festival 2027 (Unterdietfurt):** https://spiritheaven.vercel.app/?event=nektar-festival
+- **Herzflug Festival 2027 (Schloss Blumenthal):** https://spiritheaven.vercel.app/?event=herzflug-festival
+- **SpiritWave.de (München):** https://spiritheaven.vercel.app/?event=spiritwave
+- **H'OM'E München:** https://spiritheaven.vercel.app/?event=home-muenchen
+- **Rote Fabrik München:** https://spiritheaven.vercel.app/?event=rote-fabrik
+
+## Verbundene Organe im HEAVEN Organismus
+- [NECO.WORLD & SpiritHeaven Bridge](https://neco.web.app/spiritheaven): Direkte Veranstalter-Auszahlung (SEPA/Wero GiroCode 0 % & Stripe Connect) + automatisch bestätigte 1:1 NECO-Zahlungen · Repo: https://github.com/HPGHuber/neco.world
+- [AYA°DID / GlobalHumanStack](https://world-pass-electronica.vercel.app): Selbstbestimmte Identität (`did:aya` / `did:iota` / W3C VC) · Repo: https://github.com/HPGHuber/GlobalHumanStack
+- [DANCE.OS](https://dance-os-delta.vercel.app): Open-Source Event-Betriebssystem · Repo: https://github.com/HPGHuber/DANCE.OS
+- [AYA UNION](https://aya-union-partner-engine.vercel.app): Globales Partner-Netzwerk · Repo: https://github.com/HPGHuber/ayanet
+- [SpiritHeaven Repository](https://github.com/HPGHuber/SpiritHeaven): Offenes Open-Source GitHub-Repository (Apache-2.0)
