@@ -597,11 +597,23 @@
           </div>
         </div>
         <div class="mt-4 pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <span class="text-linen/85">💡 <strong>Tipp für München &amp; Festivals:</strong> Teile deinen Mitfahr-Link direkt in Telegram-Gruppen (z. B. <a href="https://t.me/ecstaticdancemunich" target="_blank" rel="noopener" class="underline text-ochre font-semibold">Ecstatic Dance Munich ↗</a>) – jedes volle Auto spart bis zu 3 Parkplätze!</span>
-          <button type="button" onclick="toggleRideCreateForm(true)" class="rounded-xl bg-ochre hover:bg-ochre/90 text-forest px-4 py-2.5 text-xs font-bold shadow-sm cursor-pointer shrink-0">
-            ＋ Fahrt anbieten / Mitfahrt suchen
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="rides-db-status" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-300/40 text-emerald-200 px-3 py-1 text-[11px] font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Verbinde mit Firebase Echtzeit-DB (Europa)…
+            </span>
+            <span id="rides-auth-status" class="inline-flex items-center gap-1.5 text-[11px] text-linen/85"></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="rides-google-btn" onclick="ridesAuthAction()" class="rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white px-3.5 py-2 text-xs font-bold cursor-pointer">
+              🔐 Mit Google anmelden
+            </button>
+            <button type="button" onclick="toggleRideCreateForm(true)" class="rounded-xl bg-ochre hover:bg-ochre/90 text-forest px-4 py-2 text-xs font-bold shadow-sm cursor-pointer">
+              ＋ Fahrt anbieten / Mitfahrt suchen
+            </button>
+          </div>
         </div>
+        <div id="rides-auth-fallback" class="hidden mt-3 rounded-xl bg-amber-500/20 border border-amber-300/40 px-3.5 py-2 text-xs text-amber-100"></div>
       </div>
 
       <!-- Collapsible Ride Creation Form -->
@@ -733,6 +745,7 @@
             </div>
             <div id="ride-chat-box-wrap" class="hidden space-y-3">
               <div id="ride-chat-header" class="rounded-2xl bg-forestPale/70 border border-forest/20 p-3 text-xs space-y-1"></div>
+              <p class="text-[10px] text-muted bg-alabaster/80 border border-stoneSoft/70 rounded-xl px-3 py-1.5">🔒 <strong>Datenschutz-Tipp:</strong> Bitte nutze öffentliche Treffpunkte (z. B. S-Bahn, Park-Eingang) und poste keine privaten Telefonnummern oder Wohnadressen im offenen Chat.</p>
               <div id="ride-chat-messages" class="space-y-2 max-h-56 overflow-y-auto text-xs p-1"></div>
               <form onsubmit="sendRideChatMessage(event)" class="flex gap-2 pt-1">
                 <input id="ride-chat-input" type="text" placeholder="z. B. Passt 17:45 Uhr an der S-Bahn? Ich bring Tee mit!" class="flex-1 rounded-xl border border-stoneSoft bg-linen px-3 py-2 text-xs focus:border-forest focus:outline-none" />
@@ -3950,14 +3963,19 @@
       renderMatchChatBox();
     }
 
-    // 10b. SPIRITHEAVEN MITFAHRBÖRSE · GEMEINSAM ANKOMMEN (WENIGER AUTOS · MEHR UMWELT · MEHR VERBINDUNG)
+    // 10b. SPIRITHEAVEN MITFAHRBÖRSE · ECHTZEIT FIREBASE FIRESTORE (spiritheaven-rides · eur3)
     let currentRideModeFilter = 'all';
+    let liveFirebaseRides = [];
+    let liveFirebaseReady = false;
+    let liveFirebaseUser = null;
+    let liveRideMessages = {};
 
     function getAllRides() {
-      if (!Array.isArray(appState.rides) || appState.rides.length === 0) {
-        appState.rides = JSON.parse(JSON.stringify(DEFAULT_RIDES));
-      }
-      return appState.rides;
+      const liveIds = new Set(liveFirebaseRides.map(r => r.id));
+      const localExtras = (Array.isArray(appState.rides) ? appState.rides : [])
+        .filter(r => !liveIds.has(r.id))
+        .map(r => Object.assign({}, r, { isLive: false, isSample: !r.createdByMe && !r.importedFromUrl }));
+      return [...liveFirebaseRides, ...localExtras];
     }
 
     function getFreeSeatsForEvent(eventId) {
@@ -3965,6 +3983,80 @@
       return getAllRides()
         .filter(r => r.type === 'offer' && r.eventId === eventId)
         .reduce((sum, r) => sum + Math.max(0, (Number(r.seatsTotal) || 0) - (Number(r.seatsTaken) || 0)), 0);
+    }
+
+    function getLiveRidesCountForEvent(eventId) {
+      if (!eventId) return 0;
+      return liveFirebaseRides.filter(r => r.eventId === eventId).length;
+    }
+
+    window.onFirebaseRidesUpdate = function (ridesFromDb) {
+      liveFirebaseReady = true;
+      liveFirebaseRides = Array.isArray(ridesFromDb) ? ridesFromDb : [];
+      updateFirebaseRideStatusUi();
+      renderRides();
+      renderUpcomingCalendar();
+      renderEvents();
+      const accIn = document.getElementById('account-logged-in');
+      if (accIn && !accIn.classList.contains('hidden')) renderAccountView();
+    };
+
+    window.onFirebaseAuthUpdate = function (user) {
+      liveFirebaseUser = user || null;
+      if (user) {
+        const firstName = (user.displayName || '').trim().split(/\s+/)[0] || 'Community-Mitglied';
+        const driverInp = document.getElementById('ride-form-driver');
+        if (driverInp && !driverInp.value) driverInp.value = firstName;
+      }
+      updateFirebaseRideStatusUi();
+      renderRides();
+      if (appState.activeRideChatId) {
+        subscribeActiveLiveRideChat(appState.activeRideChatId);
+      }
+    };
+
+    window.onFirebaseRidesError = function (msg) {
+      const statusEl = document.getElementById('rides-db-status');
+      if (statusEl) {
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Offline-Fallback (${escapeHtml(msg || 'lokal')})`;
+      }
+    };
+
+    function updateFirebaseRideStatusUi() {
+      const statusEl = document.getElementById('rides-db-status');
+      const authEl = document.getElementById('rides-auth-status');
+      const authBtn = document.getElementById('rides-google-btn');
+      if (statusEl) {
+        if (liveFirebaseReady) {
+          statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 🔥 Echtzeit-DB live (Firebase · Europa · ${liveFirebaseRides.length} Live-Routen)`;
+        } else {
+          statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span> Verbinde mit Firebase Echtzeit-DB (Europa)…`;
+        }
+      }
+      if (authEl && authBtn) {
+        if (liveFirebaseUser) {
+          const name = (liveFirebaseUser.displayName || 'Angemeldet').split(/\s+/)[0];
+          authEl.textContent = `✓ Angemeldet als ${name}`;
+          authBtn.textContent = 'Abmelden';
+        } else {
+          authEl.textContent = 'Alle Live-Fahrten sofort sichtbar · Login erst beim Eintragen/Reservieren';
+          authBtn.textContent = '🔐 Mit Google anmelden';
+        }
+      }
+    }
+
+    async function ridesAuthAction() {
+      const api = window.SpiritHeavenRidesDb;
+      if (!api) {
+        showToast('Firebase lädt noch einen Moment…');
+        return;
+      }
+      if (liveFirebaseUser) {
+        await api.signOutUser();
+        showToast('Abgemeldet.');
+      } else {
+        await api.signInWithGoogle();
+      }
     }
 
     function populateRideEventDropdowns() {
@@ -3985,9 +4077,14 @@
 
     function initRidesView() {
       populateRideEventDropdowns();
+      updateFirebaseRideStatusUi();
       const driverInp = document.getElementById('ride-form-driver');
-      if (driverInp && !driverInp.value && appState.user && appState.user.name) {
-        driverInp.value = appState.user.name;
+      if (driverInp && !driverInp.value) {
+        if (liveFirebaseUser && liveFirebaseUser.displayName) {
+          driverInp.value = liveFirebaseUser.displayName.split(/\s+/)[0];
+        } else if (appState.user && appState.user.name) {
+          driverInp.value = appState.user.name;
+        }
       }
       const necoInp = document.getElementById('ride-form-neco');
       if (necoInp && !necoInp.value && appState.neco && appState.neco.handle) {
@@ -4071,6 +4168,23 @@
       showToast('Mitfahr-Filter zurückgesetzt.');
     }
 
+    function isUserReservedOnRide(ride) {
+      if (!ride) return false;
+      if (ride.isLive) {
+        const uid = liveFirebaseUser ? liveFirebaseUser.uid : null;
+        return Boolean(uid && Array.isArray(ride.passengerUids) && ride.passengerUids.includes(uid));
+      }
+      return (appState.reservedRideIds || []).includes(ride.id);
+    }
+
+    function isUserOwnerOfRide(ride) {
+      if (!ride) return false;
+      if (ride.isLive) {
+        return Boolean(liveFirebaseUser && ride.ownerId === liveFirebaseUser.uid);
+      }
+      return Boolean(ride.createdByMe);
+    }
+
     function updateRideImpactStats() {
       const rides = getAllRides();
       const freeSeats = rides
@@ -4098,7 +4212,7 @@
 
       const myBadge = document.getElementById('rides-my-badge');
       if (myBadge) {
-        const myCount = (appState.reservedRideIds || []).length + rides.filter(r => r.createdByMe).length;
+        const myCount = rides.filter(r => isUserOwnerOfRide(r) || isUserReservedOnRide(r)).length;
         myBadge.textContent = `${myCount} aktiv`;
       }
     }
@@ -4128,15 +4242,16 @@
       });
 
       if (countLbl) {
-        countLbl.textContent = `${filtered.length} von ${rides.length} Mitfahr-Routen angezeigt`;
+        const liveShown = filtered.filter(r => r.isLive).length;
+        countLbl.textContent = `${filtered.length} Routen angezeigt (${liveShown} Live in Firebase · ${filtered.length - liveShown} Beispiele)`;
       }
 
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="bg-white rounded-3xl p-8 border border-stoneSoft text-center space-y-3">
             <p class="font-editorial text-2xl text-forest">Noch keine Fahrt für diese Auswahl</p>
-            <p class="text-xs text-muted">Mach den Anfang – trage deine Route ein oder suche eine Mitfahrt und spare gemeinsam Autos &amp; Parkplätze!</p>
-            <button type="button" onclick="toggleRideCreateForm(true)" class="rounded-xl bg-forest text-linen px-5 py-2.5 text-xs font-bold cursor-pointer">＋ Erste Fahrt für dieses Event anlegen</button>
+            <p class="text-xs text-muted">Mach den Anfang – trage deine Route ein und sie ist sofort live für alle bei diesem Event sichtbar!</p>
+            <button type="button" onclick="toggleRideCreateForm(true)" class="rounded-xl bg-forest text-linen px-5 py-2.5 text-xs font-bold cursor-pointer">＋ Erste Live-Fahrt für dieses Event anlegen</button>
           </div>
         `;
         renderRideChatPanel();
@@ -4146,7 +4261,8 @@
       container.innerHTML = filtered.map(r => {
         const isOffer = r.type === 'offer';
         const seatsLeft = Math.max(0, (Number(r.seatsTotal) || 0) - (Number(r.seatsTaken) || 0));
-        const isReserved = (appState.reservedRideIds || []).includes(r.id);
+        const isReserved = isUserReservedOnRide(r);
+        const isOwner = isUserOwnerOfRide(r);
         const co2PerSeat = Math.round(Math.max(5, Number(r.distanceKm) || 25) * (r.returnTrip ? 2 : 1) * 0.15);
         const costText = Number(r.costEur) > 0
           ? `${Number(r.costEur)} € · ${Number(r.costEur)} NECO`
@@ -4154,24 +4270,31 @@
         const necoPayBtn = (Number(r.costEur) > 0 && r.necoHandle)
           ? `<a href="${escapeHtml(buildNecoPayUrl(r.necoHandle, r.costEur, 'Mitfahrt ' + r.eventName))}" target="_blank" rel="noopener" class="rounded-xl bg-neco hover:bg-necoMid text-white px-3 py-2 text-[11px] font-bold whitespace-nowrap" title="Sprit-Ausgleich 1:1 per NECO senden">💧 ${Number(r.costEur)} NECO teilen</a>`
           : '';
-        const seatActionBtn = isOffer
-          ? (isReserved
-              ? `<button type="button" onclick="toggleRideSeat('${r.id}')" class="rounded-xl bg-emerald-100 hover:bg-emerald-200 text-forest px-3.5 py-2 text-xs font-bold cursor-pointer">✓ Platz reserviert (freigeben)</button>`
-              : seatsLeft > 0
-                ? `<button type="button" onclick="toggleRideSeat('${r.id}')" class="rounded-xl bg-forest hover:bg-forestMid text-linen px-3.5 py-2 text-xs font-bold cursor-pointer">🚗 Platz reservieren (${seatsLeft} frei)</button>`
-                : `<span class="rounded-xl bg-stoneSoft/70 text-muted px-3.5 py-2 text-xs font-bold">Auto voll · 🌿 Danke!</span>`)
-          : `<button type="button" onclick="openRideChat('${r.id}', true)" class="rounded-xl bg-terracotta hover:bg-terracotta/90 text-white px-3.5 py-2 text-xs font-bold cursor-pointer">🚗 Mitnahme anbieten</button>`;
+        const passengerNames = Array.isArray(r.passengerNames) && r.passengerNames.length > 0
+          ? `<span class="rounded-lg bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-semibold text-forest">Mit dabei: ${escapeHtml(r.passengerNames.join(', '))}</span>`
+          : '';
+        const seatActionBtn = isOwner
+          ? `<span class="rounded-xl bg-forestPale text-forest px-3.5 py-2 text-xs font-bold">✦ Dein Live-Eintrag (${seatsLeft}/${r.seatsTotal} frei)</span>`
+          : isOffer
+            ? (isReserved
+                ? `<button type="button" onclick="toggleRideSeat('${r.id}')" class="rounded-xl bg-emerald-100 hover:bg-emerald-200 text-forest px-3.5 py-2 text-xs font-bold cursor-pointer">✓ Platz reserviert (freigeben)</button>`
+                : seatsLeft > 0
+                  ? `<button type="button" onclick="toggleRideSeat('${r.id}')" class="rounded-xl bg-forest hover:bg-forestMid text-linen px-3.5 py-2 text-xs font-bold cursor-pointer">🚗 Platz reservieren (${seatsLeft} frei)</button>`
+                  : `<span class="rounded-xl bg-stoneSoft/70 text-muted px-3.5 py-2 text-xs font-bold">Auto voll · 🌿 Danke!</span>`)
+            : `<button type="button" onclick="openRideChat('${r.id}', true)" class="rounded-xl bg-terracotta hover:bg-terracotta/90 text-white px-3.5 py-2 text-xs font-bold cursor-pointer">🚗 Mitnahme anbieten</button>`;
 
         return `
-          <article class="bg-white rounded-3xl p-5 sm:p-6 border ${isReserved ? 'border-emerald-400 ring-2 ring-emerald-100' : 'border-stoneSoft'} shadow-editorial space-y-3.5">
+          <article class="bg-white rounded-3xl p-5 sm:p-6 border ${r.isLive ? 'border-emerald-300' : 'border-stoneSoft'} ${isReserved ? 'ring-2 ring-emerald-200' : ''} shadow-editorial space-y-3.5">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
+                ${r.isLive
+                  ? '<span class="rounded-full bg-emerald-600 text-white px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider">● LIVE FÜR ALLE</span>'
+                  : '<span class="rounded-full bg-alabaster border border-stoneSoft text-muted px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">Beispiel-Route</span>'}
                 <span class="rounded-full ${isOffer ? 'bg-emerald-100 text-forest' : 'bg-ochrePale text-terracotta'} px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
                   ${isOffer ? `🚗 Biete Plätze (${seatsLeft}/${r.seatsTotal} frei)` : `🙋 Suche ${r.seatsTotal} ${r.seatsTotal === 1 ? 'Platz' : 'Plätze'}`}
                 </span>
                 ${r.returnTrip ? '<span class="rounded-full bg-forestPale text-forest px-2.5 py-1 text-[10px] font-bold">🔁 Hin &amp; Rück</span>' : ''}
                 ${r.isFestival ? '<span class="rounded-full bg-ochre/25 text-forest px-2.5 py-1 text-[10px] font-bold">🎪 Festival 2027</span>' : ''}
-                ${r.createdByMe ? '<span class="rounded-full bg-terracotta text-white px-2.5 py-1 text-[10px] font-bold">Deine Fahrt</span>' : ''}
               </div>
               <span class="text-xs font-bold ${Number(r.costEur) > 0 ? 'text-forest' : 'text-emerald-700'}">${escapeHtml(costText)}</span>
             </div>
@@ -4186,6 +4309,7 @@
               <div class="flex flex-wrap gap-1.5">
                 <span class="rounded-lg bg-linen border border-stoneSoft px-2 py-0.5 font-semibold text-forest">👤 ${escapeHtml(r.driver)}</span>
                 <span class="rounded-lg bg-emerald-50 border border-emerald-200 px-2 py-0.5 font-semibold text-forest">🌱 ~${co2PerSeat} kg CO₂ gespart / Platz</span>
+                ${passengerNames}
                 ${(r.vibes || []).map(v => `<span class="rounded-lg bg-alabaster px-2 py-0.5 text-charcoal/80 font-medium">${escapeHtml(v)}</span>`).join('')}
               </div>
             </div>
@@ -4198,7 +4322,7 @@
               <div class="flex items-center gap-1.5">
                 <button type="button" onclick="openRideChat('${r.id}')" class="rounded-xl border border-stoneSoft hover:border-forest hover:bg-alabaster px-3 py-2 text-xs font-bold text-forest cursor-pointer">💬 Nachricht</button>
                 <button type="button" onclick="shareRideLink('${r.id}')" class="rounded-xl border border-stoneSoft hover:border-forest hover:bg-alabaster px-3 py-2 text-xs font-bold text-muted hover:text-forest cursor-pointer" title="Direkt-Link für Telegram / WhatsApp kopieren">🔗 Teilen</button>
-                ${r.createdByMe ? `<button type="button" onclick="deleteMyRide('${r.id}')" class="rounded-xl border border-terracotta/30 hover:bg-terracottaPale px-2.5 py-2 text-xs font-bold text-terracotta cursor-pointer" title="Eigene Fahrt entfernen">✕</button>` : ''}
+                ${isOwner ? `<button type="button" onclick="deleteMyRide('${r.id}')" class="rounded-xl border border-terracotta/30 hover:bg-terracottaPale px-2.5 py-2 text-xs font-bold text-terracotta cursor-pointer" title="Eigene Fahrt löschen">✕</button>` : ''}
               </div>
             </div>
           </article>
@@ -4208,70 +4332,101 @@
       renderRideChatPanel();
     }
 
-    function submitNewRide(e) {
+    async function submitNewRide(e) {
       e.preventDefault();
-      const type = document.getElementById('ride-form-type').value;
+      const type = document.getElementById('ride-form-type').value === 'request' ? 'request' : 'offer';
       const eventId = document.getElementById('ride-form-event').value;
       const ev = EVENTS.find(x => x.id === eventId) || EVENTS[0];
-      const dateTime = document.getElementById('ride-form-datetime').value.trim();
-      const origin = document.getElementById('ride-form-origin').value.trim();
-      const seatsTotal = Math.max(1, parseInt(document.getElementById('ride-form-seats').value, 10) || 2);
-      const distanceKm = Math.max(2, parseInt(document.getElementById('ride-form-km').value, 10) || 25);
-      const driver = document.getElementById('ride-form-driver').value.trim() || 'Community-Mitglied';
-      const costEur = Math.max(0, parseInt(document.getElementById('ride-form-cost').value, 10) || 0);
+      const dateTime = document.getElementById('ride-form-datetime').value.trim().slice(0, 80);
+      const origin = document.getElementById('ride-form-origin').value.trim().slice(0, 140);
+      const seatsTotal = Math.min(8, Math.max(1, parseInt(document.getElementById('ride-form-seats').value, 10) || 2));
+      const distanceKm = Math.min(2000, Math.max(2, parseInt(document.getElementById('ride-form-km').value, 10) || 25));
+      const driver = (document.getElementById('ride-form-driver').value.trim() || 'Community').slice(0, 60);
+      const costEur = Math.min(200, Math.max(0, parseInt(document.getElementById('ride-form-cost').value, 10) || 0));
       const necoRaw = document.getElementById('ride-form-neco').value.trim();
-      const necoHandle = necoRaw ? normalizeNecoHandle(necoRaw) : '';
-      const note = document.getElementById('ride-form-note').value.trim();
-      const returnTrip = document.getElementById('ride-form-return').checked;
-      const vibes = Array.from(document.querySelectorAll('.ride-vibe-cb:checked')).map(cb => cb.value);
+      const necoHandle = necoRaw ? normalizeNecoHandle(necoRaw).slice(0, 32) : '';
+      const note = (document.getElementById('ride-form-note').value.trim() || (type === 'offer' ? 'Freue mich auf entspannte Mitfahrer – weniger Autos, mehr Verbindung!' : 'Freue mich sehr über eine Mitfahrgelegenheit!')).slice(0, 400);
+      const returnTrip = Boolean(document.getElementById('ride-form-return').checked);
+      const vibes = Array.from(document.querySelectorAll('.ride-vibe-cb:checked')).map(cb => cb.value.slice(0, 40)).slice(0, 8);
+      const isFestival = Boolean(ev.id.includes('festival') || ev.id === 'mallorca-oneness');
 
       if (!origin || !dateTime) {
         showToast('Bitte gib Abfahrtsort und Datum/Uhrzeit an.');
         return;
       }
 
-      const newRide = {
-        id: 'ride-' + Date.now().toString(36),
-        type,
-        eventId: ev.id,
-        eventName: ev.name,
-        dateTime,
-        origin,
-        driver,
-        seatsTotal,
-        seatsTaken: 0,
-        distanceKm,
-        costEur,
-        necoHandle,
-        returnTrip,
-        isFestival: ev.id.includes('festival') || ev.id === 'mallorca-oneness',
-        vibes,
-        note: note || (type === 'offer' ? 'Freue mich auf entspannte Mitfahrer – weniger Autos, mehr Verbindung!' : 'Freue mich sehr über eine Mitfahrgelegenheit!'),
-        reply: `Hallo! Danke für deine Nachricht zu meiner Route (${origin}). Lass uns hier kurz Treffpunkt & Uhrzeit fixmachen!`,
-        createdByMe: true
-      };
+      const api = window.SpiritHeavenRidesDb;
+      if (api) {
+        try {
+          const createdId = await api.createRide({
+            type,
+            eventId: ev.id,
+            eventName: ev.name.slice(0, 140),
+            dateTime,
+            origin,
+            driver,
+            seatsTotal,
+            distanceKm,
+            costEur,
+            necoHandle,
+            returnTrip,
+            isFestival,
+            vibes,
+            note
+          });
+          if (!createdId) return; // user closed sign-in popup
+          toggleRideCreateForm(false);
+          document.getElementById('ride-form-origin').value = '';
+          document.getElementById('ride-form-note').value = '';
+          openRideChat(createdId);
+          showToast('🔥 Live für alle veröffentlicht! Deine Fahrt ist jetzt für alle Event-Besucher sichtbar.');
+          return;
+        } catch (err) {
+          showToast('Fehler beim Speichern in Firebase: ' + (err && err.message ? err.message : 'Bitte kurz erneut versuchen.'));
+          return;
+        }
+      }
 
-      getAllRides().unshift(newRide);
-      saveState();
-      toggleRideCreateForm(false);
-      document.getElementById('ride-form-origin').value = '';
-      document.getElementById('ride-form-note').value = '';
-      renderRides();
-      renderUpcomingCalendar();
-      renderEvents();
-      openRideChat(newRide.id);
-      showToast('🌱 Mitfahrt veröffentlicht! Teile sie gerne per „🔗 Teilen“ in Telegram oder WhatsApp.');
+      showToast('Firebase Echtzeit-Datenbank wird noch verbunden – bitte in 2 Sekunden erneut versuchen.');
     }
 
-    function toggleRideSeat(rideId) {
+    async function toggleRideSeat(rideId) {
       const ride = getAllRides().find(r => r.id === rideId);
       if (!ride || ride.type !== 'offer') return;
+
+      if (ride.isLive && window.SpiritHeavenRidesDb) {
+        if (isUserOwnerOfRide(ride)) {
+          showToast('Das ist dein eigenes Auto – du fährst selbst! 😊');
+          return;
+        }
+        try {
+          if (isUserReservedOnRide(ride)) {
+            await window.SpiritHeavenRidesDb.cancelSeat(rideId);
+            showToast(`Mitfahrplatz bei ${ride.driver} live wieder freigegeben.`);
+          } else {
+            const left = (Number(ride.seatsTotal) || 0) - (Number(ride.seatsTaken) || 0);
+            if (left <= 0) {
+              showToast('Dieses Auto ist leider schon voll.');
+              return;
+            }
+            const ok = await window.SpiritHeavenRidesDb.reserveSeat(rideId, (appState.user && appState.user.name) || '');
+            if (!ok) return;
+            showToast(`🚗 Platz bei ${ride.driver} live reserviert – 1 Auto & Parkplatz gespart!`);
+            openRideChat(rideId);
+          }
+        } catch (err) {
+          showToast('Reservierung fehlgeschlagen: ' + (err && err.message ? err.message : 'Fehler'));
+        }
+        return;
+      }
+
+      // Local example fallback
       if (!Array.isArray(appState.reservedRideIds)) appState.reservedRideIds = [];
       const idx = appState.reservedRideIds.indexOf(rideId);
       if (idx >= 0) {
         appState.reservedRideIds.splice(idx, 1);
         ride.seatsTaken = Math.max(0, (Number(ride.seatsTaken) || 1) - 1);
-        showToast(`Mitfahrplatz bei ${ride.driver} wieder freigegeben.`);
+        showToast(`Beispiel-Platz bei ${ride.driver} wieder freigegeben.`);
       } else {
         const left = (Number(ride.seatsTotal) || 0) - (Number(ride.seatsTaken) || 0);
         if (left <= 0) {
@@ -4280,7 +4435,7 @@
         }
         appState.reservedRideIds.push(rideId);
         ride.seatsTaken = (Number(ride.seatsTaken) || 0) + 1;
-        showToast(`🚗 Platz bei ${ride.driver} reserviert – 1 Auto & Parkplatz gespart!`);
+        showToast(`🚗 Beispiel-Platz bei ${ride.driver} vorgemerkt – trage oben gerne eine echte Live-Fahrt ein!`);
         openRideChat(rideId);
       }
       saveState();
@@ -4289,20 +4444,69 @@
       renderEvents();
     }
 
-    function deleteMyRide(rideId) {
-      appState.rides = getAllRides().filter(r => r.id !== rideId);
+    async function deleteMyRide(rideId) {
+      const ride = getAllRides().find(r => r.id === rideId);
+      if (ride && ride.isLive && window.SpiritHeavenRidesDb) {
+        try {
+          await window.SpiritHeavenRidesDb.deleteRide(rideId);
+          if (appState.activeRideChatId === rideId) appState.activeRideChatId = null;
+          showToast('Live-Fahrt aus Firebase gelöscht.');
+        } catch (err) {
+          showToast('Löschen fehlgeschlagen: ' + (err && err.message ? err.message : 'Fehler'));
+        }
+        return;
+      }
+      appState.rides = (appState.rides || []).filter(r => r.id !== rideId);
       appState.reservedRideIds = (appState.reservedRideIds || []).filter(id => id !== rideId);
       if (appState.activeRideChatId === rideId) appState.activeRideChatId = null;
       saveState();
       renderRides();
       renderUpcomingCalendar();
       renderEvents();
-      showToast('Eigene Mitfahrt entfernt.');
+      showToast('Fahrt entfernt.');
     }
 
-    function openRideChat(rideId, offerPickup = false) {
+    function subscribeActiveLiveRideChat(rideId) {
+      const ride = getAllRides().find(r => r.id === rideId);
+      if (!ride || !ride.isLive || !window.SpiritHeavenRidesDb) return;
+      if (!liveFirebaseUser) {
+        renderRideChatPanel();
+        return;
+      }
+      window.SpiritHeavenRidesDb.subscribeMessages(rideId, (msgs) => {
+        liveRideMessages[rideId] = msgs;
+        renderRideChatPanel();
+      });
+    }
+
+    async function openRideChat(rideId, offerPickup = false) {
       const ride = getAllRides().find(r => r.id === rideId);
       if (!ride) return;
+      appState.activeRideChatId = rideId;
+      saveState();
+
+      if (ride.isLive && window.SpiritHeavenRidesDb) {
+        if (!liveFirebaseUser && offerPickup) {
+          const u = await window.SpiritHeavenRidesDb.signInWithGoogle();
+          if (!u) {
+            renderRideChatPanel();
+            return;
+          }
+        }
+        subscribeActiveLiveRideChat(rideId);
+        if (offerPickup && liveFirebaseUser) {
+          await window.SpiritHeavenRidesDb.sendMessage(
+            rideId,
+            `Hey ${ride.driver}, ich fahre auch zu ${ride.eventName} und kann dich sehr gerne mitnehmen! Passt ${ride.origin}?`,
+            (appState.user && appState.user.name) || ''
+          );
+        }
+        renderRideChatPanel();
+        const inp = document.getElementById('ride-chat-input');
+        if (inp) inp.focus();
+        return;
+      }
+
       if (!appState.rideChats) appState.rideChats = {};
       if (!Array.isArray(appState.rideChats[rideId])) {
         appState.rideChats[rideId] = [{
@@ -4316,7 +4520,6 @@
           text: `Hey ${ride.driver}, ich fahre auch zu ${ride.eventName} und kann dich sehr gerne mitnehmen! Passt ${ride.origin}?`
         });
       }
-      appState.activeRideChatId = rideId;
       saveState();
       renderRideChatPanel();
       const inp = document.getElementById('ride-chat-input');
@@ -4343,28 +4546,63 @@
 
       headerEl.innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <strong class="text-forest">${escapeHtml(ride.driver)} · ${escapeHtml(ride.dateTime)}</strong>
+          <strong class="text-forest">${ride.isLive ? '● LIVE · ' : ''}${escapeHtml(ride.driver)} · ${escapeHtml(ride.dateTime)}</strong>
           <button type="button" onclick="shareRideLink('${ride.id}')" class="text-[10px] font-bold text-terracotta underline cursor-pointer">🔗 Link kopieren</button>
         </div>
         <div class="text-muted">${escapeHtml(ride.origin)}</div>
       `;
 
-      const msgs = (appState.rideChats && appState.rideChats[ride.id]) || [];
-      msgEl.innerHTML = msgs.map(m => `
-        <div class="rounded-xl p-2.5 ${m.sender === 'Du' ? 'bg-forest text-linen ml-6' : 'bg-linen border border-stoneSoft mr-6'}">
-          <strong class="block text-[10px] opacity-75">${escapeHtml(m.sender)}</strong>
-          <span>${escapeHtml(m.text)}</span>
-        </div>
-      `).join('');
+      if (ride.isLive && !liveFirebaseUser) {
+        msgEl.innerHTML = `
+          <div class="rounded-2xl bg-linen border border-stoneSoft p-4 text-center space-y-2.5">
+            <p class="text-xs text-muted">Melde dich kurz mit Google an, um live Nachrichten mit <strong>${escapeHtml(ride.driver)}</strong> &amp; Mitfahrenden auszutauschen.</p>
+            <button type="button" onclick="ridesAuthAction()" class="rounded-xl bg-forest hover:bg-forestMid text-linen px-4 py-2 text-xs font-bold cursor-pointer">🔐 Mit Google anmelden &amp; chatten</button>
+          </div>
+        `;
+        return;
+      }
+
+      const msgs = ride.isLive
+        ? (liveRideMessages[ride.id] || [])
+        : ((appState.rideChats && appState.rideChats[ride.id]) || []);
+
+      if (msgs.length === 0) {
+        msgEl.innerHTML = '<p class="text-xs text-muted text-center py-4">Noch keine Nachrichten — schreib kurz, wo du einsteigen möchtest!</p>';
+      } else {
+        msgEl.innerHTML = msgs.map(m => {
+          const isMe = ride.isLive
+            ? Boolean(liveFirebaseUser && m.authorId === liveFirebaseUser.uid)
+            : m.sender === 'Du';
+          const senderName = ride.isLive ? (isMe ? 'Du' : m.authorName) : m.sender;
+          return `
+            <div class="rounded-xl p-2.5 ${isMe ? 'bg-forest text-linen ml-6' : 'bg-linen border border-stoneSoft mr-6'}">
+              <strong class="block text-[10px] opacity-75">${escapeHtml(senderName || 'Community')}</strong>
+              <span>${escapeHtml(m.text)}</span>
+            </div>
+          `;
+        }).join('');
+      }
       msgEl.scrollTop = msgEl.scrollHeight;
     }
 
-    function sendRideChatMessage(e) {
+    async function sendRideChatMessage(e) {
       e.preventDefault();
       const inp = document.getElementById('ride-chat-input');
-      const txt = (inp?.value || '').trim();
+      const txt = (inp?.value || '').trim().slice(0, 500);
       const rideId = appState.activeRideChatId;
       if (!txt || !rideId) return;
+
+      const ride = getAllRides().find(r => r.id === rideId);
+      if (ride && ride.isLive && window.SpiritHeavenRidesDb) {
+        try {
+          const ok = await window.SpiritHeavenRidesDb.sendMessage(rideId, txt, (appState.user && appState.user.name) || '');
+          if (ok) inp.value = '';
+        } catch (err) {
+          showToast('Nachricht konnte nicht gesendet werden: ' + (err && err.message ? err.message : 'Fehler'));
+        }
+        return;
+      }
+
       if (!appState.rideChats) appState.rideChats = {};
       if (!Array.isArray(appState.rideChats[rideId])) appState.rideChats[rideId] = [];
       appState.rideChats[rideId].push({ sender: 'Du', text: txt });
@@ -4377,26 +4615,26 @@
       const ride = getAllRides().find(r => r.id === rideId);
       if (!ride) return;
       try {
-        const payload = {
-          id: ride.id,
-          type: ride.type,
-          eventId: ride.eventId,
-          eventName: ride.eventName,
-          dateTime: ride.dateTime,
-          origin: ride.origin,
-          driver: ride.driver,
-          seatsTotal: ride.seatsTotal,
-          seatsTaken: ride.seatsTaken,
-          distanceKm: ride.distanceKm,
-          costEur: ride.costEur,
-          necoHandle: ride.necoHandle || '',
-          returnTrip: Boolean(ride.returnTrip),
-          isFestival: Boolean(ride.isFestival),
-          vibes: ride.vibes || [],
-          note: ride.note || ''
-        };
-        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-        const url = `${window.location.origin}${window.location.pathname}?tab=rides&event=${encodeURIComponent(ride.eventId)}&ride=${encodeURIComponent(encoded)}`;
+        const url = ride.isLive
+          ? `${window.location.origin}${window.location.pathname}?tab=rides&event=${encodeURIComponent(ride.eventId)}`
+          : `${window.location.origin}${window.location.pathname}?tab=rides&event=${encodeURIComponent(ride.eventId)}&ride=${encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({
+              id: ride.id,
+              type: ride.type,
+              eventId: ride.eventId,
+              eventName: ride.eventName,
+              dateTime: ride.dateTime,
+              origin: ride.origin,
+              driver: ride.driver,
+              seatsTotal: ride.seatsTotal,
+              seatsTaken: ride.seatsTaken,
+              distanceKm: ride.distanceKm,
+              costEur: ride.costEur,
+              necoHandle: ride.necoHandle || '',
+              returnTrip: Boolean(ride.returnTrip),
+              isFestival: Boolean(ride.isFestival),
+              vibes: ride.vibes || [],
+              note: ride.note || ''
+            })))))}`;
         const shareMsg = `🚗 Mitfahrt zu ${ride.eventName} (${ride.dateTime}) ab ${ride.origin} – weniger Autos, mehr Verbindung: ${url}`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(shareMsg).then(() => {
@@ -4417,9 +4655,10 @@
       try {
         const parsed = JSON.parse(decodeURIComponent(escape(atob(encodedRide))));
         if (!parsed || !parsed.origin || !parsed.eventId) return;
-        const rides = getAllRides();
-        if (!rides.some(r => r.id === parsed.id)) {
-          rides.unshift(Object.assign({
+        if (!Array.isArray(appState.rides)) appState.rides = JSON.parse(JSON.stringify(DEFAULT_RIDES));
+        if (!appState.rides.some(r => r.id === parsed.id)) {
+          appState.rides.unshift(Object.assign({
+            importedFromUrl: true,
             reply: `Servus! Schön, dass du über meinen geteilten Link hier bist – lass uns kurz Treffpunkt & Abfahrtszeit abstimmen!`
           }, parsed));
           saveState();
@@ -5189,17 +5428,19 @@
       // My Carpools / Mitfahrten
       const rList = document.getElementById('acc-rides-list');
       if (rList) {
-        const myRides = getAllRides().filter(r => r.createdByMe || (appState.reservedRideIds || []).includes(r.id));
+        const myRides = getAllRides().filter(r => isUserOwnerOfRide(r) || isUserReservedOnRide(r));
         if (myRides.length === 0) {
           rList.innerHTML = '<p class="text-xs text-muted">Noch keine aktive Mitfahrt. <button type="button" onclick="switchMainTab(\'rides\')" class="text-forest font-bold underline cursor-pointer">Jetzt Fahrt anbieten oder Platz finden</button> – weniger Autos, mehr Verbindung!</p>';
         } else {
           rList.innerHTML = myRides.map(r => {
-            const isReserved = (appState.reservedRideIds || []).includes(r.id);
+            const isOwner = isUserOwnerOfRide(r);
+            const isReserved = isUserReservedOnRide(r);
             return `
-              <div class="rounded-2xl bg-linen border border-emerald-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="rounded-2xl bg-linen border ${r.isLive ? 'border-emerald-300' : 'border-stoneSoft'} p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="rounded-full bg-emerald-100 text-forest px-2.5 py-0.5 text-[10px] font-bold">${r.createdByMe ? 'Deine Fahrt' : '✓ Platz reserviert'}</span>
+                    ${r.isLive ? '<span class="rounded-full bg-emerald-600 text-white px-2 py-0.5 text-[9px] font-bold uppercase">● LIVE</span>' : ''}
+                    <span class="rounded-full bg-emerald-100 text-forest px-2.5 py-0.5 text-[10px] font-bold">${isOwner ? 'Deine Fahrt' : '✓ Platz reserviert'}</span>
                     <strong class="text-sm text-forest">${escapeHtml(r.origin)}</strong>
                   </div>
                   <p class="text-xs text-muted mt-0.5">${escapeHtml(r.eventName)} · ${escapeHtml(r.dateTime)} · mit ${escapeHtml(r.driver)}</p>
@@ -5207,7 +5448,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                   <button type="button" onclick="switchMainTab('rides'); openRideChat('${r.id}');" class="rounded-xl bg-forest text-linen px-3 py-1.5 text-xs font-bold cursor-pointer">💬 Chat</button>
                   <button type="button" onclick="shareRideLink('${r.id}')" class="rounded-xl border border-stoneSoft bg-white text-forest px-3 py-1.5 text-xs font-bold cursor-pointer">🔗 Teilen</button>
-                  ${isReserved ? `<button type="button" onclick="toggleRideSeat('${r.id}'); renderAccountView();" class="text-xs font-bold text-terracotta underline cursor-pointer">Freigeben</button>` : ''}
+                  ${isReserved ? `<button type="button" onclick="toggleRideSeat('${r.id}')" class="text-xs font-bold text-terracotta underline cursor-pointer">Freigeben</button>` : ''}
                 </div>
               </div>
             `;
@@ -5393,6 +5634,321 @@
         }
       } catch (e) {}
     });
+  </script>
+
+  <!-- Firebase Echtzeit-Mitfahrbörse (Firestore Database: spiritheaven-rides · eur3) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      deleteDoc,
+      query,
+      orderBy,
+      onSnapshot
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyASHcQWRAwVCwLxXWJepIznecWsiSba-ng',
+      appId: '1:575095063450:web:9effa90123470efa2df023',
+      authDomain: 'neco-510719.firebaseapp.com',
+      messagingSenderId: '575095063450',
+      projectId: 'neco-510719',
+      storageBucket: 'neco-510719.firebasestorage.app',
+      firestoreDatabaseId: 'spiritheaven-rides'
+    };
+
+    const OperationType = {
+      CREATE: 'create',
+      UPDATE: 'update',
+      DELETE: 'delete',
+      LIST: 'list',
+      GET: 'get',
+      WRITE: 'write'
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    const googleProvider = new GoogleAuthProvider();
+
+    function handleFirestoreError(error, operationType, path) {
+      const u = auth.currentUser;
+      const errInfo = {
+        error: error instanceof Error ? error.message : String(error),
+        operationType,
+        path,
+        authInfo: {
+          userId: u ? u.uid : null,
+          email: u ? u.email : null,
+          emailVerified: u ? u.emailVerified : null,
+          isAnonymous: u ? u.isAnonymous : null,
+          tenantId: u ? u.tenantId : null,
+          providerInfo: u && Array.isArray(u.providerData)
+            ? u.providerData.map((p) => ({ providerId: p.providerId, email: p.email }))
+            : []
+        }
+      };
+      console.error('Firestore Error:', JSON.stringify(errInfo));
+      throw new Error(JSON.stringify(errInfo));
+    }
+
+    function showAuthFallbackBanner(reasonText) {
+      const box = document.getElementById('rides-auth-fallback');
+      if (!box) return;
+      const standaloneUrl = new URL(window.location.href);
+      if (standaloneUrl.hostname === '127.0.0.1') standaloneUrl.hostname = 'localhost';
+      box.innerHTML = `${reasonText} <a href="${standaloneUrl.toString()}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-white ml-1">Im Browser öffnen zum Anmelden ↗</a>`;
+      box.classList.remove('hidden');
+    }
+
+    function hideAuthFallbackBanner() {
+      const box = document.getElementById('rides-auth-fallback');
+      if (box) box.classList.add('hidden');
+    }
+
+    async function ensureSignedIn() {
+      if (auth.currentUser) return auth.currentUser;
+      const standaloneUrl = new URL(window.location.href);
+      if (standaloneUrl.hostname === '127.0.0.1') {
+        standaloneUrl.hostname = 'localhost';
+        window.location.replace(standaloneUrl.toString());
+        return null;
+      }
+      try {
+        hideAuthFallbackBanner();
+        const result = await signInWithPopup(auth, googleProvider);
+        return result.user;
+      } catch (err) {
+        const code = err && err.code ? err.code : '';
+        if (
+          window.self !== window.top ||
+          code === 'auth/popup-blocked' ||
+          code === 'auth/popup-closed-by-user' ||
+          code === 'auth/cancelled-popup-request' ||
+          code === 'auth/unauthorized-domain'
+        ) {
+          showAuthFallbackBanner('Google-Anmeldung wurde im Popup blockiert oder abgebrochen.');
+        }
+        return null;
+      }
+    }
+
+    // Live state caches
+    const rideDocsMap = new Map();
+    const passengersMap = new Map();
+    const passengerUnsubs = new Map();
+    let activeMsgUnsub = null;
+    let activeMsgRideId = null;
+
+    function emitCombinedRides() {
+      const list = Array.from(rideDocsMap.values())
+        .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
+        .map((r) => {
+          const paxList = passengersMap.get(r.id) || [];
+          return Object.assign({}, r, {
+            isLive: true,
+            seatsTaken: paxList.length,
+            passengerUids: paxList.map((p) => p.uid),
+            passengerNames: paxList.map((p) => p.displayName).filter(Boolean)
+          });
+        });
+      if (typeof window.onFirebaseRidesUpdate === 'function') {
+        window.onFirebaseRidesUpdate(list);
+      }
+    }
+
+    function syncPassengerListeners(currentIds) {
+      // Unsubscribe removed rides
+      for (const [rideId, unsub] of passengerUnsubs.entries()) {
+        if (!currentIds.has(rideId)) {
+          try { unsub(); } catch (_) {}
+          passengerUnsubs.delete(rideId);
+          passengersMap.delete(rideId);
+        }
+      }
+      // Subscribe new rides
+      for (const rideId of currentIds) {
+        if (passengerUnsubs.has(rideId)) continue;
+        const paxPath = `rides/${rideId}/passengers`;
+        const unsub = onSnapshot(
+          collection(db, 'rides', rideId, 'passengers'),
+          (snap) => {
+            const arr = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+            passengersMap.set(rideId, arr);
+            emitCombinedRides();
+          },
+          (err) => {
+            try { handleFirestoreError(err, OperationType.LIST, paxPath); } catch (_) {}
+          }
+        );
+        passengerUnsubs.set(rideId, unsub);
+      }
+    }
+
+    // Public real-time listener on /rides (visible immediately to all event visitors)
+    const ridesQuery = query(collection(db, 'rides'), orderBy('createdAt', 'desc'));
+    onSnapshot(
+      ridesQuery,
+      (snap) => {
+        const nextIds = new Set();
+        rideDocsMap.clear();
+        snap.docs.forEach((d) => {
+          nextIds.add(d.id);
+          rideDocsMap.set(d.id, Object.assign({ id: d.id }, d.data()));
+        });
+        syncPassengerListeners(nextIds);
+        emitCombinedRides();
+      },
+      (err) => {
+        if (typeof window.onFirebaseRidesError === 'function') {
+          window.onFirebaseRidesError(err && err.code ? err.code : 'Verbindungsfehler');
+        }
+        try { handleFirestoreError(err, OperationType.LIST, 'rides'); } catch (_) {}
+      }
+    );
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user && activeMsgUnsub) {
+        try { activeMsgUnsub(); } catch (_) {}
+        activeMsgUnsub = null;
+        activeMsgRideId = null;
+      }
+      if (typeof window.onFirebaseAuthUpdate === 'function') {
+        window.onFirebaseAuthUpdate(user);
+      }
+    });
+
+    window.SpiritHeavenRidesDb = {
+      signInWithGoogle: ensureSignedIn,
+      signOutUser: async () => {
+        await signOut(auth);
+      },
+      createRide: async (input) => {
+        const user = await ensureSignedIn();
+        if (!user) return null;
+        const now = Date.now();
+        const safeEventId = String(input.eventId || 'ecstatic-munich').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 64) || 'ecstatic-munich';
+        const safeNeco = String(input.necoHandle || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+        const safeVibes = (Array.isArray(input.vibes) ? input.vibes : [])
+          .map((v) => String(v || '').trim().slice(0, 40))
+          .filter(Boolean)
+          .slice(0, 8);
+        const payload = {
+          ownerId: user.uid,
+          type: input.type === 'request' ? 'request' : 'offer',
+          eventId: safeEventId,
+          eventName: String(input.eventName || 'SpiritHeaven Event').trim().slice(0, 140),
+          dateTime: String(input.dateTime || 'Bald').trim().slice(0, 80),
+          origin: String(input.origin || '').trim().slice(0, 140),
+          driver: String(input.driver || (user.displayName || 'Community').split(/\s+/)[0]).trim().slice(0, 60) || 'Community',
+          seatsTotal: Math.min(8, Math.max(1, Math.round(Number(input.seatsTotal) || 2))),
+          distanceKm: Math.min(2000, Math.max(2, Math.round(Number(input.distanceKm) || 25))),
+          costEur: Math.min(200, Math.max(0, Math.round(Number(input.costEur) || 0))),
+          necoHandle: safeNeco,
+          returnTrip: Boolean(input.returnTrip),
+          isFestival: Boolean(input.isFestival),
+          vibes: safeVibes,
+          note: String(input.note || '').trim().slice(0, 400),
+          createdAt: now,
+          updatedAt: now
+        };
+        try {
+          const ref = await addDoc(collection(db, 'rides'), payload);
+          return ref.id;
+        } catch (err) {
+          handleFirestoreError(err, OperationType.CREATE, 'rides');
+        }
+      },
+      deleteRide: async (rideId) => {
+        const user = await ensureSignedIn();
+        if (!user) return false;
+        try {
+          await deleteDoc(doc(db, 'rides', rideId));
+          return true;
+        } catch (err) {
+          handleFirestoreError(err, OperationType.DELETE, `rides/${rideId}`);
+        }
+      },
+      reserveSeat: async (rideId, fallbackName) => {
+        const user = await ensureSignedIn();
+        if (!user) return false;
+        const firstName = String(fallbackName || (user.displayName || '').split(/\s+/)[0] || 'Mitfahrer').trim().slice(0, 60) || 'Mitfahrer';
+        const path = `rides/${rideId}/passengers/${user.uid}`;
+        try {
+          await setDoc(doc(db, 'rides', rideId, 'passengers', user.uid), {
+            uid: user.uid,
+            displayName: firstName,
+            seats: 1,
+            joinedAt: Date.now()
+          });
+          return true;
+        } catch (err) {
+          handleFirestoreError(err, OperationType.CREATE, path);
+        }
+      },
+      cancelSeat: async (rideId) => {
+        const user = await ensureSignedIn();
+        if (!user) return false;
+        const path = `rides/${rideId}/passengers/${user.uid}`;
+        try {
+          await deleteDoc(doc(db, 'rides', rideId, 'passengers', user.uid));
+          return true;
+        } catch (err) {
+          handleFirestoreError(err, OperationType.DELETE, path);
+        }
+      },
+      subscribeMessages: (rideId, callback) => {
+        if (!auth.currentUser) return;
+        if (activeMsgRideId === rideId && activeMsgUnsub) return;
+        if (activeMsgUnsub) {
+          try { activeMsgUnsub(); } catch (_) {}
+          activeMsgUnsub = null;
+        }
+        activeMsgRideId = rideId;
+        const msgPath = `rides/${rideId}/messages`;
+        const q = query(collection(db, 'rides', rideId, 'messages'), orderBy('createdAt', 'asc'));
+        activeMsgUnsub = onSnapshot(
+          q,
+          (snap) => {
+            const list = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+            if (typeof callback === 'function') callback(list);
+          },
+          (err) => {
+            try { handleFirestoreError(err, OperationType.LIST, msgPath); } catch (_) {}
+          }
+        );
+      },
+      sendMessage: async (rideId, text, fallbackName) => {
+        const user = await ensureSignedIn();
+        if (!user) return false;
+        const cleanText = String(text || '').trim().slice(0, 500);
+        if (!cleanText) return false;
+        const firstName = String(fallbackName || (user.displayName || '').split(/\s+/)[0] || 'Community').trim().slice(0, 60) || 'Community';
+        const msgPath = `rides/${rideId}/messages`;
+        try {
+          await addDoc(collection(db, 'rides', rideId, 'messages'), {
+            authorId: user.uid,
+            authorName: firstName,
+            text: cleanText,
+            createdAt: Date.now()
+          });
+          return true;
+        } catch (err) {
+          handleFirestoreError(err, OperationType.CREATE, msgPath);
+        }
+      }
+    };
   </script>
 </body>
 </html>

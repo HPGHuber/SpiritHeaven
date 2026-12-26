@@ -1,0 +1,259 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model (Database: spiritheaven-rides)
+    // ===============================================================
+    //
+    // Collection: /rides/{rideId}
+    // Document ID: auto-generated or slug ride ID
+    // Publicly readable carpool offers and requests (zero private PII:
+    // no email, phone number, or home address).
+    // Fields (all 17 required):
+    //   - ownerId: string (required, immutable, 1..128 chars, == request.auth.uid on create)
+    //   - type: string (required, enum: 'offer' | 'request')
+    //   - eventId: string (required, 1..64 chars, matches ^[a-z0-9-]+$)
+    //   - eventName: string (required, 1..140 chars)
+    //   - dateTime: string (required, 1..80 chars)
+    //   - origin: string (required, 1..140 chars)
+    //   - driver: string (required, 1..60 chars, public first name/nickname)
+    //   - seatsTotal: int (required, 1..8)
+    //   - distanceKm: int (required, 2..2000)
+    //   - costEur: int (required, 0..200)
+    //   - necoHandle: string (required, 0..32 chars, matches ^[a-z0-9_-]{0,32}$)
+    //   - returnTrip: bool (required)
+    //   - isFestival: bool (required)
+    //   - vibes: list<string> (required, 0..8 items, each item 1..40 chars)
+    //   - note: string (required, 0..400 chars)
+    //   - createdAt: int (required, immutable, positive epoch ms)
+    //   - updatedAt: int (required, positive epoch ms)
+    //
+    // Subcollection: /rides/{rideId}/passengers/{uid}
+    // Document ID: Firebase Auth UID of the reserving passenger
+    // Publicly readable seat reservations for live seat availability and
+    // CO2 savings (zero private PII).
+    // Fields (all 4 required):
+    //   - uid: string (required, 1..128 chars, == document ID == request.auth.uid)
+    //   - displayName: string (required, 1..60 chars, public first name/nickname)
+    //   - seats: int (required, must equal 1)
+    //   - joinedAt: int (required, positive epoch ms)
+    //
+    // Subcollection: /rides/{rideId}/messages/{messageId}
+    // Document ID: auto-generated message ID
+    // Coordination chat messages readable and creatable by authenticated users.
+    // Fields (all 4 required):
+    //   - authorId: string (required, 1..128 chars, == request.auth.uid on create)
+    //   - authorName: string (required, 1..60 chars, public first name/nickname)
+    //   - text: string (required, 1..500 chars)
+    //   - createdAt: int (required, positive epoch ms)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasOnlyAllowedFields(data, allowedFields) {
+      return data.keys().hasOnly(allowedFields);
+    }
+
+    function hasRequiredFields(data, requiredFields) {
+      return data.keys().hasAll(requiredFields);
+    }
+
+    function areImmutableFieldsUnchanged(immutableFields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(immutableFields);
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isBoundedString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function rideExists(rideId) {
+      return exists(/databases/$(database)/documents/rides/$(rideId));
+    }
+
+    function rideData(rideId) {
+      return get(/databases/$(database)/documents/rides/$(rideId)).data;
+    }
+
+    function isRideOffer(rideId) {
+      return rideExists(rideId) && rideData(rideId).type == 'offer';
+    }
+
+    function isValidVibeItem(item) {
+      return item is string && item.size() >= 1 && item.size() <= 40;
+    }
+
+    function isValidVibesList(vibes) {
+      return vibes is list &&
+             vibes.size() <= 8 &&
+             (vibes.size() <= 0 || isValidVibeItem(vibes[0])) &&
+             (vibes.size() <= 1 || isValidVibeItem(vibes[1])) &&
+             (vibes.size() <= 2 || isValidVibeItem(vibes[2])) &&
+             (vibes.size() <= 3 || isValidVibeItem(vibes[3])) &&
+             (vibes.size() <= 4 || isValidVibeItem(vibes[4])) &&
+             (vibes.size() <= 5 || isValidVibeItem(vibes[5])) &&
+             (vibes.size() <= 6 || isValidVibeItem(vibes[6])) &&
+             (vibes.size() <= 7 || isValidVibeItem(vibes[7]));
+    }
+
+    // ===============================================================
+    // Domain Validators (Called on both create and update where allowed)
+    // ===============================================================
+
+    function isValidRide(data) {
+      let allowedFields = [
+        'ownerId',
+        'type',
+        'eventId',
+        'eventName',
+        'dateTime',
+        'origin',
+        'driver',
+        'seatsTotal',
+        'distanceKm',
+        'costEur',
+        'necoHandle',
+        'returnTrip',
+        'isFestival',
+        'vibes',
+        'note',
+        'createdAt',
+        'updatedAt'
+      ];
+
+      return hasOnlyAllowedFields(data, allowedFields) &&
+             hasRequiredFields(data, allowedFields) &&
+             isNonEmptyString(data.ownerId, 128) &&
+             data.type in ['offer', 'request'] &&
+             isNonEmptyString(data.eventId, 64) &&
+             data.eventId.matches('^[a-z0-9-]+$') &&
+             isNonEmptyString(data.eventName, 140) &&
+             isNonEmptyString(data.dateTime, 80) &&
+             isNonEmptyString(data.origin, 140) &&
+             isNonEmptyString(data.driver, 60) &&
+             data.seatsTotal is int && data.seatsTotal >= 1 && data.seatsTotal <= 8 &&
+             data.distanceKm is int && data.distanceKm >= 2 && data.distanceKm <= 2000 &&
+             data.costEur is int && data.costEur >= 0 && data.costEur <= 200 &&
+             isBoundedString(data.necoHandle, 32) &&
+             data.necoHandle.matches('^[a-z0-9_-]{0,32}$') &&
+             data.returnTrip is bool &&
+             data.isFestival is bool &&
+             isValidVibesList(data.vibes) &&
+             isBoundedString(data.note, 400) &&
+             data.createdAt is int && data.createdAt > 0 &&
+             data.updatedAt is int && data.updatedAt > 0;
+    }
+
+    function isValidPassenger(data, passengerUid) {
+      let allowedFields = ['uid', 'displayName', 'seats', 'joinedAt'];
+
+      return hasOnlyAllowedFields(data, allowedFields) &&
+             hasRequiredFields(data, allowedFields) &&
+             isNonEmptyString(data.uid, 128) &&
+             data.uid == passengerUid &&
+             isNonEmptyString(data.displayName, 60) &&
+             data.seats is int && data.seats == 1 &&
+             data.joinedAt is int && data.joinedAt > 0;
+    }
+
+    function isValidMessage(data) {
+      let allowedFields = ['authorId', 'authorName', 'text', 'createdAt'];
+
+      return hasOnlyAllowedFields(data, allowedFields) &&
+             hasRequiredFields(data, allowedFields) &&
+             isNonEmptyString(data.authorId, 128) &&
+             isNonEmptyString(data.authorName, 60) &&
+             isNonEmptyString(data.text, 500) &&
+             data.createdAt is int && data.createdAt > 0;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /rides/{rideId} {
+      // Publicly readable so event visitors can browse carpools without login (no PII stored).
+      allow read: if true;
+
+      // Only authenticated users may create a ride owned by themselves with valid schema.
+      allow create: if isAuthenticated() &&
+                       isValidRide(request.resource.data) &&
+                       request.resource.data.ownerId == request.auth.uid;
+
+      // Only the ride owner may update; ownerId and createdAt are strictly immutable.
+      allow update: if isAuthenticated() &&
+                       resource.data.ownerId == request.auth.uid &&
+                       isValidRide(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['ownerId', 'createdAt']) &&
+                       request.resource.data.ownerId == resource.data.ownerId &&
+                       request.resource.data.createdAt == resource.data.createdAt;
+
+      // Only the ride owner may delete the ride.
+      allow delete: if isAuthenticated() &&
+                       resource.data.ownerId == request.auth.uid;
+
+      match /passengers/{uid} {
+        // Publicly readable so visitors see live remaining seats and CO2 savings (no PII stored).
+        allow read: if true;
+
+        // Authenticated user may reserve 1 seat under their own UID on an existing 'offer' ride.
+        allow create: if isOwner(uid) &&
+                         isValidPassenger(request.resource.data, uid) &&
+                         request.resource.data.uid == request.auth.uid &&
+                         isRideOffer(rideId);
+
+        // Reservations are immutable; passengers create or delete their reservation.
+        allow update: if false;
+
+        // Passenger may cancel their own seat, or the parent ride owner may remove a passenger.
+        allow delete: if isAuthenticated() && (
+                         request.auth.uid == uid ||
+                         (rideExists(rideId) && rideData(rideId).ownerId == request.auth.uid)
+                       );
+      }
+
+      match /messages/{messageId} {
+        // Authenticated community members may read coordination chat messages (prevents unauth scraping).
+        allow read: if isAuthenticated();
+
+        // Authenticated users may post messages on an existing ride with their own authorId.
+        allow create: if isAuthenticated() &&
+                         isValidMessage(request.resource.data) &&
+                         request.resource.data.authorId == request.auth.uid &&
+                         rideExists(rideId);
+
+        // Chat messages are immutable once sent.
+        allow update: if false;
+
+        // Only the message author or the parent ride owner may delete a message.
+        allow delete: if isAuthenticated() && (
+                         resource.data.authorId == request.auth.uid ||
+                         (rideExists(rideId) && rideData(rideId).ownerId == request.auth.uid)
+                       );
+      }
+    }
+
+    // ===============================================================
+    // Default Deny All Other Paths
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

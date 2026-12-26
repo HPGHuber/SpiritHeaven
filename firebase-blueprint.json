@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "Ride": {
+      "title": "Ride",
+      "description": "Public carpool offer or request for a SpiritHeaven event or festival (no private PII such as email or phone).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the ride creator.",
+          "maxLength": 128
+        },
+        "type": {
+          "type": "string",
+          "description": "Either 'offer' (driver offering seats) or 'request' (passenger seeking a ride).",
+          "pattern": "^(offer|request)$"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "SpiritHeaven space or festival ID.",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "eventName": {
+          "type": "string",
+          "description": "Display title of the destination event.",
+          "maxLength": 140
+        },
+        "dateTime": {
+          "type": "string",
+          "description": "Human-readable departure date and time.",
+          "maxLength": 80
+        },
+        "origin": {
+          "type": "string",
+          "description": "Public departure city, station, or meeting area.",
+          "maxLength": 140
+        },
+        "driver": {
+          "type": "string",
+          "description": "Public first name or nickname of the ride creator.",
+          "maxLength": 60
+        },
+        "seatsTotal": {
+          "type": "integer",
+          "description": "Number of offered or requested seats (1 to 8)."
+        },
+        "distanceKm": {
+          "type": "integer",
+          "description": "Approximate one-way distance in kilometers (2 to 2000) for CO2 calculation."
+        },
+        "costEur": {
+          "type": "integer",
+          "description": "Optional voluntary fuel share in EUR / NECO (0 to 200)."
+        },
+        "necoHandle": {
+          "type": "string",
+          "description": "Optional public NECO handle for 1:1 fuel sharing.",
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_-]{0,32}$"
+        },
+        "returnTrip": {
+          "type": "boolean",
+          "description": "Whether return trip after the event is also offered/requested."
+        },
+        "isFestival": {
+          "type": "boolean",
+          "description": "Whether the destination is one of the 2027 spiritual festivals."
+        },
+        "vibes": {
+          "type": "array",
+          "description": "Up to 8 short vibe tags.",
+          "items": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "note": {
+          "type": "string",
+          "description": "Short public note about meeting point or preferences.",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Creation epoch timestamp in milliseconds."
+        },
+        "updatedAt": {
+          "type": "integer",
+          "description": "Last update epoch timestamp in milliseconds."
+        }
+      },
+      "required": [
+        "ownerId",
+        "type",
+        "eventId",
+        "eventName",
+        "dateTime",
+        "origin",
+        "driver",
+        "seatsTotal",
+        "distanceKm",
+        "costEur",
+        "necoHandle",
+        "returnTrip",
+        "isFestival",
+        "vibes",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RidePassenger": {
+      "title": "RidePassenger",
+      "description": "A seat reservation by an authenticated user (document ID equals user UID) on a Ride.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the reserving passenger (must match document ID).",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public first name or nickname of the passenger.",
+          "maxLength": 60
+        },
+        "seats": {
+          "type": "integer",
+          "description": "Seats reserved by this user (1)."
+        },
+        "joinedAt": {
+          "type": "integer",
+          "description": "Reservation epoch timestamp in milliseconds."
+        }
+      },
+      "required": ["uid", "displayName", "seats", "joinedAt"]
+    },
+    "RideMessage": {
+      "title": "RideMessage",
+      "description": "Coordination message inside a Ride chat (meeting point, pickup time).",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the message author.",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public first name or nickname of the message author.",
+          "maxLength": 60
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Message epoch timestamp in milliseconds."
+        }
+      },
+      "required": ["authorId", "authorName", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/rides/{rideId}": {
+      "schema": "Ride",
+      "description": "Publicly readable carpool offers and requests for SpiritHeaven events; authenticated users may create their own rides and only the owner may update or delete them."
+    },
+    "/rides/{rideId}/passengers/{uid}": {
+      "schema": "RidePassenger",
+      "description": "Publicly readable seat reservations (first name & seat count only, no PII) so live seat counts and CO2 savings are accurate; each signed-in user may only create/delete their own reservation doc (uid == request.auth.uid), or the ride owner may remove a passenger."
+    },
+    "/rides/{rideId}/messages/{messageId}": {
+      "schema": "RideMessage",
+      "description": "Ride coordination chat messages; readable by authenticated users (and ride participants), creatable by authenticated users with authorId == request.auth.uid, deletable only by author or ride owner."
+    }
+  }
+}
