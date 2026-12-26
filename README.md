@@ -25,7 +25,7 @@ Das Buchungsmodal (`index.html`) bindet direkt das offizielle Drop-In SDK [`http
 
 | Datei | Beschreibung |
 |---|---|
-| [`index.html`](./index.html) | Vollständige Single-File Web-App (Entdecken, SpiritPass, DanceMatch, Veranstalter-Cockpit, Mein SpiritHeaven & integriertes SpiritHeaven-Connect-Buchungsmodal) |
+| [`index.html`](./index.html) | Vollständige Single-File Web-App (Entdecken, **🚗 Mitfahrbörse**, SpiritPass, DanceMatch, Veranstalter-Cockpit, Mein SpiritHeaven & integriertes SpiritHeaven-Connect-Buchungsmodal) |
 | [`events.json`](./events.json) | Offene JSON-API aller kuratierten Spaces, Termine & 22 Festivals 2027 (CORS `*`) |
 | [`organism.json`](./organism.json) | HEAVEN Organismus Manifest (JSON) |
 | [`.well-known/heaven-organism.json`](./.well-known/heaven-organism.json) | Standardisierter Discovery-Endpunkt |
