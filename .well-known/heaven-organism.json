@@ -23,6 +23,8 @@
     "deepLinks": {
       "spaceDetail": "https://spiritheaven.vercel.app/?event={spaceId}",
       "festivals2027": "https://spiritheaven.vercel.app/?filter=festivals",
+      "rides": "https://spiritheaven.vercel.app/?tab=rides",
+      "ridesForEvent": "https://spiritheaven.vercel.app/?tab=rides&event={spaceId}",
       "dancematch": "https://spiritheaven.vercel.app/?tab=dancematch",
       "spiritpass": "https://spiritheaven.vercel.app/?tab=spiritpass",
       "account": "https://spiritheaven.vercel.app/?tab=account"

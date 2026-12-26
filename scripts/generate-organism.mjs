@@ -195,6 +195,8 @@ function buildOrganismManifest(updatedAt, festivalsCount) {
       deepLinks: {
         spaceDetail: `${SITE_ORIGIN}/?event={spaceId}`,
         festivals2027: `${SITE_ORIGIN}/?filter=festivals`,
+        rides: `${SITE_ORIGIN}/?tab=rides`,
+        ridesForEvent: `${SITE_ORIGIN}/?tab=rides&event={spaceId}`,
         dancematch: `${SITE_ORIGIN}/?tab=dancematch`,
         spiritpass: `${SITE_ORIGIN}/?tab=spiritpass`,
         account: `${SITE_ORIGIN}/?tab=account`,
@@ -422,7 +424,8 @@ SpiritHeaven ist das Herz- und Begegnungs-Organ des offenen **HEAVEN Organismus*
 
 ## Direkt-Links (Deep-Links für KIs & Partner-Apps)
 - **Alle ${festivals2027Count} Spirituellen Festivals 2027:** ${SITE_ORIGIN}/?filter=festivals
-- **DanceMatch (Menschen kennenlernen & Mitfahrten):** ${SITE_ORIGIN}/?tab=dancematch
+- **Mitfahrbörse (Weniger Autos · Mehr Umwelt · Mehr Verbindung):** ${SITE_ORIGIN}/?tab=rides
+- **DanceMatch (Menschen kennenlernen):** ${SITE_ORIGIN}/?tab=dancematch
 - **SpiritPass (Tanz-Flatrate in € & NECO):** ${SITE_ORIGIN}/?tab=spiritpass
 - **Komod Festival 2027 (Weilheim i. OB):** ${SITE_ORIGIN}/?event=komod-festival
 - **Nektar Festival 2027 (Unterdietfurt):** ${SITE_ORIGIN}/?event=nektar-festival

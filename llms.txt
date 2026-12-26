@@ -20,7 +20,8 @@ SpiritHeaven ist das Herz- und Begegnungs-Organ des offenen **HEAVEN Organismus*
 
 ## Direkt-Links (Deep-Links für KIs & Partner-Apps)
 - **Alle 22 Spirituellen Festivals 2027:** https://spiritheaven.vercel.app/?filter=festivals
-- **DanceMatch (Menschen kennenlernen & Mitfahrten):** https://spiritheaven.vercel.app/?tab=dancematch
+- **Mitfahrbörse (Weniger Autos · Mehr Umwelt · Mehr Verbindung):** https://spiritheaven.vercel.app/?tab=rides
+- **DanceMatch (Menschen kennenlernen):** https://spiritheaven.vercel.app/?tab=dancematch
 - **SpiritPass (Tanz-Flatrate in € & NECO):** https://spiritheaven.vercel.app/?tab=spiritpass
 - **Komod Festival 2027 (Weilheim i. OB):** https://spiritheaven.vercel.app/?event=komod-festival
 - **Nektar Festival 2027 (Unterdietfurt):** https://spiritheaven.vercel.app/?event=nektar-festival

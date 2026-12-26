@@ -253,6 +253,7 @@
         <!-- Primary Navigation (Desktop) -->
         <nav class="hidden lg:flex items-center gap-1.5 bg-alabaster/90 p-1.5 rounded-full border border-stoneSoft">
           <button type="button" data-tab="discover" onclick="switchMainTab('discover')" class="nav-pill px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer bg-forest text-linen shadow-sm">Entdecken &amp; Events</button>
+          <button type="button" data-tab="rides" onclick="switchMainTab('rides')" class="nav-pill px-4 py-2 rounded-full text-xs font-semibold text-charcoal/80 hover:text-forest transition-all cursor-pointer">🚗 Mitfahren</button>
           <button type="button" data-tab="spiritpass" onclick="switchMainTab('spiritpass')" class="nav-pill px-4 py-2 rounded-full text-xs font-semibold text-charcoal/80 hover:text-forest transition-all cursor-pointer">SpiritPass</button>
           <button type="button" data-tab="dancematch" onclick="switchMainTab('dancematch')" class="nav-pill px-4 py-2 rounded-full text-xs font-semibold text-charcoal/80 hover:text-forest transition-all cursor-pointer">DanceMatch</button>
           <button type="button" data-tab="provider" onclick="switchMainTab('provider')" class="nav-pill px-4 py-2 rounded-full text-xs font-semibold text-charcoal/80 hover:text-forest transition-all cursor-pointer">Anbieter &amp; Spaces</button>
@@ -279,8 +280,9 @@
       <!-- Mobile Navigation -->
       <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-stoneSoft space-y-1.5">
         <button type="button" onclick="switchMainTab('discover'); toggleMobileMenu();" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-forest hover:bg-alabaster">Entdecken &amp; Aktuelle Events</button>
+        <button type="button" onclick="switchMainTab('rides'); toggleMobileMenu();" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-forest hover:bg-alabaster">🚗 Mitfahren (Weniger Autos · Mehr Verbindung)</button>
         <button type="button" onclick="switchMainTab('spiritpass'); toggleMobileMenu();" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-forest hover:bg-alabaster">SpiritPass (Tanz-Flatrate)</button>
-        <button type="button" onclick="switchMainTab('dancematch'); toggleMobileMenu();" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-forest hover:bg-alabaster">DanceMatch (Menschen &amp; Mitfahrten)</button>
+        <button type="button" onclick="switchMainTab('dancematch'); toggleMobileMenu();" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-forest hover:bg-alabaster">DanceMatch (Menschen kennenlernen)</button>
         <button type="button" onclick="switchMainTab('provider'); toggleMobileMenu();" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-forest hover:bg-alabaster">Anbieter &amp; Raum-Cockpit</button>
         <button type="button" onclick="openNecoWalletSection(); toggleMobileMenu();" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-neco hover:bg-necoPale">💧 NECO Wallet (1:1 bezahlen)</button>
         <button type="button" onclick="switchMainTab('account'); toggleMobileMenu();" class="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-terracotta hover:bg-alabaster">Mein SpiritHeaven (Account &amp; Tickets)</button>
@@ -398,14 +400,14 @@
           <span class="w-9 h-9 rounded-xl bg-ochrePale text-terracotta font-bold text-sm flex items-center justify-center shrink-0">22</span>
           <div class="text-xs"><strong class="block text-forest">Spirituelle Festivals 2027</strong><span class="text-muted">Im Herzen Europas</span></div>
         </div>
+        <button type="button" onclick="switchMainTab('rides')" class="flex items-center justify-center sm:justify-start gap-3 text-left group cursor-pointer">
+          <span class="w-9 h-9 rounded-xl bg-emerald-100 text-forest font-bold text-base flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">🚗</span>
+          <div class="text-xs"><strong class="block text-forest group-hover:text-terracotta transition-colors">Mitfahrgelegenheiten</strong><span class="text-muted">Weniger Autos · Mehr Verbindung</span></div>
+        </button>
         <button type="button" onclick="switchMainTab('dancematch')" class="flex items-center justify-center sm:justify-start gap-3 text-left group cursor-pointer">
           <span class="w-9 h-9 rounded-xl bg-terracottaPale text-terracotta font-bold text-base flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">♥</span>
-          <div class="text-xs"><strong class="block text-forest group-hover:text-terracotta transition-colors">Menschen verbinden</strong><span class="text-muted">DanceMatch &amp; Mitfahrten</span></div>
+          <div class="text-xs"><strong class="block text-forest group-hover:text-terracotta transition-colors">DanceMatch &amp; NECO</strong><span class="text-muted">Menschen · 1:1 Flow · KI-lesbar</span></div>
         </button>
-        <div class="flex items-center justify-center sm:justify-start gap-3">
-          <span class="w-9 h-9 rounded-xl bg-necoPale text-neco font-bold text-base flex items-center justify-center shrink-0">💧</span>
-          <div class="text-xs"><strong class="block text-neco">HEAVEN Organismus</strong><span class="text-muted">NECO · AYA°DID · KI-lesbar</span></div>
-        </div>
       </div>
     </section>
 
@@ -548,6 +550,206 @@
             <button type="button" onclick="activateSpiritPass('Oneness Unlimited', 139, 999, 'Bio-Zeremonie-Kakao Flatrate')" class="w-full rounded-xl bg-alabaster hover:bg-forest hover:text-linen border border-stoneSoft text-forest py-2.5 text-xs font-bold transition-colors cursor-pointer">
               Oneness Unlimited (EUR) aktivieren
             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2B: MITFAHREN (WENIGER AUTOS · MEHR UMWELT · MEHR VERBINDUNG)     -->
+  <!-- ===================================================================== -->
+  <section id="tab-rides" class="tab-section hidden py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <!-- Editorial Hero -->
+      <div class="max-w-3xl mx-auto text-center space-y-3">
+        <span class="inline-block rounded-full bg-emerald-100 border border-emerald-300/60 px-4 py-1 text-[11px] font-bold uppercase tracking-widest text-forest">
+          🌱 Weniger Autos · Weniger Parkplätze · Mehr Umwelt · Mehr Verbindung
+        </span>
+        <h2 class="font-editorial text-4xl sm:text-5xl text-forest">Gemeinsam ankommen – SpiritHeaven Mitfahrbörse</h2>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Der schönste Tanzabend beginnt schon auf der Fahrt dorthin. Teile freie Plätze in deinem Auto oder fahr entspannt bei anderen mit – zu Ecstatic Dance, Kakao-Zeremonien &amp; allen 22 Festivals 2027. Fairer Sprit-Ausgleich auch 1:1 in <strong class="text-neco">💧 NECO</strong> oder aus Freude kostenlos.
+        </p>
+      </div>
+
+      <!-- Live Eco & Community Impact Banner -->
+      <div class="rounded-3xl bg-gradient-to-br from-forest via-forestMid to-charcoal text-linen p-6 sm:p-7 shadow-editorial border border-ochre/40">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-ochre block">Aktive Routen</span>
+            <strong id="rides-stat-total" class="font-editorial text-3xl sm:text-4xl text-white block mt-1">0</strong>
+            <span class="text-[11px] text-linen/75">Fahrten &amp; Mitfahr-Gesuche</span>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300 block">Freie Plätze</span>
+            <strong id="rides-stat-seats" class="font-editorial text-3xl sm:text-4xl text-white block mt-1">0</strong>
+            <span class="text-[11px] text-linen/75">Sofort reservierbar</span>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-ochre block">Weniger Autos &amp; Parkplätze</span>
+            <strong id="rides-stat-cars" class="font-editorial text-3xl sm:text-4xl text-white block mt-1">0</strong>
+            <span class="text-[11px] text-linen/75">Eingesparte Einzelfahrten</span>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300 block">Gemeinsam gespartes CO₂</span>
+            <strong id="rides-stat-co2" class="font-editorial text-3xl sm:text-4xl text-white block mt-1">0 kg</strong>
+            <span class="text-[11px] text-linen/75">Richtwert 150 g CO₂ / km</span>
+          </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <span class="text-linen/85">💡 <strong>Tipp für München &amp; Festivals:</strong> Teile deinen Mitfahr-Link direkt in Telegram-Gruppen (z. B. <a href="https://t.me/ecstaticdancemunich" target="_blank" rel="noopener" class="underline text-ochre font-semibold">Ecstatic Dance Munich ↗</a>) – jedes volle Auto spart bis zu 3 Parkplätze!</span>
+          <button type="button" onclick="toggleRideCreateForm(true)" class="rounded-xl bg-ochre hover:bg-ochre/90 text-forest px-4 py-2.5 text-xs font-bold shadow-sm cursor-pointer shrink-0">
+            ＋ Fahrt anbieten / Mitfahrt suchen
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Ride Creation Form -->
+      <form id="ride-create-form" onsubmit="submitNewRide(event)" class="hidden bg-white rounded-3xl p-6 sm:p-7 border-2 border-forest/25 shadow-editorial space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stoneSoft pb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Gemeinsam ankommen</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl text-forest">Neue Fahrt anbieten oder Mitfahrt suchen</h3>
+          </div>
+          <button type="button" onclick="toggleRideCreateForm(false)" class="rounded-xl border border-stoneSoft hover:bg-alabaster px-3 py-1.5 text-xs font-bold text-muted cursor-pointer">✕ Schließen</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Was möchtest du tun?</label>
+            <select id="ride-form-type" onchange="onRideFormTypeChange()" class="w-full rounded-xl border border-stoneSoft bg-linen px-3.5 py-2.5 text-sm font-semibold text-forest">
+              <option value="offer">🚗 Ich fahre &amp; biete freie Plätze an</option>
+              <option value="request">🙋 Ich suche eine Mitfahrgelegenheit</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Event / Festival (Ziel)</label>
+            <select id="ride-form-event" onchange="onRideFormEventChange()" class="w-full rounded-xl border border-stoneSoft bg-linen px-3.5 py-2.5 text-sm font-semibold text-forest"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Datum &amp; Abfahrtszeit</label>
+            <input id="ride-form-datetime" type="text" required placeholder="z. B. Sa., 26.12. · 17:45 Uhr" class="w-full rounded-xl border border-stoneSoft bg-linen px-3.5 py-2.5 text-sm text-charcoal focus:border-forest focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Abfahrtsort &amp; Treffpunkt</label>
+            <input id="ride-form-origin" type="text" required placeholder="z. B. S-Bahn Starnberg Nord / U2 Schwabing" class="w-full rounded-xl border border-stoneSoft bg-linen px-3.5 py-2.5 text-sm text-charcoal focus:border-forest focus:outline-none" />
+          </div>
+          <div>
+            <label id="ride-form-seats-label" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Freie Plätze im Auto</label>
+            <select id="ride-form-seats" class="w-full rounded-xl border border-stoneSoft bg-linen px-3.5 py-2.5 text-sm font-semibold text-forest">
+              <option value="1">1 Platz</option>
+              <option value="2">2 Plätze</option>
+              <option value="3" selected>3 Plätze</option>
+              <option value="4">4 Plätze</option>
+              <option value="5">5 Plätze (Bus / Van)</option>
+              <option value="6">6 Plätze (Bus / Van)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Distanz einfach (ca. km · für CO₂-Zähler)</label>
+            <input id="ride-form-km" type="number" min="2" max="1500" value="30" class="w-full rounded-xl border border-stoneSoft bg-linen px-3.5 py-2.5 text-sm text-charcoal focus:border-forest focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Dein Vorname / Rufname</label>
+            <input id="ride-form-driver" type="text" required placeholder="z. B. Lena oder Hansi" class="w-full rounded-xl border border-stoneSoft bg-linen px-3.5 py-2.5 text-sm text-charcoal focus:border-forest focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Sprit- / Energie-Ausgleich (€ oder NECO)</label>
+            <div class="flex gap-2">
+              <input id="ride-form-cost" type="number" min="0" max="150" step="1" value="0" class="w-24 rounded-xl border border-stoneSoft bg-linen px-3 py-2.5 text-sm font-bold text-forest" />
+              <input id="ride-form-neco" type="text" placeholder="Optional @neco-handle (1:1)" class="flex-1 min-w-0 rounded-xl border border-stoneSoft bg-linen px-3 py-2.5 text-xs font-mono text-neco" />
+            </div>
+            <span class="text-[10px] text-muted">0 = Kostenlos aus Freude · mit @handle direkt in 💧 NECO teilbar</span>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Kurze Notiz / Treffpunkt / Telegram</label>
+            <input id="ride-form-note" type="text" placeholder="z. B. Treffpunkt am Park-Eingang · gerne gute Musik!" class="w-full rounded-xl border border-stoneSoft bg-linen px-3.5 py-2.5 text-sm text-charcoal focus:border-forest focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-stoneSoft/70">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="inline-flex items-center gap-1.5 rounded-full bg-forestPale px-3 py-1.5 font-semibold text-forest cursor-pointer">
+              <input id="ride-form-return" type="checkbox" checked class="accent-forest" /> 🔁 Hin- &amp; Rückfahrt gemeinsam
+            </label>
+            <label class="inline-flex items-center gap-1.5 rounded-full bg-alabaster px-3 py-1.5 font-medium text-charcoal cursor-pointer">
+              <input type="checkbox" class="ride-vibe-cb accent-forest" value="🎶 Gute Musik" checked /> 🎶 Gute Musik
+            </label>
+            <label class="inline-flex items-center gap-1.5 rounded-full bg-alabaster px-3 py-1.5 font-medium text-charcoal cursor-pointer">
+              <input type="checkbox" class="ride-vibe-cb accent-forest" value="🌿 Rauchfrei" checked /> 🌿 Rauchfrei
+            </label>
+            <label class="inline-flex items-center gap-1.5 rounded-full bg-alabaster px-3 py-1.5 font-medium text-charcoal cursor-pointer">
+              <input type="checkbox" class="ride-vibe-cb accent-forest" value="🔋 E-Auto" /> 🔋 E-Auto
+            </label>
+            <label class="inline-flex items-center gap-1.5 rounded-full bg-alabaster px-3 py-1.5 font-medium text-charcoal cursor-pointer">
+              <input type="checkbox" class="ride-vibe-cb accent-forest" value="🤫 Ruhige Fahrt" /> 🤫 Ruhige Fahrt
+            </label>
+            <label class="inline-flex items-center gap-1.5 rounded-full bg-alabaster px-3 py-1.5 font-medium text-charcoal cursor-pointer">
+              <input type="checkbox" class="ride-vibe-cb accent-forest" value="🎒 Platz für Zelt &amp; Gepäck" /> 🎒 Platz für Zelt &amp; Gepäck
+            </label>
+          </div>
+          <button type="submit" class="rounded-xl bg-forest hover:bg-forestMid text-linen px-6 py-3 text-xs font-bold shadow-sm cursor-pointer">
+            ✓ Mitfahrt im SpiritHeaven veröffentlichen
+          </button>
+        </div>
+      </form>
+
+      <!-- Filter & Search Bar -->
+      <div class="bg-white rounded-3xl p-5 border border-stoneSoft shadow-editorial space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-ride-mode="all" onclick="setRideModeFilter('all')" class="ride-mode-pill rounded-full bg-forest text-linen px-4 py-2 text-xs font-bold cursor-pointer">Alle</button>
+            <button type="button" data-ride-mode="offer" onclick="setRideModeFilter('offer')" class="ride-mode-pill rounded-full bg-white border border-stoneSoft text-charcoal hover:border-forest px-4 py-2 text-xs font-semibold cursor-pointer">🚗 Biete Plätze</button>
+            <button type="button" data-ride-mode="request" onclick="setRideModeFilter('request')" class="ride-mode-pill rounded-full bg-white border border-stoneSoft text-charcoal hover:border-forest px-4 py-2 text-xs font-semibold cursor-pointer">🙋 Suche Mitfahrt</button>
+            <button type="button" data-ride-mode="festivals" onclick="setRideModeFilter('festivals')" class="ride-mode-pill rounded-full bg-white border border-ochre text-terracotta hover:bg-ochrePale px-4 py-2 text-xs font-bold cursor-pointer">🎪 Festivals 2027</button>
+          </div>
+          <button type="button" onclick="toggleRideCreateForm(true)" class="rounded-full bg-terracotta hover:bg-terracotta/90 text-white px-4 py-2 text-xs font-bold shadow-sm cursor-pointer">
+            ＋ Eigene Fahrt eintragen
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <input id="ride-filter-search" type="text" oninput="renderRides()" placeholder="Abfahrtsort, Stadtteil oder S-Bahn (z. B. Schwabing, Starnberg, Augsburg...)" class="rounded-xl border border-stoneSoft bg-linen px-3.5 py-2.5 text-sm text-charcoal focus:border-forest focus:outline-none" />
+          <select id="ride-filter-event" onchange="renderRides()" class="rounded-xl border border-stoneSoft bg-linen px-3.5 py-2.5 text-sm font-semibold text-forest focus:border-forest focus:outline-none"></select>
+          <div class="flex items-center justify-between gap-2 px-1">
+            <span id="rides-count-label" class="text-xs font-semibold text-muted">Lade Fahrten…</span>
+            <button type="button" onclick="resetRideFilters()" class="text-xs font-semibold text-terracotta underline cursor-pointer">Filter zurücksetzen</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Area: Ride Cards + Ride Chat & Community Codex -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div id="rides-list" class="lg:col-span-7 space-y-4"></div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Active Ride Chat & Coordination -->
+          <div class="bg-white rounded-3xl p-6 border border-stoneSoft shadow-editorial space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-stoneSoft">
+              <h3 class="font-editorial text-2xl text-forest">Treffpunkt &amp; Mitfahr-Chat</h3>
+              <span id="rides-my-badge" class="rounded-full bg-emerald-100 text-forest text-xs font-bold px-3 py-1">0 aktiv</span>
+            </div>
+            <div id="ride-chat-empty" class="text-center py-6 text-xs text-muted space-y-2">
+              <p>Reserviere links einen freien Platz oder klicke auf <strong>💬 Nachricht</strong>, um direkt Abfahrtszeit, Treffpunkt (z. B. S-Bahn oder Park-Eingang) und Rückfahrt abzustimmen.</p>
+            </div>
+            <div id="ride-chat-box-wrap" class="hidden space-y-3">
+              <div id="ride-chat-header" class="rounded-2xl bg-forestPale/70 border border-forest/20 p-3 text-xs space-y-1"></div>
+              <div id="ride-chat-messages" class="space-y-2 max-h-56 overflow-y-auto text-xs p-1"></div>
+              <form onsubmit="sendRideChatMessage(event)" class="flex gap-2 pt-1">
+                <input id="ride-chat-input" type="text" placeholder="z. B. Passt 17:45 Uhr an der S-Bahn? Ich bring Tee mit!" class="flex-1 rounded-xl border border-stoneSoft bg-linen px-3 py-2 text-xs focus:border-forest focus:outline-none" />
+                <button type="submit" class="rounded-xl bg-forest hover:bg-forestMid text-linen px-4 py-2 text-xs font-bold cursor-pointer">Senden</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Community Carpool Codex -->
+          <div class="rounded-3xl bg-alabaster/80 border border-stoneSoft p-6 space-y-3 text-xs">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-forest block">🌿 SpiritHeaven Mitfahr-Kultur</span>
+            <h4 class="font-editorial text-2xl text-forest">Entspannt, achtsam &amp; verbunden unterwegs</h4>
+            <ul class="space-y-2 text-charcoal/85">
+              <li><strong>🚗 Weniger Blech, mehr Raum:</strong> Jede Fahrgemeinschaft entlastet enge Straßen &amp; Festival-Wiesen – besonders rund um Schwabing, Neuaubing und das Fünfseenland.</li>
+              <li><strong>💧 Fairer Ausgleich (0 % Gebühr):</strong> Spritkosten einfach kostenlos aus Freude, bar oder 1:1 per <strong class="text-neco">NECO.WORLD</strong> teilen.</li>
+              <li><strong>💛 Klarer Konsens &amp; Verlässlichkeit:</strong> Kurz Bescheid geben, falls sich etwas verschiebt, und klar absprechen, ob auch die Rückfahrt nach dem Abschlusskreis passt.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -1038,6 +1240,14 @@
 
         <!-- Favorites / Merkliste -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stoneSoft shadow-editorial space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stoneSoft pb-3">
+            <h3 class="font-editorial text-2xl text-forest">🚗 Meine Mitfahrten (Gemeinsam ankommen)</h3>
+            <button type="button" onclick="switchMainTab('rides')" class="rounded-full bg-emerald-100 hover:bg-emerald-200 text-forest px-3.5 py-1.5 text-xs font-bold cursor-pointer">Zur Mitfahrbörse →</button>
+          </div>
+          <div id="acc-rides-list" class="space-y-3 text-xs"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stoneSoft shadow-editorial space-y-4">
           <h3 class="font-editorial text-2xl text-forest border-b border-stoneSoft pb-3">Deine Merkliste (Favoriten)</h3>
           <div id="acc-favorites-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
         </div>
@@ -1081,6 +1291,7 @@
         </div>
         <div class="flex flex-wrap gap-5 text-xs font-medium">
           <button type="button" onclick="switchMainTab('discover')" class="hover:text-ochre cursor-pointer">Events &amp; Festivals</button>
+          <button type="button" onclick="switchMainTab('rides')" class="hover:text-ochre cursor-pointer">🚗 Mitfahren</button>
           <button type="button" onclick="switchMainTab('spiritpass')" class="hover:text-ochre cursor-pointer">SpiritPass</button>
           <button type="button" onclick="switchMainTab('dancematch')" class="hover:text-ochre cursor-pointer">DanceMatch</button>
           <button type="button" onclick="switchMainTab('provider')" class="hover:text-ochre cursor-pointer">Veranstalter-Cockpit</button>
@@ -1892,6 +2103,124 @@
       { id: 'w6', title: '6. Dramaturgie & Soundbath-Landing', desc: 'Organische Welle + 10 Min. echte Stille / Live-Klangschalen vor dem Closing.', level: 3 }
     ];
 
+    // 3b. SPIRITHEAVEN MITFAHRBÖRSE · COMMUNITY-STARTROUTEN (WENIGER AUTOS · MEHR VERBINDUNG)
+    const DEFAULT_RIDES = [
+      {
+        id: 'ride-edm-starnberg',
+        type: 'offer',
+        eventId: 'ecstatic-munich',
+        eventName: 'Ecstatic Dance Munich · OSHIBOBO (Rauhnacht Special)',
+        dateTime: 'Sa., 26. Dez 2026 · 17:35 Uhr',
+        origin: 'S-Bahn Starnberg Nord → Clemensstr. 100 (Schwabing)',
+        driver: 'Lukas',
+        seatsTotal: 3,
+        seatsTaken: 1,
+        distanceKm: 28,
+        costEur: 3,
+        necoHandle: 'ecstatic-dance-munich',
+        returnTrip: true,
+        isFestival: false,
+        vibes: ['🔋 E-Auto', '🎶 Gute Musik', '🌿 Rauchfrei'],
+        note: 'Fahre über A95 Richtung Schwabing und nach dem Abschlusskreis (~21:30 Uhr) wieder zurück an den See. Spart uns Parkplatzsuche!',
+        reply: 'Servus! Super gerne – treffen wir uns um 17:35 Uhr direkt am P+R Starnberg Nord? Ich hab noch warmen Tee im Auto.'
+      },
+      {
+        id: 'ride-spiritwave-sendling',
+        type: 'offer',
+        eventId: 'spiritwave',
+        eventName: 'SpiritWave mit DJ OSKABYA + avaCao Circle',
+        dateTime: 'So., 27. Dez 2026 · 18:10 Uhr',
+        origin: 'München-Sendling (Harras) → Rote Fabrik Neuaubing',
+        driver: 'Miriam',
+        seatsTotal: 3,
+        seatsTaken: 1,
+        distanceKm: 14,
+        costEur: 0,
+        necoHandle: '',
+        returnTrip: true,
+        isFestival: false,
+        vibes: ['🎶 Gute Musik', '🌿 Rauchfrei', '☕ Kakao/Tee'],
+        note: 'Kostenlos aus Freude an der Gemeinschaft! Halte auch kurz in Laim/Pasing, damit wir nicht alle einzeln parken müssen.',
+        reply: 'Wie schön! Ich halte um 18:10 Uhr beim Harras (Ecke Albert-Roßhaupter-Str.) – schreib mir kurz, falls Laim für dich besser liegt!'
+      },
+      {
+        id: 'ride-home-silvester',
+        type: 'request',
+        eventId: 'home-muenchen',
+        eventName: 'Silvester @ H•OM•E 2026 (Alkoholfrei)',
+        dateTime: 'Do., 31. Dez 2026 · ab 17:15 Uhr',
+        origin: 'Weilheim / Tutzing → H•OM•E Obersendling',
+        driver: 'Clara',
+        seatsTotal: 2,
+        seatsTaken: 0,
+        distanceKm: 46,
+        costEur: 5,
+        necoHandle: 'home-muenchen',
+        returnTrip: true,
+        isFestival: false,
+        vibes: ['🌿 Rauchfrei', '🎶 Gute Musik'],
+        note: 'Suche 1–2 Plätze ab Fünfseenland nach Obersendling (gerne auch nur Hinfahrt oder gemeinsame Rückfahrt am Neujahrsmorgen). Beteilige mich sehr gerne in € oder NECO!',
+        reply: 'Oh wie wunderbar, dass du dich meldest! Wann fährst du ungefähr Richtung München los?'
+      },
+      {
+        id: 'ride-komod-muc',
+        type: 'offer',
+        eventId: 'komod-festival',
+        eventName: 'Komod Festival 2027 (Weilheim i. OB)',
+        dateTime: 'Do., 08. Jul 2027 · 13:00 Uhr',
+        origin: 'München-Westend (Heimeranplatz) → Weilheim i. OB',
+        driver: 'Jonas',
+        seatsTotal: 4,
+        seatsTaken: 2,
+        distanceKm: 56,
+        costEur: 6,
+        necoHandle: 'spiritheaven',
+        returnTrip: true,
+        isFestival: true,
+        vibes: ['🎒 Platz für Zelt & Gepäck', '🎶 Gute Musik', '🌿 Rauchfrei'],
+        note: 'Großer Kombi mit viel Platz für Zelte & Rucksäcke – Camper- & Parkplätze sind begrenzt, also lasst uns das Auto voll machen!',
+        reply: 'Mega, wir starten entspannt um 13:00 Uhr am Heimeranplatz, damit wir pünktlich zur Camping-Öffnung um 14:00 Uhr in Weilheim sind.'
+      },
+      {
+        id: 'ride-nektar-muc',
+        type: 'offer',
+        eventId: 'nektar-festival',
+        eventName: 'Nektar Festival 2027 (Unterdietfurt)',
+        dateTime: 'Do., 22. Jul 2027 · 10:30 Uhr',
+        origin: 'München-Ostbahnhof → Handloh 1, Unterdietfurt',
+        driver: 'Svenja',
+        seatsTotal: 3,
+        seatsTaken: 1,
+        distanceKm: 112,
+        costEur: 10,
+        necoHandle: 'spiritheaven',
+        returnTrip: true,
+        isFestival: true,
+        vibes: ['🔋 E-Auto', '🎒 Platz für Zelt & Gepäck', '🌿 Rauchfrei'],
+        note: 'Wir fahren rechtzeitig zum Einlass (12:00 Uhr) raus ins Grüne – Rückfahrt am Sonntagabend nach dem Closing.',
+        reply: 'Freue mich sehr auf gemeinsame Festival-Vorfreude schon auf der Fahrt! Treffpunkt Ostbahnhof Ausgang Friedenstraße.'
+      },
+      {
+        id: 'ride-herzflug-augsburg',
+        type: 'offer',
+        eventId: 'herzflug-festival',
+        eventName: 'Herzflug Festival 2027 (Schloss Blumenthal)',
+        dateTime: 'Fr., 13. Aug 2027 · 13:15 Uhr',
+        origin: 'München-Pasing / Augsburg → Schloss Blumenthal',
+        driver: 'Tobias',
+        seatsTotal: 3,
+        seatsTaken: 1,
+        distanceKm: 64,
+        costEur: 6,
+        necoHandle: 'spiritheaven',
+        returnTrip: true,
+        isFestival: true,
+        vibes: ['🤫 Ruhige Fahrt', '🎒 Platz für Zelt & Gepäck', '🌿 Rauchfrei'],
+        note: 'Entspannte Fahrt direkt in den Schlosspark Aichach, optional kurzer Stopp in Dachau oder Augsburg.',
+        reply: 'Sehr gerne! Sag einfach Bescheid, ob Pasing oder ein Stopp auf dem Weg für dich am besten passt.'
+      }
+    ];
+
     // 4. ROBUST STATE MANAGEMENT (SAFE LOCALSTORAGE)
     function loadSavedState() {
       const fallback = {
@@ -1901,6 +2230,10 @@
         spiritPass: null,
         matches: [],
         activeChatId: null,
+        rides: JSON.parse(JSON.stringify(DEFAULT_RIDES)),
+        reservedRideIds: [],
+        rideChats: {},
+        activeRideChatId: null,
         neco: {
           handle: '',
           displayName: '',
@@ -1935,6 +2268,11 @@
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
         const merged = Object.assign(fallback, parsed);
+        if (!Array.isArray(merged.rides) || merged.rides.length === 0) {
+          merged.rides = JSON.parse(JSON.stringify(DEFAULT_RIDES));
+        }
+        if (!Array.isArray(merged.reservedRideIds)) merged.reservedRideIds = [];
+        if (!merged.rideChats || typeof merged.rideChats !== 'object') merged.rideChats = {};
         merged.neco = Object.assign({
           handle: '',
           displayName: '',
@@ -2367,6 +2705,7 @@
       if (tabId === 'account') renderAccountView();
       if (tabId === 'provider') initProviderViews();
       if (tabId === 'dancematch') renderDanceMatch();
+      if (tabId === 'rides') initRidesView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2442,6 +2781,8 @@
         const infoLink = item.url
           ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="rounded-lg border border-stoneSoft hover:border-forest text-muted hover:text-forest px-2 py-1.5 text-[10px] font-bold whitespace-nowrap" title="Offizielle Website">Infos ↗</a>`
           : '';
+        const freeSeats = getFreeSeatsForEvent(item.eventId);
+        const rideBtnTitle = freeSeats > 0 ? `${freeSeats} freie Mitfahrplätze zu diesem Event` : 'Mitfahrgelegenheit suchen oder anbieten';
         return `
           <div class="rounded-2xl bg-white border ${item.badge === 'TOP-TIPP' ? 'border-terracotta/45 shadow-editorial' : 'border-stoneSoft'} hover:border-neco/40 p-4 flex items-center justify-between gap-3.5 shadow-sm transition-colors">
             <div class="flex items-start gap-3 min-w-0">
@@ -2462,7 +2803,8 @@
             </div>
             <div class="flex flex-col items-end gap-1.5 shrink-0">
               <span class="text-xs font-bold text-forest whitespace-nowrap">${priceLabel}</span>
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                <button type="button" onclick="openRidesForEvent('${item.eventId}', '${escapeHtml(item.day + '. ' + item.mon + ' · ' + item.time)}')" class="rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-forest px-2 py-1.5 text-[10px] font-bold cursor-pointer whitespace-nowrap" title="${rideBtnTitle}">🚗${freeSeats > 0 ? ' ' + freeSeats : ''}</button>
                 ${infoLink}
                 <button type="button" onclick="openCalendarBooking('${item.id}', true)" class="rounded-lg bg-neco hover:bg-necoMid text-white px-2.5 py-1.5 text-[10px] font-bold cursor-pointer whitespace-nowrap" title="Direkt mit NECO bezahlen">💧 NECO</button>
                 <button type="button" onclick="openCalendarBooking('${item.id}', false)" class="rounded-lg border border-stoneSoft hover:bg-alabaster text-forest px-2.5 py-1.5 text-[10px] font-bold cursor-pointer whitespace-nowrap">Buchen</button>
@@ -2589,9 +2931,14 @@
               </div>
 
               <div class="pt-3 border-t border-stoneSoft flex items-center justify-between gap-1.5">
-                <button type="button" onclick="openDetailModal('${ev.id}')" class="rounded-xl border border-stoneSoft hover:bg-alabaster px-3 py-2 text-xs font-bold text-forest cursor-pointer">
-                  Porträt
-                </button>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="openDetailModal('${ev.id}')" class="rounded-xl border border-stoneSoft hover:bg-alabaster px-3 py-2 text-xs font-bold text-forest cursor-pointer">
+                    Porträt
+                  </button>
+                  <button type="button" onclick="openRidesForEvent('${ev.id}')" class="rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-2 text-xs font-bold text-forest cursor-pointer" title="Mitfahrgelegenheiten zu ${escapeHtml(ev.name)}">
+                    🚗${getFreeSeatsForEvent(ev.id) > 0 ? ' ' + getFreeSeatsForEvent(ev.id) : ''}
+                  </button>
+                </div>
                 <div class="flex items-center gap-1.5">
                   <button type="button" onclick="openBookingModal('${ev.id}', undefined, undefined, 'NECO.WORLD')" class="rounded-xl bg-neco hover:bg-necoMid text-white px-3 py-2 text-xs font-bold cursor-pointer" title="Mit NECO.WORLD bezahlen">
                     💧 NECO
@@ -2676,6 +3023,18 @@
           <div class="mt-4 pt-3 border-t border-stoneSoft flex flex-wrap items-center justify-between gap-3 text-xs">
             <a href="${ev.url}" target="_blank" rel="noopener" class="font-bold text-forest underline">Offizielle Website besuchen ↗</a>
             <span class="text-[11px] text-neco font-semibold">💧 NECO Empfänger: @${escapeHtml(ev.necoHandle || DEFAULT_NECO_RECIPIENT)}</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-emerald-50/90 border border-emerald-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="space-y-0.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-forest">🌱 Weniger Autos · Mehr Verbindung</span>
+            <strong class="block text-sm text-forest">Gemeinsam zu ${escapeHtml(ev.name)} fahren</strong>
+            <span class="text-muted">${getFreeSeatsForEvent(ev.id) > 0 ? `Aktuell ${getFreeSeatsForEvent(ev.id)} freie Mitfahrplätze verfügbar – spare Parkplatzsuche &amp; CO₂!` : 'Starte die erste Fahrgemeinschaft oder suche eine Mitfahrt für diesen Termin!'}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="closeDetailModal(); openRidesForEvent('${ev.id}');" class="rounded-xl bg-forest hover:bg-forestMid text-linen px-3.5 py-2 font-bold cursor-pointer">🚗 Mitfahrten ansehen</button>
+            <button type="button" onclick="closeDetailModal(); openRidesForEvent('${ev.id}', '', true);" class="rounded-xl bg-white border border-forest/30 hover:bg-alabaster text-forest px-3.5 py-2 font-bold cursor-pointer">＋ Fahrt anbieten</button>
           </div>
         </div>
 
@@ -3160,6 +3519,16 @@
               ${b.receiptSig ? `<div><span class="text-muted">Kryptografische Signatur:</span> <code class="font-mono text-[11px] text-emerald-800">${escapeHtml(b.receiptSig)}</code></div>` : ''}
             </div>
 
+            <div class="rounded-2xl bg-white/90 border border-emerald-200 p-3.5 text-left text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div>
+                <strong class="text-forest block">🌱 Gemeinsam anreisen?</strong>
+                <span class="text-muted">Weniger Autos, weniger Parkplatzsuche, mehr Verbindung schon auf dem Hinweg.</span>
+              </div>
+              <button type="button" onclick="closeBookingModal(); openRidesForEvent('${escapeHtml(activeBookingEventId || '')}', '${escapeHtml(b.eventDate || '')}');" class="rounded-xl bg-emerald-100 hover:bg-emerald-200 text-forest px-3.5 py-2 text-xs font-bold cursor-pointer shrink-0">
+                🚗 Mitfahrt finden / anbieten
+              </button>
+            </div>
+
             <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
               <button type="button" onclick="closeBookingModal(); switchMainTab('account');" class="flex-1 rounded-xl bg-forest hover:bg-forestMid text-linen py-3 text-xs font-bold cursor-pointer">
                 🎟️ In Mein SpiritHeaven anzeigen
@@ -3579,6 +3948,485 @@
       input.value = '';
       saveState();
       renderMatchChatBox();
+    }
+
+    // 10b. SPIRITHEAVEN MITFAHRBÖRSE · GEMEINSAM ANKOMMEN (WENIGER AUTOS · MEHR UMWELT · MEHR VERBINDUNG)
+    let currentRideModeFilter = 'all';
+
+    function getAllRides() {
+      if (!Array.isArray(appState.rides) || appState.rides.length === 0) {
+        appState.rides = JSON.parse(JSON.stringify(DEFAULT_RIDES));
+      }
+      return appState.rides;
+    }
+
+    function getFreeSeatsForEvent(eventId) {
+      if (!eventId) return 0;
+      return getAllRides()
+        .filter(r => r.type === 'offer' && r.eventId === eventId)
+        .reduce((sum, r) => sum + Math.max(0, (Number(r.seatsTotal) || 0) - (Number(r.seatsTaken) || 0)), 0);
+    }
+
+    function populateRideEventDropdowns() {
+      const filterSel = document.getElementById('ride-filter-event');
+      const formSel = document.getElementById('ride-form-event');
+      if (filterSel) {
+        const prev = filterSel.value || 'all';
+        filterSel.innerHTML = '<option value="all">Alle Events &amp; Festivals (12 Spaces)</option>' +
+          EVENTS.map(e => `<option value="${e.id}">${escapeHtml(e.name)}</option>`).join('');
+        filterSel.value = prev;
+      }
+      if (formSel) {
+        const prevForm = formSel.value || 'ecstatic-munich';
+        formSel.innerHTML = EVENTS.map(e => `<option value="${e.id}">${escapeHtml(e.name)}</option>`).join('');
+        if (EVENTS.some(e => e.id === prevForm)) formSel.value = prevForm;
+      }
+    }
+
+    function initRidesView() {
+      populateRideEventDropdowns();
+      const driverInp = document.getElementById('ride-form-driver');
+      if (driverInp && !driverInp.value && appState.user && appState.user.name) {
+        driverInp.value = appState.user.name;
+      }
+      const necoInp = document.getElementById('ride-form-neco');
+      if (necoInp && !necoInp.value && appState.neco && appState.neco.handle) {
+        necoInp.value = '@' + appState.neco.handle;
+      }
+      renderRides();
+    }
+
+    function openRidesForEvent(eventId, presetDate, openForm = false) {
+      switchMainTab('rides');
+      populateRideEventDropdowns();
+      const filterSel = document.getElementById('ride-filter-event');
+      const formSel = document.getElementById('ride-form-event');
+      if (filterSel && eventId && EVENTS.some(e => e.id === eventId)) {
+        filterSel.value = eventId;
+      }
+      if (formSel && eventId && EVENTS.some(e => e.id === eventId)) {
+        formSel.value = eventId;
+        onRideFormEventChange();
+      }
+      if (presetDate) {
+        const dtInp = document.getElementById('ride-form-datetime');
+        if (dtInp) dtInp.value = presetDate;
+      }
+      setRideModeFilter('all');
+      if (openForm) {
+        toggleRideCreateForm(true);
+      }
+    }
+
+    function toggleRideCreateForm(forceState) {
+      const form = document.getElementById('ride-create-form');
+      if (!form) return;
+      const shouldShow = typeof forceState === 'boolean' ? forceState : form.classList.contains('hidden');
+      form.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) {
+        populateRideEventDropdowns();
+        onRideFormEventChange();
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function onRideFormTypeChange() {
+      const type = document.getElementById('ride-form-type')?.value || 'offer';
+      const lbl = document.getElementById('ride-form-seats-label');
+      if (lbl) {
+        lbl.textContent = type === 'request' ? 'Benötigte Plätze' : 'Freie Plätze im Auto';
+      }
+    }
+
+    function onRideFormEventChange() {
+      const evId = document.getElementById('ride-form-event')?.value;
+      const ev = EVENTS.find(e => e.id === evId);
+      const dtInp = document.getElementById('ride-form-datetime');
+      if (ev && dtInp && !dtInp.value.trim() && Array.isArray(ev.dates) && ev.dates[0]) {
+        dtInp.value = ev.dates[0].split('·').slice(0, 2).join('·').trim();
+      }
+    }
+
+    function setRideModeFilter(mode) {
+      currentRideModeFilter = mode;
+      document.querySelectorAll('.ride-mode-pill').forEach(btn => {
+        const key = btn.getAttribute('data-ride-mode');
+        if (key === mode) {
+          btn.className = 'ride-mode-pill rounded-full bg-forest text-linen px-4 py-2 text-xs font-bold cursor-pointer';
+        } else if (key === 'festivals') {
+          btn.className = 'ride-mode-pill rounded-full bg-white border border-ochre text-terracotta hover:bg-ochrePale px-4 py-2 text-xs font-bold cursor-pointer';
+        } else {
+          btn.className = 'ride-mode-pill rounded-full bg-white border border-stoneSoft text-charcoal hover:border-forest px-4 py-2 text-xs font-semibold cursor-pointer';
+        }
+      });
+      renderRides();
+    }
+
+    function resetRideFilters() {
+      const s = document.getElementById('ride-filter-search');
+      const e = document.getElementById('ride-filter-event');
+      if (s) s.value = '';
+      if (e) e.value = 'all';
+      setRideModeFilter('all');
+      showToast('Mitfahr-Filter zurückgesetzt.');
+    }
+
+    function updateRideImpactStats() {
+      const rides = getAllRides();
+      const freeSeats = rides
+        .filter(r => r.type === 'offer')
+        .reduce((sum, r) => sum + Math.max(0, (Number(r.seatsTotal) || 0) - (Number(r.seatsTaken) || 0)), 0);
+      const savedCars = rides
+        .filter(r => r.type === 'offer')
+        .reduce((sum, r) => sum + Math.max(0, Number(r.seatsTaken) || 0), 0);
+      const savedCo2Kg = rides
+        .filter(r => r.type === 'offer')
+        .reduce((sum, r) => {
+          const pax = Math.max(0, Number(r.seatsTaken) || 0);
+          const km = Math.max(5, Number(r.distanceKm) || 25) * (r.returnTrip ? 2 : 1);
+          return sum + (pax * km * 0.15);
+        }, 0);
+
+      const elTotal = document.getElementById('rides-stat-total');
+      const elSeats = document.getElementById('rides-stat-seats');
+      const elCars = document.getElementById('rides-stat-cars');
+      const elCo2 = document.getElementById('rides-stat-co2');
+      if (elTotal) elTotal.textContent = String(rides.length);
+      if (elSeats) elSeats.textContent = String(freeSeats);
+      if (elCars) elCars.textContent = String(savedCars);
+      if (elCo2) elCo2.textContent = `${Math.round(savedCo2Kg)} kg`;
+
+      const myBadge = document.getElementById('rides-my-badge');
+      if (myBadge) {
+        const myCount = (appState.reservedRideIds || []).length + rides.filter(r => r.createdByMe).length;
+        myBadge.textContent = `${myCount} aktiv`;
+      }
+    }
+
+    function renderRides() {
+      updateRideImpactStats();
+      const container = document.getElementById('rides-list');
+      const countLbl = document.getElementById('rides-count-label');
+      if (!container) return;
+
+      const q = (document.getElementById('ride-filter-search')?.value || '').toLowerCase().trim();
+      const evFilter = document.getElementById('ride-filter-event')?.value || 'all';
+      const rides = getAllRides();
+
+      const filtered = rides.filter(r => {
+        const matchMode =
+          currentRideModeFilter === 'all' ||
+          (currentRideModeFilter === 'festivals' ? Boolean(r.isFestival) : r.type === currentRideModeFilter);
+        const matchEvent = evFilter === 'all' || r.eventId === evFilter;
+        const matchQ = !q ||
+          (r.origin || '').toLowerCase().includes(q) ||
+          (r.eventName || '').toLowerCase().includes(q) ||
+          (r.driver || '').toLowerCase().includes(q) ||
+          (r.note || '').toLowerCase().includes(q) ||
+          (r.dateTime || '').toLowerCase().includes(q);
+        return matchMode && matchEvent && matchQ;
+      });
+
+      if (countLbl) {
+        countLbl.textContent = `${filtered.length} von ${rides.length} Mitfahr-Routen angezeigt`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 border border-stoneSoft text-center space-y-3">
+            <p class="font-editorial text-2xl text-forest">Noch keine Fahrt für diese Auswahl</p>
+            <p class="text-xs text-muted">Mach den Anfang – trage deine Route ein oder suche eine Mitfahrt und spare gemeinsam Autos &amp; Parkplätze!</p>
+            <button type="button" onclick="toggleRideCreateForm(true)" class="rounded-xl bg-forest text-linen px-5 py-2.5 text-xs font-bold cursor-pointer">＋ Erste Fahrt für dieses Event anlegen</button>
+          </div>
+        `;
+        renderRideChatPanel();
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        const isOffer = r.type === 'offer';
+        const seatsLeft = Math.max(0, (Number(r.seatsTotal) || 0) - (Number(r.seatsTaken) || 0));
+        const isReserved = (appState.reservedRideIds || []).includes(r.id);
+        const co2PerSeat = Math.round(Math.max(5, Number(r.distanceKm) || 25) * (r.returnTrip ? 2 : 1) * 0.15);
+        const costText = Number(r.costEur) > 0
+          ? `${Number(r.costEur)} € · ${Number(r.costEur)} NECO`
+          : 'Kostenlos · Aus Freude';
+        const necoPayBtn = (Number(r.costEur) > 0 && r.necoHandle)
+          ? `<a href="${escapeHtml(buildNecoPayUrl(r.necoHandle, r.costEur, 'Mitfahrt ' + r.eventName))}" target="_blank" rel="noopener" class="rounded-xl bg-neco hover:bg-necoMid text-white px-3 py-2 text-[11px] font-bold whitespace-nowrap" title="Sprit-Ausgleich 1:1 per NECO senden">💧 ${Number(r.costEur)} NECO teilen</a>`
+          : '';
+        const seatActionBtn = isOffer
+          ? (isReserved
+              ? `<button type="button" onclick="toggleRideSeat('${r.id}')" class="rounded-xl bg-emerald-100 hover:bg-emerald-200 text-forest px-3.5 py-2 text-xs font-bold cursor-pointer">✓ Platz reserviert (freigeben)</button>`
+              : seatsLeft > 0
+                ? `<button type="button" onclick="toggleRideSeat('${r.id}')" class="rounded-xl bg-forest hover:bg-forestMid text-linen px-3.5 py-2 text-xs font-bold cursor-pointer">🚗 Platz reservieren (${seatsLeft} frei)</button>`
+                : `<span class="rounded-xl bg-stoneSoft/70 text-muted px-3.5 py-2 text-xs font-bold">Auto voll · 🌿 Danke!</span>`)
+          : `<button type="button" onclick="openRideChat('${r.id}', true)" class="rounded-xl bg-terracotta hover:bg-terracotta/90 text-white px-3.5 py-2 text-xs font-bold cursor-pointer">🚗 Mitnahme anbieten</button>`;
+
+        return `
+          <article class="bg-white rounded-3xl p-5 sm:p-6 border ${isReserved ? 'border-emerald-400 ring-2 ring-emerald-100' : 'border-stoneSoft'} shadow-editorial space-y-3.5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="rounded-full ${isOffer ? 'bg-emerald-100 text-forest' : 'bg-ochrePale text-terracotta'} px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
+                  ${isOffer ? `🚗 Biete Plätze (${seatsLeft}/${r.seatsTotal} frei)` : `🙋 Suche ${r.seatsTotal} ${r.seatsTotal === 1 ? 'Platz' : 'Plätze'}`}
+                </span>
+                ${r.returnTrip ? '<span class="rounded-full bg-forestPale text-forest px-2.5 py-1 text-[10px] font-bold">🔁 Hin &amp; Rück</span>' : ''}
+                ${r.isFestival ? '<span class="rounded-full bg-ochre/25 text-forest px-2.5 py-1 text-[10px] font-bold">🎪 Festival 2027</span>' : ''}
+                ${r.createdByMe ? '<span class="rounded-full bg-terracotta text-white px-2.5 py-1 text-[10px] font-bold">Deine Fahrt</span>' : ''}
+              </div>
+              <span class="text-xs font-bold ${Number(r.costEur) > 0 ? 'text-forest' : 'text-emerald-700'}">${escapeHtml(costText)}</span>
+            </div>
+
+            <div>
+              <h3 class="font-editorial text-2xl text-forest leading-snug">${escapeHtml(r.origin)}</h3>
+              <p class="text-xs font-semibold text-terracotta mt-0.5">Ziel: ${escapeHtml(r.eventName)} · ${escapeHtml(r.dateTime)}</p>
+              <p class="text-xs text-muted mt-1.5 leading-relaxed">${escapeHtml(r.note || '')}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-lg bg-linen border border-stoneSoft px-2 py-0.5 font-semibold text-forest">👤 ${escapeHtml(r.driver)}</span>
+                <span class="rounded-lg bg-emerald-50 border border-emerald-200 px-2 py-0.5 font-semibold text-forest">🌱 ~${co2PerSeat} kg CO₂ gespart / Platz</span>
+                ${(r.vibes || []).map(v => `<span class="rounded-lg bg-alabaster px-2 py-0.5 text-charcoal/80 font-medium">${escapeHtml(v)}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-stoneSoft flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                ${seatActionBtn}
+                ${necoPayBtn}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openRideChat('${r.id}')" class="rounded-xl border border-stoneSoft hover:border-forest hover:bg-alabaster px-3 py-2 text-xs font-bold text-forest cursor-pointer">💬 Nachricht</button>
+                <button type="button" onclick="shareRideLink('${r.id}')" class="rounded-xl border border-stoneSoft hover:border-forest hover:bg-alabaster px-3 py-2 text-xs font-bold text-muted hover:text-forest cursor-pointer" title="Direkt-Link für Telegram / WhatsApp kopieren">🔗 Teilen</button>
+                ${r.createdByMe ? `<button type="button" onclick="deleteMyRide('${r.id}')" class="rounded-xl border border-terracotta/30 hover:bg-terracottaPale px-2.5 py-2 text-xs font-bold text-terracotta cursor-pointer" title="Eigene Fahrt entfernen">✕</button>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      renderRideChatPanel();
+    }
+
+    function submitNewRide(e) {
+      e.preventDefault();
+      const type = document.getElementById('ride-form-type').value;
+      const eventId = document.getElementById('ride-form-event').value;
+      const ev = EVENTS.find(x => x.id === eventId) || EVENTS[0];
+      const dateTime = document.getElementById('ride-form-datetime').value.trim();
+      const origin = document.getElementById('ride-form-origin').value.trim();
+      const seatsTotal = Math.max(1, parseInt(document.getElementById('ride-form-seats').value, 10) || 2);
+      const distanceKm = Math.max(2, parseInt(document.getElementById('ride-form-km').value, 10) || 25);
+      const driver = document.getElementById('ride-form-driver').value.trim() || 'Community-Mitglied';
+      const costEur = Math.max(0, parseInt(document.getElementById('ride-form-cost').value, 10) || 0);
+      const necoRaw = document.getElementById('ride-form-neco').value.trim();
+      const necoHandle = necoRaw ? normalizeNecoHandle(necoRaw) : '';
+      const note = document.getElementById('ride-form-note').value.trim();
+      const returnTrip = document.getElementById('ride-form-return').checked;
+      const vibes = Array.from(document.querySelectorAll('.ride-vibe-cb:checked')).map(cb => cb.value);
+
+      if (!origin || !dateTime) {
+        showToast('Bitte gib Abfahrtsort und Datum/Uhrzeit an.');
+        return;
+      }
+
+      const newRide = {
+        id: 'ride-' + Date.now().toString(36),
+        type,
+        eventId: ev.id,
+        eventName: ev.name,
+        dateTime,
+        origin,
+        driver,
+        seatsTotal,
+        seatsTaken: 0,
+        distanceKm,
+        costEur,
+        necoHandle,
+        returnTrip,
+        isFestival: ev.id.includes('festival') || ev.id === 'mallorca-oneness',
+        vibes,
+        note: note || (type === 'offer' ? 'Freue mich auf entspannte Mitfahrer – weniger Autos, mehr Verbindung!' : 'Freue mich sehr über eine Mitfahrgelegenheit!'),
+        reply: `Hallo! Danke für deine Nachricht zu meiner Route (${origin}). Lass uns hier kurz Treffpunkt & Uhrzeit fixmachen!`,
+        createdByMe: true
+      };
+
+      getAllRides().unshift(newRide);
+      saveState();
+      toggleRideCreateForm(false);
+      document.getElementById('ride-form-origin').value = '';
+      document.getElementById('ride-form-note').value = '';
+      renderRides();
+      renderUpcomingCalendar();
+      renderEvents();
+      openRideChat(newRide.id);
+      showToast('🌱 Mitfahrt veröffentlicht! Teile sie gerne per „🔗 Teilen“ in Telegram oder WhatsApp.');
+    }
+
+    function toggleRideSeat(rideId) {
+      const ride = getAllRides().find(r => r.id === rideId);
+      if (!ride || ride.type !== 'offer') return;
+      if (!Array.isArray(appState.reservedRideIds)) appState.reservedRideIds = [];
+      const idx = appState.reservedRideIds.indexOf(rideId);
+      if (idx >= 0) {
+        appState.reservedRideIds.splice(idx, 1);
+        ride.seatsTaken = Math.max(0, (Number(ride.seatsTaken) || 1) - 1);
+        showToast(`Mitfahrplatz bei ${ride.driver} wieder freigegeben.`);
+      } else {
+        const left = (Number(ride.seatsTotal) || 0) - (Number(ride.seatsTaken) || 0);
+        if (left <= 0) {
+          showToast('Dieses Auto ist leider schon voll.');
+          return;
+        }
+        appState.reservedRideIds.push(rideId);
+        ride.seatsTaken = (Number(ride.seatsTaken) || 0) + 1;
+        showToast(`🚗 Platz bei ${ride.driver} reserviert – 1 Auto & Parkplatz gespart!`);
+        openRideChat(rideId);
+      }
+      saveState();
+      renderRides();
+      renderUpcomingCalendar();
+      renderEvents();
+    }
+
+    function deleteMyRide(rideId) {
+      appState.rides = getAllRides().filter(r => r.id !== rideId);
+      appState.reservedRideIds = (appState.reservedRideIds || []).filter(id => id !== rideId);
+      if (appState.activeRideChatId === rideId) appState.activeRideChatId = null;
+      saveState();
+      renderRides();
+      renderUpcomingCalendar();
+      renderEvents();
+      showToast('Eigene Mitfahrt entfernt.');
+    }
+
+    function openRideChat(rideId, offerPickup = false) {
+      const ride = getAllRides().find(r => r.id === rideId);
+      if (!ride) return;
+      if (!appState.rideChats) appState.rideChats = {};
+      if (!Array.isArray(appState.rideChats[rideId])) {
+        appState.rideChats[rideId] = [{
+          sender: ride.driver,
+          text: ride.reply || `Servus! Schreib mir gerne, wo ich dich auf der Strecke (${ride.origin}) aufsammeln kann.`
+        }];
+      }
+      if (offerPickup) {
+        appState.rideChats[rideId].push({
+          sender: 'Du',
+          text: `Hey ${ride.driver}, ich fahre auch zu ${ride.eventName} und kann dich sehr gerne mitnehmen! Passt ${ride.origin}?`
+        });
+      }
+      appState.activeRideChatId = rideId;
+      saveState();
+      renderRideChatPanel();
+      const inp = document.getElementById('ride-chat-input');
+      if (inp) inp.focus();
+    }
+
+    function renderRideChatPanel() {
+      const emptyEl = document.getElementById('ride-chat-empty');
+      const wrapEl = document.getElementById('ride-chat-box-wrap');
+      const headerEl = document.getElementById('ride-chat-header');
+      const msgEl = document.getElementById('ride-chat-messages');
+      if (!emptyEl || !wrapEl) return;
+
+      const activeId = appState.activeRideChatId;
+      const ride = activeId ? getAllRides().find(r => r.id === activeId) : null;
+      if (!ride) {
+        emptyEl.classList.remove('hidden');
+        wrapEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      wrapEl.classList.remove('hidden');
+
+      headerEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <strong class="text-forest">${escapeHtml(ride.driver)} · ${escapeHtml(ride.dateTime)}</strong>
+          <button type="button" onclick="shareRideLink('${ride.id}')" class="text-[10px] font-bold text-terracotta underline cursor-pointer">🔗 Link kopieren</button>
+        </div>
+        <div class="text-muted">${escapeHtml(ride.origin)}</div>
+      `;
+
+      const msgs = (appState.rideChats && appState.rideChats[ride.id]) || [];
+      msgEl.innerHTML = msgs.map(m => `
+        <div class="rounded-xl p-2.5 ${m.sender === 'Du' ? 'bg-forest text-linen ml-6' : 'bg-linen border border-stoneSoft mr-6'}">
+          <strong class="block text-[10px] opacity-75">${escapeHtml(m.sender)}</strong>
+          <span>${escapeHtml(m.text)}</span>
+        </div>
+      `).join('');
+      msgEl.scrollTop = msgEl.scrollHeight;
+    }
+
+    function sendRideChatMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById('ride-chat-input');
+      const txt = (inp?.value || '').trim();
+      const rideId = appState.activeRideChatId;
+      if (!txt || !rideId) return;
+      if (!appState.rideChats) appState.rideChats = {};
+      if (!Array.isArray(appState.rideChats[rideId])) appState.rideChats[rideId] = [];
+      appState.rideChats[rideId].push({ sender: 'Du', text: txt });
+      inp.value = '';
+      saveState();
+      renderRideChatPanel();
+    }
+
+    function shareRideLink(rideId) {
+      const ride = getAllRides().find(r => r.id === rideId);
+      if (!ride) return;
+      try {
+        const payload = {
+          id: ride.id,
+          type: ride.type,
+          eventId: ride.eventId,
+          eventName: ride.eventName,
+          dateTime: ride.dateTime,
+          origin: ride.origin,
+          driver: ride.driver,
+          seatsTotal: ride.seatsTotal,
+          seatsTaken: ride.seatsTaken,
+          distanceKm: ride.distanceKm,
+          costEur: ride.costEur,
+          necoHandle: ride.necoHandle || '',
+          returnTrip: Boolean(ride.returnTrip),
+          isFestival: Boolean(ride.isFestival),
+          vibes: ride.vibes || [],
+          note: ride.note || ''
+        };
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        const url = `${window.location.origin}${window.location.pathname}?tab=rides&event=${encodeURIComponent(ride.eventId)}&ride=${encodeURIComponent(encoded)}`;
+        const shareMsg = `🚗 Mitfahrt zu ${ride.eventName} (${ride.dateTime}) ab ${ride.origin} – weniger Autos, mehr Verbindung: ${url}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareMsg).then(() => {
+            showToast('🔗 Mitfahr-Link kopiert! Perfekt zum Teilen in Telegram oder WhatsApp.');
+          }).catch(() => {
+            window.prompt('Mitfahr-Link kopieren:', url);
+          });
+        } else {
+          window.prompt('Mitfahr-Link kopieren:', url);
+        }
+      } catch (_) {
+        showToast('Link konnte nicht erstellt werden.');
+      }
+    }
+
+    function importSharedRideFromUrl(encodedRide) {
+      if (!encodedRide) return;
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(encodedRide))));
+        if (!parsed || !parsed.origin || !parsed.eventId) return;
+        const rides = getAllRides();
+        if (!rides.some(r => r.id === parsed.id)) {
+          rides.unshift(Object.assign({
+            reply: `Servus! Schön, dass du über meinen geteilten Link hier bist – lass uns kurz Treffpunkt & Abfahrtszeit abstimmen!`
+          }, parsed));
+          saveState();
+          showToast(`🚗 Geteilte Mitfahrt von ${parsed.driver || 'Community'} geladen!`);
+        }
+        appState.activeRideChatId = parsed.id;
+      } catch (_) {}
     }
 
     // 11. PROVIDER & SPACES COCKPIT, WISHLIST, HEARTMIRROR & CALCULATOR
@@ -4338,6 +5186,35 @@
         }).join('');
       }
 
+      // My Carpools / Mitfahrten
+      const rList = document.getElementById('acc-rides-list');
+      if (rList) {
+        const myRides = getAllRides().filter(r => r.createdByMe || (appState.reservedRideIds || []).includes(r.id));
+        if (myRides.length === 0) {
+          rList.innerHTML = '<p class="text-xs text-muted">Noch keine aktive Mitfahrt. <button type="button" onclick="switchMainTab(\'rides\')" class="text-forest font-bold underline cursor-pointer">Jetzt Fahrt anbieten oder Platz finden</button> – weniger Autos, mehr Verbindung!</p>';
+        } else {
+          rList.innerHTML = myRides.map(r => {
+            const isReserved = (appState.reservedRideIds || []).includes(r.id);
+            return `
+              <div class="rounded-2xl bg-linen border border-emerald-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="rounded-full bg-emerald-100 text-forest px-2.5 py-0.5 text-[10px] font-bold">${r.createdByMe ? 'Deine Fahrt' : '✓ Platz reserviert'}</span>
+                    <strong class="text-sm text-forest">${escapeHtml(r.origin)}</strong>
+                  </div>
+                  <p class="text-xs text-muted mt-0.5">${escapeHtml(r.eventName)} · ${escapeHtml(r.dateTime)} · mit ${escapeHtml(r.driver)}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="switchMainTab('rides'); openRideChat('${r.id}');" class="rounded-xl bg-forest text-linen px-3 py-1.5 text-xs font-bold cursor-pointer">💬 Chat</button>
+                  <button type="button" onclick="shareRideLink('${r.id}')" class="rounded-xl border border-stoneSoft bg-white text-forest px-3 py-1.5 text-xs font-bold cursor-pointer">🔗 Teilen</button>
+                  ${isReserved ? `<button type="button" onclick="toggleRideSeat('${r.id}'); renderAccountView();" class="text-xs font-bold text-terracotta underline cursor-pointer">Freigeben</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
       // Favorites
       const fList = document.getElementById('acc-favorites-list');
       const favEvents = EVENTS.filter(e => appState.favorites.includes(e.id));
@@ -4493,14 +5370,26 @@
         const tab = params.get('tab');
         const filter = params.get('filter');
         const eventId = params.get('event');
-        if (tab && ['discover', 'spiritpass', 'dancematch', 'provider', 'account'].includes(tab)) {
-          switchMainTab(tab);
+        const sharedRide = params.get('ride');
+        if (sharedRide) {
+          importSharedRideFromUrl(sharedRide);
         }
-        if (filter && ['all', 'weekend', 'silvester', 'jan', 'festivals'].includes(filter)) {
-          setCalendarFilter(filter);
-        }
-        if (eventId && EVENTS.some(e => e.id === eventId)) {
-          openDetailModal(eventId);
+        if (tab === 'rides') {
+          if (eventId && EVENTS.some(e => e.id === eventId)) {
+            openRidesForEvent(eventId);
+          } else {
+            switchMainTab('rides');
+          }
+        } else {
+          if (tab && ['discover', 'spiritpass', 'dancematch', 'provider', 'account'].includes(tab)) {
+            switchMainTab(tab);
+          }
+          if (filter && ['all', 'weekend', 'silvester', 'jan', 'festivals'].includes(filter)) {
+            setCalendarFilter(filter);
+          }
+          if (eventId && EVENTS.some(e => e.id === eventId)) {
+            openDetailModal(eventId);
+          }
         }
       } catch (e) {}
     });
